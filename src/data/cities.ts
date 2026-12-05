@@ -259,8 +259,10 @@ export const cities: City[] = [
     regionSlug: 'jazan',
     regionAr: 'جازان',
     regionEn: 'Jazan',
-    descriptionAr: 'صفحات مهن محلية في جازان: سباكة، كهرباء، تشطيب، نظافة ونقل.',
-    descriptionEn: 'Local trade pages in Jazan: plumbing, electrical, finishing, cleaning, and moving.',
+    descriptionAr:
+      'جازان مدينة ساحلية جنوبية بمناخ رطب نسبياً وأعمال صيانة وتشطيب متكررة في الأحياء السكنية والتجارية. صفحة المدينة تجمع أدلة محلية للسباكة والكهرباء والتكييف والتشطيب والنظافة والنقل، مع روابط لأدلة المهن العامة ومقالات المدونة قبل التنفيذ.',
+    descriptionEn:
+      'Jazan is a southern coastal city with humid conditions and frequent home finishing and maintenance work. This city page links local plumbing, electrical, AC, finishing, cleaning, and moving guides, plus trade guides and blog articles.',
     image: img('photo-1581578731548-c64695cc6952'),
   },
   {

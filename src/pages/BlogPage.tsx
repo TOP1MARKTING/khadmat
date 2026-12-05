@@ -16,6 +16,7 @@ export function BlogPage() {
   const { services, publishedArticles } = useCms()
   const [params, setParams] = useSearchParams()
   const serviceFilter = params.get('service') || 'all'
+  const hasServiceFilter = Boolean(params.get('service'))
   const articles = publishedArticles()
   const Arrow = isAr ? ArrowLeft : ArrowRight
 
@@ -23,11 +24,15 @@ export function BlogPage() {
     titleAr: 'المدونة | مقالات المهن والخدمات | ساعدني',
     titleEn: 'Blog | Trade articles | Saedni',
     descriptionAr:
-      'مدونة ساعدني لمقالات المهن والخدمات في السعودية. المقالات تُضاف عند النشر — ويمكنك الآن تصفّح أدلة المهن وصفحات المدن.',
+      'مدونة ساعدني لمقالات المهن والخدمات في السعودية: تشطيب، مقاولات، دهانات، صيانة، ونظافة — مع روابط لأدلة المهن وصفحات المدن.',
     descriptionEn:
-      'Saedni blog for trade and service articles in Saudi Arabia. Articles appear when published — browse trade guides and city pages in the meantime.',
-    canonicalPath: articles.length ? '/blog' : undefined,
-    robots: articles.length === 0 ? 'noindex,follow' : 'index,follow',
+      'Saedni blog for trade and service articles in Saudi Arabia — finishing, contracting, painting, maintenance, and cleaning, with links to trade guides and city pages.',
+    canonicalPath: '/blog',
+    robots: hasServiceFilter
+      ? 'noindex,follow'
+      : articles.length === 0
+        ? 'noindex,follow'
+        : 'index,follow',
   })
 
   const filtered = useMemo(() => {
@@ -84,10 +89,33 @@ export function BlogPage() {
             'Trade and service articles in Saudi Arabia',
           )}
           description={t(
-            'هنا تُنشر مقالات عملية عن الشغل والتنفيذ. المرحلة الحالية معرفية — إن لم تظهر مقالات بعد، أدلة المهن وصفحات المدن جاهزة للقراءة.',
-            'Practical articles about trades and execution are published here. This phase is knowledge-first — if no articles are up yet, trade guides and city pages are ready to read.',
+            'مقالات عملية عن التشطيب والمقاولات والدهانات والصيانة والنظافة في السعودية. كل مقال يشرح خطوات وأسئلة قبل التنفيذ، مع روابط لأدلة المهن وصفحات المدن.',
+            'Practical articles on finishing, contracting, painting, maintenance, and cleaning in Saudi Arabia — with links to trade guides and city pages.',
           )}
         />
+
+        <div className="mt-6 max-w-3xl space-y-3 text-sm leading-relaxed text-muted sm:text-base">
+          <p>
+            {t(
+              'ابدأ من موضوعات التشطيب والمقاولات إذا كنت تجهّز شقة، أو من الصيانة والنظافة إذا كنت تدير منزلاً قائماً. بعد قراءة المقال، انتقل إلى دليل المهنة المرتبط أو صفحة مدينتك لمزيد من السياق المحلي.',
+              'Start with finishing and contracting topics when preparing an apartment, or maintenance and cleaning for an existing home. Then open the linked trade guide or your city page for local context.',
+            )}
+          </p>
+          <p className="flex flex-wrap gap-x-3 gap-y-1">
+            <Link className="text-brand hover:underline" to="/services">
+              {t('دليل المهن', 'Trade guides')}
+            </Link>
+            <Link className="text-brand hover:underline" to="/locations">
+              {t('صفحات المدن', 'City pages')}
+            </Link>
+            <Link className="text-brand hover:underline" to="/services/apartment-finishing">
+              {t('تشطيب الشقق', 'Apartment finishing')}
+            </Link>
+            <Link className="text-brand hover:underline" to="/services/painting">
+              {t('الدهانات', 'Painting')}
+            </Link>
+          </p>
+        </div>
 
         {articles.length > 0 ? (
           <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">

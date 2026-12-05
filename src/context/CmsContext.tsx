@@ -299,6 +299,15 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       await saveArticleToFirestore(item)
       setSaveState('saved')
       setCmsError('')
+      // Warm SSR + sitemap caches so Google sees new/updated HTML without redeploy.
+      if (item.status === 'published' && item.slug) {
+        const secret =
+          import.meta.env.VITE_REVALIDATE_SECRET || 'saedni-revalidate'
+        void fetch(
+          `/api/revalidate?secret=${encodeURIComponent(secret)}&slug=${encodeURIComponent(item.slug)}`,
+          { cache: 'no-store' },
+        ).catch(() => {})
+      }
     } catch (err) {
       console.error(err)
       const msg =

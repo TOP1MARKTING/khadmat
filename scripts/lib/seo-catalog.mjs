@@ -159,9 +159,10 @@ export function buildSeoCatalog({ services, cities, articles }) {
       path: '/blog',
       title: 'المدونة | مقالات المهن والخدمات | ساعدني',
       description:
-        'مدونة ساعدني لمقالات المهن والخدمات في السعودية. المقالات تُضاف عند النشر — ويمكنك الآن تصفّح أدلة المهن وصفحات المدن.',
+        'مدونة ساعدني لمقالات المهن والخدمات في السعودية: تشطيب، مقاولات، دهانات، صيانة، ونظافة — مع روابط لأدلة المهن وصفحات المدن.',
       image: DEFAULT_IMAGE,
-      robots: articles.length ? 'index,follow' : 'noindex,follow',
+      // Articles are live in Firebase; blog hub stays indexable. Empty UI is handled client-side.
+      robots: 'index,follow',
       type: 'website',
     },
     '/privacy': {
@@ -228,7 +229,9 @@ export function renderShareHtml(page) {
   const image = absoluteImage(page.image)
   const robots = page.robots || 'index,follow'
   const type = page.type || 'website'
-  const indexable = !robots.includes('noindex')
+  // keepCanonical: filter pages may be noindex while pointing canonical at the base URL
+  const showCanonical =
+    page.keepCanonical === true || Boolean(page.path && !robots.includes('noindex'))
   const esc = (s) =>
     String(s || '')
       .replace(/&/g, '&amp;')
@@ -244,13 +247,13 @@ export function renderShareHtml(page) {
   <title>${esc(page.title)}</title>
   <meta name="description" content="${esc(page.description)}" />
   <meta name="robots" content="${esc(robots)}" />
-  ${indexable ? `<link rel="canonical" href="${esc(url)}" />` : ''}
+  ${showCanonical ? `<link rel="canonical" href="${esc(url)}" />` : ''}
   <meta property="og:site_name" content="ساعدني | Saedni" />
   <meta property="og:type" content="${esc(type)}" />
   <meta property="og:title" content="${esc(page.title)}" />
   <meta property="og:description" content="${esc(page.description)}" />
   <meta property="og:image" content="${esc(image)}" />
-  ${indexable ? `<meta property="og:url" content="${esc(url)}" />` : ''}
+  ${showCanonical ? `<meta property="og:url" content="${esc(url)}" />` : ''}
   <meta property="og:locale" content="ar_SA" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(page.title)}" />

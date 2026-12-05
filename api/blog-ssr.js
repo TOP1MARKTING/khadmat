@@ -1,0 +1,98 @@
+/**
+ * Request-time SSR for /blog/:slug — reads published article from Firebase,
+ * injects title/H1/body/meta/self-canonical into the SPA shell (first HTML).
+ * Cache: short ISR (s-maxage) + stale-while-revalidate; purge via /api/revalidate.
+ */
+import {
+  fetchPublishedArticleBySlug,
+  articleBodyHtml,
+} from './_lib/firebase.mjs'
+import {
+  injectHead,
+  injectRoot,
+  loadSpaShell,
+  renderArticleRoot,
+  articleJsonLd,
+  notFoundHtml,
+  absoluteImage,
+} from './_lib/html.mjs'
+
+function normalizeSlug(raw) {
+  if (!raw) return ''
+  try {
+    return decodeURIComponent(String(raw)).replace(/^\/+|\/+$/g, '')
+  } catch {
+    return String(raw).replace(/^\/+|\/+$/g, '')
+  }
+}
+
+export default async function handler(req, res) {
+  try {
+    const incoming = typeof req.url === 'string' ? req.url : '/'
+    const url = new URL(incoming, 'https://www.saedniksa.com')
+    const slug = normalizeSlug(
+      url.searchParams.get('slug') || url.pathname.split('/').filter(Boolean).pop(),
+    )
+
+    if (!slug || slug === 'blog-ssr') {
+      res.statusCode = 400
+      res.setHeader('Content-Type', 'text/html; charset=utf-8')
+      res.end(notFoundHtml('معرّف المقال مطلوب'))
+      return
+    }
+
+    const article = await fetchPublishedArticleBySlug(slug)
+    if (!article || article.status !== 'published') {
+      res.statusCode = 404
+      res.setHeader('Content-Type', 'text/html; charset=utf-8')
+      res.setHeader('Cache-Control', 'public, s-maxage=30, stale-while-revalidate=60')
+      res.setHeader('x-robots-tag', 'noindex, nofollow')
+      res.end(notFoundHtml('المقال غير موجود'))
+      return
+    }
+
+    const body = articleBodyHtml(article)
+    if (!body.trim()) {
+      res.statusCode = 404
+      res.setHeader('Content-Type', 'text/html; charset=utf-8')
+      res.setHeader('x-robots-tag', 'noindex, nofollow')
+      res.end(notFoundHtml('المقال بدون محتوى'))
+      return
+    }
+
+    const path = `/blog/${article.slug}`
+    const title = `${article.metaTitleAr || article.titleAr} | ساعدني`
+    const description =
+      article.metaDescriptionAr || article.excerptAr || article.titleAr
+
+    let html = loadSpaShell()
+    html = injectHead(html, {
+      path,
+      title,
+      description,
+      image: absoluteImage(article.image),
+      robots: 'index,follow',
+      type: 'article',
+      jsonLd: articleJsonLd(article),
+    })
+    html = injectRoot(html, renderArticleRoot(article))
+
+    const bypass = url.searchParams.get('revalidate') === '1'
+    res.statusCode = 200
+    res.setHeader('Content-Type', 'text/html; charset=utf-8')
+    res.setHeader(
+      'Cache-Control',
+      bypass
+        ? 'public, s-maxage=0, must-revalidate'
+        : 'public, s-maxage=60, stale-while-revalidate=300',
+    )
+    res.setHeader('x-saedni-ssr', 'blog')
+    res.end(html)
+  } catch (err) {
+    console.error('blog-ssr', err)
+    res.statusCode = 500
+    res.setHeader('Content-Type', 'text/html; charset=utf-8')
+    res.setHeader('Cache-Control', 'no-store')
+    res.end(notFoundHtml('تعذّر تحميل المقال مؤقتًا'))
+  }
+}

@@ -1,0 +1,172 @@
+import { readFileSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { articleBodyHtml, escapeText } from './firebase.mjs'
+
+export const SITE = 'https://www.saedniksa.com'
+export const DEFAULT_IMAGE = `${SITE}/images/hero/hero-11-contracting-desktop.jpg`
+
+export function absoluteUrl(path = '/') {
+  if (!path) return `${SITE}/`
+  if (/^https?:\/\//i.test(path)) return path
+  const normalized = path.startsWith('/') ? path : `/${path}`
+  return `${SITE}${normalized === '/' ? '/' : normalized}`
+}
+
+export function absoluteImage(src) {
+  if (!src || !String(src).trim()) return DEFAULT_IMAGE
+  const s = String(src).trim()
+  if (/^https?:\/\//i.test(s)) return s
+  return absoluteUrl(s.startsWith('/') ? s : `/${s}`)
+}
+
+export function escapeXml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+/** Load Vite-built SPA shell (copied at build into api/_spa-shell.html). */
+export function loadSpaShell() {
+  const candidates = [
+    join(process.cwd(), 'api', '_spa-shell.html'),
+    join(process.cwd(), '_spa-shell.html'),
+    join(process.cwd(), 'index.html'),
+  ]
+  for (const file of candidates) {
+    if (existsSync(file)) return readFileSync(file, 'utf8')
+  }
+  return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ساعدني</title>
+</head>
+<body><div id="root"></div></body>
+</html>`
+}
+
+function stripHeadSeo(html) {
+  return html
+    .replace(/<title>[\s\S]*?<\/title>/i, '')
+    .replace(/<meta\s+name="description"[^>]*>/gi, '')
+    .replace(/<meta\s+name="robots"[^>]*>/gi, '')
+    .replace(/<link\s+rel="canonical"[^>]*>/gi, '')
+    .replace(/<meta\s+property="og:[^"]+"[^>]*>/gi, '')
+    .replace(/<meta\s+name="twitter:[^"]+"[^>]*>/gi, '')
+    .replace(/<script\s+type="application\/ld\+json"[\s\S]*?<\/script>/gi, '')
+}
+
+/**
+ * Inject SEO head tags. When keepCanonicalWithNoindex is true, canonical stays
+ * even if robots includes noindex (filter pages).
+ */
+export function injectHead(html, page) {
+  const url = absoluteUrl(page.path)
+  const image = absoluteImage(page.image)
+  const robots = page.robots || 'index,follow'
+  const type = page.type || 'website'
+  const keepCanonical = page.keepCanonical === true || !robots.includes('noindex')
+  const esc = escapeText
+
+  const block = `
+  <title>${esc(page.title)}</title>
+  <meta name="description" content="${esc(page.description)}" />
+  <meta name="robots" content="${esc(robots)}" />
+  ${keepCanonical ? `<link rel="canonical" href="${esc(url)}" />` : ''}
+  <meta property="og:site_name" content="ساعدني | Saedni" />
+  <meta property="og:type" content="${esc(type)}" />
+  <meta property="og:title" content="${esc(page.title)}" />
+  <meta property="og:description" content="${esc(page.description)}" />
+  <meta property="og:image" content="${esc(image)}" />
+  ${keepCanonical ? `<meta property="og:url" content="${esc(url)}" />` : ''}
+  <meta property="og:locale" content="ar_SA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(page.title)}" />
+  <meta name="twitter:description" content="${esc(page.description)}" />
+  <meta name="twitter:image" content="${esc(image)}" />
+  ${page.jsonLd ? `<script type="application/ld+json">${page.jsonLd}</script>` : ''}
+`
+  let out = stripHeadSeo(html)
+  out = out.replace(/<head[^>]*>/i, (m) => `${m}\n${block}`)
+  return out
+}
+
+export function injectRoot(html, innerHtml) {
+  if (/<div id="root"><\/div>/i.test(html)) {
+    return html.replace(
+      /<div id="root"><\/div>/i,
+      `<div id="root">${innerHtml}</div>`,
+    )
+  }
+  if (/<div id="root">[\s\S]*?<\/div>/i.test(html)) {
+    return html.replace(
+      /<div id="root">[\s\S]*?<\/div>/i,
+      `<div id="root">${innerHtml}</div>`,
+    )
+  }
+  return html.replace(/<\/body>/i, `<div id="root">${innerHtml}</div></body>`)
+}
+
+export function renderArticleRoot(article) {
+  const title = escapeText(article.titleAr)
+  const excerpt = escapeText(article.excerptAr || '')
+  const body = articleBodyHtml(article)
+  const published = escapeText(article.publishedAt || '')
+  const image = article.image
+    ? `<div class="ssr-cover"><img src="${escapeText(absoluteImage(article.image))}" alt="${escapeText(article.imageAltAr || article.titleAr)}" /></div>`
+    : ''
+  const serviceLink = article.serviceSlug
+    ? `<p><a href="/services/${escapeText(article.serviceSlug)}">دليل المهنة المرتبط</a></p>`
+    : ''
+
+  return `<main class="ssr-article" data-ssr-article="${escapeText(article.slug)}">
+  <article>
+    <h1>${title}</h1>
+    ${published ? `<p class="ssr-date">نُشر في ${published}</p>` : ''}
+    ${excerpt ? `<p class="ssr-excerpt">${excerpt}</p>` : ''}
+    ${image}
+    <div class="ssr-body">${body}</div>
+    ${serviceLink}
+  </article>
+</main>`
+}
+
+export function articleJsonLd(article) {
+  const path = `/blog/${article.slug}`
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.titleAr,
+    description: article.metaDescriptionAr || article.excerptAr || article.titleAr,
+    datePublished: article.publishedAt || undefined,
+    dateModified: article.updatedAt || article.publishedAt || undefined,
+    inLanguage: 'ar-SA',
+    mainEntityOfPage: absoluteUrl(path),
+    image: article.image ? [absoluteImage(article.image)] : undefined,
+    publisher: {
+      '@type': 'Organization',
+      name: 'ساعدني',
+      url: absoluteUrl('/'),
+    },
+  }
+  return JSON.stringify(data)
+}
+
+export function notFoundHtml(message = 'الصفحة غير موجودة') {
+  return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>404 | ساعدني</title>
+</head>
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:4rem 1rem">
+  <p>404</p>
+  <h1>${escapeText(message)}</h1>
+  <p><a href="/">العودة للرئيسية</a></p>
+</body>
+</html>`
+}

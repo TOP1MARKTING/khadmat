@@ -28,6 +28,20 @@ function loadCatalog() {
   }
 }
 
+function loadSaUnique() {
+  try {
+    return JSON.parse(readFileSync(join(here, 'sa-unique.json'), 'utf8'))
+  } catch {
+    try {
+      return JSON.parse(
+        readFileSync(join(process.cwd(), 'public', 'sa-unique.json'), 'utf8'),
+      )
+    } catch {
+      return { pages: [] }
+    }
+  }
+}
+
 function normalizePath(raw) {
   if (!raw) return '/'
   let p = String(raw).split('?')[0].split('#')[0]
@@ -41,24 +55,40 @@ export default function handler(req, res) {
   const url = new URL(incoming, 'https://www.saedniksa.com')
   const path = normalizePath(url.searchParams.get('path') || '/')
   const catalog = loadCatalog()
+  const saUnique = loadSaUnique()
+  const uniqueKeys = new Set(
+    (saUnique.pages || []).map(
+      (p) => `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`,
+    ),
+  )
   const isLocalMatrix = path === '/sa' || path.startsWith('/sa/')
+  const isUniqueSa = uniqueKeys.has(path)
   const isAdmin = path === '/admin' || path.startsWith('/admin/')
-  const page = catalog[path] || {
-    path,
-    title: isLocalMatrix
-      ? 'دليل محلي | ساعدني'
-      : isAdmin
-        ? 'إدارة المحتوى | ساعدني'
-        : 'ساعدني | Saedni',
-    description: isLocalMatrix
-      ? 'صفحة محلية معرفية — غير مخصّصة للفهرسة في المرحلة الحالية.'
-      : 'مرجع معرفي للمهن والخدمات في المملكة العربية السعودية.',
-    image: DEFAULT_IMAGE,
-    robots: 'noindex,nofollow',
-    type: 'website',
-  }
-  if (isLocalMatrix || isAdmin) {
+  const page = catalog[path]
+    ? { ...catalog[path] }
+    : {
+        path,
+        title: isLocalMatrix
+          ? 'دليل محلي | ساعدني'
+          : isAdmin
+            ? 'إدارة المحتوى | ساعدني'
+            : 'ساعدني | Saedni',
+        description: isLocalMatrix
+          ? 'صفحة محلية معرفية للمهن والخدمات.'
+          : 'مرجع معرفي للمهن والخدمات في المملكة العربية السعودية.',
+        image: DEFAULT_IMAGE,
+        robots: isLocalMatrix
+          ? isUniqueSa
+            ? 'index,follow'
+            : 'noindex,follow'
+          : 'noindex,nofollow',
+        type: 'website',
+      }
+
+  if (isAdmin) {
     page.robots = 'noindex,nofollow'
+  } else if (isLocalMatrix && !isUniqueSa && !catalog[path]?.uniqueSa) {
+    page.robots = 'noindex,follow'
   }
 
   const html = renderShareHtml({

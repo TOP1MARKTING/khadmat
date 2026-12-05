@@ -34,6 +34,7 @@ export function ServicesPage() {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const activeCategory = params.get('category') || 'all'
+  const hasCategoryFilter = Boolean(params.get('category'))
   const [query, setQuery] = useState('')
   const [suggestOpen, setSuggestOpen] = useState(false)
   const [activeSuggest, setActiveSuggest] = useState(0)
@@ -45,6 +46,7 @@ export function ServicesPage() {
     descriptionAr: 'تصفح مهن وخدمات ساعدني في مدن المملكة العربية السعودية.',
     descriptionEn: 'Browse Saedni trades and services across Saudi Arabia.',
     canonicalPath: '/services',
+    robots: hasCategoryFilter ? 'noindex,follow' : 'index,follow',
   })
 
   const categoryCounts = useMemo(() => {

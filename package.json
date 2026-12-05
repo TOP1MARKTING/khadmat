@@ -8,6 +8,8 @@
     "build": "node scripts/generate-sitemap.mjs && tsc --noEmit && vite build && node scripts/prerender-meta.mjs",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "audit:sitemap": "node scripts/audit-sitemap-services.mjs",
+    "qa:seo": "node scripts/qa-sa-shells.mjs",
+    "qa:blog-ssr": "node scripts/qa-blog-ssr.mjs",
     "preview": "vite preview",
     "seed:build": "vite-node scripts/build-seed-payload.ts",
     "seed:firestore": "node scripts/seed-firestore.mjs",

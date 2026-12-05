@@ -1,10 +1,10 @@
 /**
  * Edge middleware:
- * - Social/share bots → /api/share-preview (page-specific OG meta without JS)
- * - Real HTTP 404 for commercial Phase-2 routes
- * - Real HTTP 404 for unknown public paths (SPA no longer returns 200 for junk URLs)
- * Known knowledge pages + /admin + /blog/* (CMS) + static assets pass through.
- * Note: Googlebot is intentionally NOT rewritten (renders JS).
+ * - Trailing slash → 308 (all public paths)
+ * - Filter query URLs → X-Robots-Tag noindex + keep URL
+ * - /blog/:slug → request-time Firebase SSR (/api/blog-ssr)
+ * - Social/share bots → /api/share-preview (non-blog) or blog SSR
+ * - Real HTTP 404 for unknown paths / commercial Phase-2 routes
  */
 import { next } from '@vercel/edge'
 import { ALLOW_EXACT, ALLOW_PREFIXES } from './path-allowlist.js'
@@ -14,7 +14,7 @@ const SHARE_BOTS =
 
 export const config = {
   matcher: [
-    '/((?!_next/|api/|favicon\\.ico|favicon\\.png|favicon-\\d+\\.png|apple-touch-icon\\.png|logo\\.png|robots\\.txt|sitemap\\.xml|google[^/]+\\.html|seo-catalog\\.json).*)',
+    '/((?!_next/|api/|favicon\\.ico|favicon\\.png|favicon-\\d+\\.png|apple-touch-icon\\.png|logo\\.png|robots\\.txt|google[^/]+\\.html|seo-catalog\\.json|sa-unique\\.json|sitemap-static\\.json).*)',
   ],
 }
 
@@ -56,6 +56,17 @@ function isAllowed(pathname) {
   return false
 }
 
+function blogSlugFromPath(pathname) {
+  if (!pathname.startsWith('/blog/')) return ''
+  const rest = pathname.slice('/blog/'.length)
+  if (!rest || rest.includes('/')) return ''
+  try {
+    return decodeURIComponent(rest)
+  } catch {
+    return rest
+  }
+}
+
 export default function middleware(request) {
   const url = new URL(request.url)
   let { pathname } = url
@@ -65,8 +76,14 @@ export default function middleware(request) {
     return next()
   }
 
-  // /blog/ and /blog/<slug>/ → canonical without trailing slash
-  if (pathname === '/blog/' || /^\/blog\/.+\/$/.test(pathname)) {
+  // Dynamic sitemap (includes Firebase articles + unique /sa)
+  if (pathname === '/sitemap.xml') {
+    const sitemapUrl = new URL('/api/sitemap', url.origin)
+    return fetch(sitemapUrl)
+  }
+
+  // Trailing slash → canonical slashless (keep query string)
+  if (pathname.length > 1 && pathname.endsWith('/')) {
     url.pathname = pathname.replace(/\/+$/, '') || '/'
     return Response.redirect(url, 308)
   }
@@ -82,6 +99,24 @@ export default function middleware(request) {
 
   if (!isAllowed(pathname)) {
     return notFound()
+  }
+
+  // Filter URLs: crawlable but noindex; canonical handled in HTML/JS to base path
+  const isBlogFilter = pathname === '/blog' && url.searchParams.has('service')
+  const isServicesFilter =
+    pathname === '/services' && url.searchParams.has('category')
+  if (isBlogFilter || isServicesFilter) {
+    const res = next()
+    res.headers.set('x-robots-tag', 'noindex, follow')
+    return res
+  }
+
+  // Blog articles: always SSR from Firebase (users + Googlebot + share bots)
+  const articleSlug = blogSlugFromPath(pathname)
+  if (articleSlug) {
+    const ssr = new URL('/api/blog-ssr', url.origin)
+    ssr.searchParams.set('slug', articleSlug)
+    return fetch(ssr)
   }
 
   const ua = request.headers.get('user-agent') || ''

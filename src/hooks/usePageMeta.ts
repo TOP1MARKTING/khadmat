@@ -70,7 +70,6 @@ export function usePageMeta({
     const title = lang === 'ar' ? titleAr : titleEn
     const description = lang === 'ar' ? descriptionAr : descriptionEn
     const imageUrl = toAbsoluteImage(image)
-    const indexable = Boolean(canonicalPath) && !robots.includes('noindex')
 
     document.title = title
     upsertMeta('name', 'description', description)
@@ -88,8 +87,9 @@ export function usePageMeta({
     upsertMeta('name', 'twitter:description', description)
     upsertMeta('name', 'twitter:image', imageUrl)
 
-    if (indexable) {
-      const url = absoluteUrl(canonicalPath!)
+    // Canonical is independent of robots so filter URLs can be noindex + canonical to the base page.
+    if (canonicalPath) {
+      const url = absoluteUrl(canonicalPath)
       upsertLink('canonical', url)
       upsertMeta('property', 'og:url', url)
     } else {

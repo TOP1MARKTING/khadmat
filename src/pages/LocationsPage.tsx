@@ -12,9 +12,9 @@ export function LocationsPage() {
     titleAr: 'اختر مدينتك | ساعدني',
     titleEn: 'Choose your city | Saedni',
     descriptionAr:
-      'استكشف معلومات المهن والخدمات المحلية في مدن المملكة العربية السعودية مع ساعدني.',
+      'صفحات المدن في ساعدني تشرح سياق المهن محلياً: من التشطيب والصيانة إلى النظافة والنقل، مع روابط لأدلة المهن ومقالات المدونة.',
     descriptionEn:
-      'Explore local trades and services information across Saudi Arabia cities with Saedni.',
+      'City pages explain local trade context — finishing, maintenance, cleaning, and moving — with links to trade guides and blog articles.',
     canonicalPath: '/locations',
   })
 
@@ -26,10 +26,30 @@ export function LocationsPage() {
           eyebrow={t('التغطية المحلية', 'Local coverage')}
           title={t('اختر مدينتك', 'Choose your city')}
           description={t(
-            'اكتشف المعلومات المتعلقة بالخدمات والمهن في مدن المملكة العربية السعودية.',
-            'Discover service and trade information across Saudi Arabia cities.',
+            'صفحات المدن في ساعدني تشرح سياق المهن محلياً: من التشطيب والصيانة إلى النظافة والنقل، مع روابط لأدلة المهن ومقالات المدونة.',
+            'City pages explain local trade context — finishing, maintenance, cleaning, and moving — with links to trade guides and blog articles.',
           )}
         />
+
+        <div className="mt-6 max-w-3xl space-y-3 text-sm leading-relaxed text-muted sm:text-base">
+          <p>
+            {t(
+              'اختر مدينتك لفتح فئات الخدمات والصفحات المحلية المرتبطة بها. إذا كنت تقارن بين مهن عامة دون مدينة محددة، ابدأ من دليل المهن أو المدونة.',
+              'Pick your city to open linked service categories and local pages. For trade guides without a city focus, start from the services directory or the blog.',
+            )}
+          </p>
+          <p className="flex flex-wrap gap-x-3 gap-y-1">
+            <Link className="text-brand hover:underline" to="/services">
+              {t('دليل المهن', 'Trade guides')}
+            </Link>
+            <Link className="text-brand hover:underline" to="/blog">
+              {t('المدونة', 'Blog')}
+            </Link>
+            <Link className="text-brand hover:underline" to="/services/general-contracting">
+              {t('المقاولات العامة', 'General contracting')}
+            </Link>
+          </p>
+        </div>
 
         <div className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {cities.map((city) => (

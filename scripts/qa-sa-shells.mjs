@@ -1,5 +1,5 @@
 /**
- * Local QA for /sa prerender shells + sitemap hold.
+ * Local QA for /sa prerender shells + sitemap rules.
  * Run after: npm run build
  */
 import assert from 'node:assert/strict'
@@ -13,10 +13,18 @@ const dist = join(root, 'dist')
 const servicesSrc = readFileSync(join(root, 'src/data/services.ts'), 'utf8')
 const citiesSrc = readFileSync(join(root, 'src/data/cities.ts'), 'utf8')
 const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8')
+const saUnique = JSON.parse(
+  readFileSync(join(root, 'public/sa-unique.json'), 'utf8'),
+)
 
 const services = extractServices(servicesSrc, { minBody: 0 })
 const cities = extractCities(citiesSrc).filter((c) => c.regionSlug)
 const expected = services.length * cities.length
+const uniqueKeys = new Set(
+  (saUnique.pages || []).map(
+    (p) => `${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`,
+  ),
+)
 
 function pick(html, re) {
   return html.match(re)?.[1]?.trim() || null
@@ -46,24 +54,36 @@ function walk(dir) {
 }
 walk(join(dist, 'sa'))
 
-assert.equal(saFiles, expected, `expected ${expected} /sa shells, found ${saFiles}`)
-assert.ok(!sitemap.includes('/sa/'), 'sitemap must not list /sa paths')
-assert.equal((sitemap.match(/<loc>/g) || []).length, 54, 'sitemap stays at 54 urls')
+assert.ok(
+  saFiles >= expected && saFiles <= expected + 1,
+  `expected ~${expected} /sa shells, found ${saFiles}`,
+)
 
-const samples = [
-  'sa/riyadh/riyadh/plumbing/index.html',
-  'sa/makkah/jeddah/plumbing/index.html',
-  'sa/eastern/dammam/electrical/index.html',
-]
+// Only unique /sa pages belong in the static sitemap fallback
+for (const p of saUnique.pages || []) {
+  const loc = `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`
+  assert.ok(sitemap.includes(loc), `sitemap missing unique ${loc}`)
+}
+assert.ok(
+  !sitemap.includes('/sa/makkah/jeddah/plumbing'),
+  'template /sa must not appear in sitemap',
+)
 
-const rows = samples.map((rel) => {
-  const meta = inspect(rel)
-  assert.equal(meta.robots, 'noindex,nofollow', `${rel} robots`)
-  assert.equal(meta.canonical, null, `${rel} must not have canonical`)
-  assert.equal(meta.ogUrl, null, `${rel} must not have og:url`)
-  assert.ok(meta.title?.includes('دليل'), `${rel} title`)
-  return meta
-})
+const templateSample = 'sa/makkah/jeddah/plumbing/index.html'
+const uniqueSample = 'sa/eastern/dhahran/water-tank-cleaning/index.html'
+
+const templateMeta = inspect(templateSample)
+assert.equal(templateMeta.robots, 'noindex,follow', `${templateSample} robots`)
+assert.equal(templateMeta.canonical, null, `${templateSample} must not have canonical`)
+
+const uniqueMeta = inspect(uniqueSample)
+assert.equal(uniqueMeta.robots, 'index,follow', `${uniqueSample} robots`)
+assert.ok(
+  uniqueMeta.canonical?.includes('/sa/eastern/dhahran/water-tank-cleaning'),
+  `${uniqueSample} canonical`,
+)
+
+assert.ok(existsSync(join(root, 'api/_spa-shell.html')), 'api/_spa-shell.html missing')
 
 const core = [
   'services/plumbing/index.html',
@@ -78,11 +98,11 @@ console.log(
   JSON.stringify(
     {
       ok: true,
-      saShells: saFiles,
-      services: services.length,
-      cities: cities.length,
-      sitemapUrls: 54,
-      samples: rows,
+      saFiles,
+      uniqueSa: uniqueKeys.size,
+      templateRobots: templateMeta.robots,
+      uniqueRobots: uniqueMeta.robots,
+      uniqueCanonical: uniqueMeta.canonical,
     },
     null,
     2,

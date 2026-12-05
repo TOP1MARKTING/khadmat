@@ -1,8 +1,10 @@
 /**
- * Build-time sitemap for Phase 1 knowledge pages only.
- * Excludes: commercial paths, /sa/* matrices, admin, drafts.
- * Omits lastmod — no fabricated dates.
- * Also writes seo-catalog.json for share-preview / prerender.
+ * Build-time sitemap artifacts for Phase 1 knowledge pages.
+ * Production /sitemap.xml is served dynamically by api/sitemap.js (Firebase articles).
+ * This script writes:
+ * - public/sitemap.xml (static fallback without live articles)
+ * - public|api sitemap-static.json + sa-unique.json (for dynamic sitemap)
+ * - seo-catalog.json, path-allowlist.js, vercel.json
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
@@ -10,7 +12,6 @@ import { fileURLToPath } from 'node:url'
 import {
   SITE,
   buildSeoCatalog,
-  extractArticles,
   extractCities,
   extractServices,
 } from './lib/seo-catalog.mjs'
@@ -20,7 +21,7 @@ const root = resolve(__dirname, '..')
 
 const servicesSrc = readFileSync(resolve(root, 'src/data/services.ts'), 'utf8')
 const citiesSrc = readFileSync(resolve(root, 'src/data/cities.ts'), 'utf8')
-const blogSrc = readFileSync(resolve(root, 'src/data/blog.ts'), 'utf8')
+const saUniqueSrc = readFileSync(resolve(root, 'src/data/saUniqueContent.ts'), 'utf8')
 
 /** Hold newly completed guides for a separate sitemap publish review. */
 const SITEMAP_CONTENT_HOLD = new Set([
@@ -31,6 +32,17 @@ const SITEMAP_CONTENT_HOLD = new Set([
   'facility-management',
 ])
 
+const STATIC_LASTMOD = {
+  '/': '2026-12-06',
+  '/services': '2026-12-06',
+  '/locations': '2026-12-06',
+  '/about': '2026-11-30',
+  '/contact': '2026-11-30',
+  '/blog': '2026-12-06',
+  '/privacy': '2026-11-30',
+  '/terms': '2026-11-30',
+}
+
 /** Full eligible guides (for meta catalog / prerender). */
 const servicesEligible = extractServices(servicesSrc, { minBody: 120 })
 /** Sitemap: eligible guides minus held slugs awaiting separate publish review. */
@@ -40,12 +52,46 @@ const servicesForSitemap = servicesEligible.filter(
 /** Routing allowlist: every real service detail page must not hard-404. */
 const servicesForRoutes = extractServices(servicesSrc, { minBody: 0 })
 const cities = extractCities(citiesSrc)
-const articles = extractArticles(blogSrc)
+
+function extractSaUnique(src) {
+  const pages = []
+  const blocks = src.split(/\{\s*\n\s*regionSlug:/)
+  for (let i = 1; i < blocks.length; i++) {
+    const block = blocks[i]
+    const regionSlug = block.match(/^\s*'([^']+)'/)?.[1]
+    const citySlug = block.match(/citySlug:\s*'([^']+)'/)?.[1]
+    const serviceSlug = block.match(/serviceSlug:\s*'([^']+)'/)?.[1]
+    const updatedAt = block.match(/updatedAt:\s*'([^']+)'/)?.[1]
+    const introAr =
+      block.match(/introAr:\s*'((?:\\'|[^'])*)'/)?.[1]?.replace(/\\'/g, "'") ||
+      ''
+    const introArTpl = block.match(/introAr:\s*\n?\s*`([\s\S]*?)`/)?.[1]
+    const intro = (introArTpl || introAr || '').replace(/\\n/g, ' ').trim()
+    const pointsBlock = block.match(/pointsAr:\s*\[([\s\S]*?)\]/)?.[1] || ''
+    const pointsAr = [...pointsBlock.matchAll(/'((?:\\'|[^'])*)'/g)].map((m) =>
+      m[1].replace(/\\'/g, "'"),
+    )
+    if (!regionSlug || !citySlug || !serviceSlug) continue
+    if (intro.length < 120) continue
+    pages.push({
+      regionSlug,
+      citySlug,
+      serviceSlug,
+      updatedAt: updatedAt || STATIC_LASTMOD['/locations'],
+      indexable: true,
+      introAr: intro,
+      pointsAr,
+      introLen: intro.length,
+    })
+  }
+  return pages
+}
+
+const saUniquePages = extractSaUnique(saUniqueSrc)
 
 const serviceSlugsForSitemap = servicesForSitemap.map((s) => s.slug)
 const serviceSlugsForRoutes = servicesForRoutes.map((s) => s.slug)
 const citySlugs = cities.map((c) => c.slug)
-const articleSlugs = articles.map((a) => a.slug)
 
 const staticPaths = [
   '/',
@@ -58,18 +104,30 @@ const staticPaths = [
   '/terms',
 ]
 
-const urls = [
-  ...staticPaths,
-  ...serviceSlugsForSitemap.map((s) => `/services/${s}`),
-  ...citySlugs.map((c) => `/locations/${c}`),
-  ...articleSlugs.map((a) => `/blog/${a}`),
+/** Static indexable URLs (articles added at request time by api/sitemap.js). */
+const staticSitemapUrls = [
+  ...staticPaths.map((path) => ({
+    path,
+    lastmod: STATIC_LASTMOD[path] || '2026-12-06',
+  })),
+  ...serviceSlugsForSitemap.map((s) => ({
+    path: `/services/${s}`,
+    lastmod: '2026-12-06',
+  })),
+  ...citySlugs.map((c) => ({
+    path: `/locations/${c}`,
+    lastmod: c === 'jazan' ? '2026-12-06' : '2026-11-30',
+  })),
+  ...saUniquePages.map((p) => ({
+    path: `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`,
+    lastmod: p.updatedAt,
+  })),
 ]
 
 const routeUrls = [
   ...staticPaths,
   ...serviceSlugsForRoutes.map((s) => `/services/${s}`),
   ...citySlugs.map((c) => `/locations/${c}`),
-  ...articleSlugs.map((a) => `/blog/${a}`),
 ]
 
 function escapeXml(s) {
@@ -80,12 +138,15 @@ function escapeXml(s) {
     .replace(/"/g, '&quot;')
 }
 
-const body = urls
-  .map(
-    (path) => `  <url>
-    <loc>${escapeXml(SITE + (path === '/' ? '/' : path))}</loc>
-  </url>`,
-  )
+const body = staticSitemapUrls
+  .map((row) => {
+    const last = row.lastmod
+      ? `\n    <lastmod>${escapeXml(row.lastmod)}</lastmod>`
+      : ''
+    return `  <url>
+    <loc>${escapeXml(SITE + (row.path === '/' ? '/' : row.path))}</loc>${last}
+  </url>`
+  })
   .join('\n')
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -96,11 +157,39 @@ ${body}
 
 writeFileSync(resolve(root, 'public/sitemap.xml'), xml, 'utf8')
 
+const staticJson = `${JSON.stringify({ urls: staticSitemapUrls }, null, 2)}\n`
+writeFileSync(resolve(root, 'public/sitemap-static.json'), staticJson, 'utf8')
+writeFileSync(resolve(root, 'api/sitemap-static.json'), staticJson, 'utf8')
+
+const saUniqueJson = `${JSON.stringify({ pages: saUniquePages }, null, 2)}\n`
+writeFileSync(resolve(root, 'public/sa-unique.json'), saUniqueJson, 'utf8')
+writeFileSync(resolve(root, 'api/sa-unique.json'), saUniqueJson, 'utf8')
+
 const catalog = buildSeoCatalog({
   services: servicesEligible,
   cities,
-  articles,
+  articles: [], // live articles are SSR'd from Firebase; no stale build catalog entries
 })
+
+// Unique /sa pages become indexable in catalog/prerender
+for (const p of saUniquePages) {
+  const path = `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`
+  const service = servicesForRoutes.find((s) => s.slug === p.serviceSlug)
+  const city = cities.find((c) => c.slug === p.citySlug)
+  catalog[path] = {
+    path,
+    title: `دليل ${service?.nameAr || p.serviceSlug} في ${city?.nameAr || p.citySlug} | ساعدني`,
+    description: (p.introAr || '').slice(0, 160),
+    image: service?.image || '',
+    robots: 'index,follow',
+    type: 'website',
+    uniqueSa: true,
+    introAr: p.introAr,
+    pointsAr: p.pointsAr || [],
+    h1: `دليل ${service?.nameAr || p.serviceSlug} في ${city?.nameAr || p.citySlug}`,
+  }
+}
+
 const catalogJson = `${JSON.stringify(catalog, null, 2)}\n`
 writeFileSync(resolve(root, 'public/seo-catalog.json'), catalogJson, 'utf8')
 writeFileSync(resolve(root, 'api/seo-catalog.json'), catalogJson, 'utf8')
@@ -116,25 +205,24 @@ export const ALLOW_PREFIXES = ${JSON.stringify(allowPrefixes)};
 writeFileSync(resolve(root, 'path-allowlist.js'), allowlistJs, 'utf8')
 
 /**
- * SPA rewrites for known routes only — no catch-all.
- * Unknown paths fall through to Vercel filesystem → real HTTP 404.
- * Middleware remains a second layer for the same allowlist.
+ * SPA rewrites for known routes. Vercel serves prerendered dist/<path>/index.html
+ * from the filesystem first when present; these rewrites are the SPA fallback.
+ * Blog articles are handled by middleware → /api/blog-ssr.
+ * /sitemap.xml is rewritten in middleware to /api/sitemap (dynamic + Firebase).
  */
 const spaRewrites = [
-  // Do NOT rewrite google*.html — serve the static file from /public as-is.
   { source: '/', destination: '/index.html' },
   ...[...allowExact]
     .filter((p) => p !== '/')
     .sort()
     .map((p) => ({ source: p, destination: '/index.html' })),
-  // Trailing slash on blog index → same SPA shell as /blog
   { source: '/blog/', destination: '/index.html' },
-  // Dynamic admin + regional matrices (still SPA)
   { source: '/admin/:path*', destination: '/index.html' },
   { source: '/sa/:path*', destination: '/index.html' },
-  // CMS articles without rebuild (unknown slugs → app NotFoundPage)
   { source: '/blog/:path*', destination: '/index.html' },
 ]
+
+const dedupedRewrites = spaRewrites
 
 const vercelJson = {
   headers: [
@@ -155,7 +243,7 @@ const vercelJson = {
       headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
     },
   ],
-  rewrites: spaRewrites,
+  rewrites: dedupedRewrites,
 }
 
 writeFileSync(
@@ -165,5 +253,5 @@ writeFileSync(
 )
 
 console.log(
-  `sitemap.xml → ${urls.length} urls (${serviceSlugsForSitemap.length} services, ${citySlugs.length} cities, ${articleSlugs.length} articles); routes ${serviceSlugsForRoutes.length}; vercel rewrites → ${spaRewrites.length}; seo-catalog → ${Object.keys(catalog).length}`,
+  `sitemap artifacts → ${staticSitemapUrls.length} static urls (${serviceSlugsForSitemap.length} services, ${citySlugs.length} cities, ${saUniquePages.length} unique /sa); routes ${serviceSlugsForRoutes.length}; vercel rewrites → ${dedupedRewrites.length}; seo-catalog → ${Object.keys(catalog).length}`,
 )

@@ -1,9 +1,10 @@
 import { Link, useParams } from 'react-router-dom'
 import { useLanguage } from '@/context/LanguageContext'
+import { useCms } from '@/context/CmsContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getCity, cities } from '@/data/cities'
 import { getCategory, getRelatedServices, getService } from '@/data/services'
-import { getArticlesForLocation } from '@/data/blog'
+import { getSaUniqueContent, isSaIndexable } from '@/data/saUniqueContent'
 import { Badge } from '@/components/ui/Badge'
 import { ContactForm } from '@/components/forms/ContactForm'
 import { RelatedArticles } from '@/components/blog/RelatedArticles'
@@ -24,15 +25,35 @@ function locationIntro(
 export function ServiceLocationPage() {
   const { regionSlug, citySlug, serviceSlug } = useParams()
   const { t, lang, isAr } = useLanguage()
+  const { publishedArticles } = useCms()
   const city = getCity(citySlug || '')
   const service = getService(serviceSlug || '')
   const category = service ? getCategory(service.categorySlug) : undefined
   const related = service ? getRelatedServices(service.slug, 3) : []
-  const articles =
-    service && city ? getArticlesForLocation(service.slug, city.slug) : []
+  const unique =
+    regionSlug && citySlug && serviceSlug
+      ? getSaUniqueContent(regionSlug, citySlug, serviceSlug)
+      : undefined
+  const indexable =
+    Boolean(regionSlug && citySlug && serviceSlug) &&
+    isSaIndexable(regionSlug || '', citySlug || '', serviceSlug || '')
 
-  const valid =
-    city && service && city.regionSlug === regionSlug
+  const articles =
+    service && city
+      ? publishedArticles()
+          .filter(
+            (a) =>
+              a.serviceSlug === service.slug &&
+              (!a.citySlug || a.citySlug === city.slug),
+          )
+          .slice(0, 4)
+      : []
+
+  const valid = city && service && city.regionSlug === regionSlug
+  const path =
+    valid && city && service
+      ? `/sa/${city.regionSlug}/${city.slug}/${service.slug}`
+      : undefined
 
   usePageMeta({
     titleAr:
@@ -45,14 +66,16 @@ export function ServiceLocationPage() {
         : 'Page not found | Saedni',
     descriptionAr:
       valid && city && service
-        ? `دليل ${service.nameAr} في ${city.nameAr}، ${city.regionAr}. تعرّف على نطاق المهنة والسياق المحلي قبل التنفيذ.`
+        ? unique?.introAr.slice(0, 160) ||
+          `دليل ${service.nameAr} في ${city.nameAr}، ${city.regionAr}. تعرّف على نطاق المهنة والسياق المحلي قبل التنفيذ.`
         : '',
     descriptionEn:
       valid && city && service
-        ? `${service.nameEn} guide in ${city.nameEn}, ${city.regionEn}. Learn the trade scope and local context before work starts.`
+        ? unique?.introEn.slice(0, 160) ||
+          `${service.nameEn} guide in ${city.nameEn}, ${city.regionEn}. Learn the trade scope and local context before work starts.`
         : '',
-    canonicalPath: undefined,
-    robots: 'noindex,nofollow',
+    canonicalPath: indexable ? path : undefined,
+    robots: indexable ? 'index,follow' : 'noindex,follow',
   })
 
   if (!valid || !city || !service) return <NotFoundPage />
@@ -60,6 +83,16 @@ export function ServiceLocationPage() {
   const serviceName = lang === 'ar' ? service.nameAr : service.nameEn
   const cityName = lang === 'ar' ? city.nameAr : city.nameEn
   const regionName = lang === 'ar' ? city.regionAr : city.regionEn
+  const lead = unique
+    ? lang === 'ar'
+      ? unique.introAr
+      : unique.introEn
+    : locationIntro(serviceName, cityName, regionName, isAr)
+  const points = unique
+    ? lang === 'ar'
+      ? unique.pointsAr
+      : unique.pointsEn
+    : []
 
   return (
     <div>
@@ -78,14 +111,15 @@ export function ServiceLocationPage() {
                   `${service.nameEn} guide in ${city.nameEn}`,
                 )}
               </h1>
-              <p className="body-lead mt-4">
-                {locationIntro(serviceName, cityName, regionName, isAr)}
-              </p>
+              <p className="body-lead mt-4">{lead}</p>
             </div>
             <div className="overflow-hidden rounded-md border border-line">
               <img
                 src={service.image}
-                alt={t(`${service.nameAr} في ${city.nameAr}`, `${service.nameEn} in ${city.nameEn}`)}
+                alt={t(
+                  `${service.nameAr} في ${city.nameAr}`,
+                  `${service.nameEn} in ${city.nameEn}`,
+                )}
                 className="aspect-[16/11] w-full object-cover"
               />
             </div>
@@ -96,6 +130,22 @@ export function ServiceLocationPage() {
       <div className="container-page section-pad">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_0.9fr]">
           <div className="space-y-12">
+            {points.length > 0 && (
+              <section>
+                <h2 className="heading-section">
+                  {t(
+                    `ما يهم في ${city.nameAr} قبل التنفيذ`,
+                    `What matters in ${city.nameEn} before you start`,
+                  )}
+                </h2>
+                <ul className="mt-4 list-disc space-y-2 pe-5 text-sm leading-relaxed text-muted sm:text-base">
+                  {points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             <section>
               <h2 className="heading-section">
                 {t(`لماذا صفحة ${city.nameAr}؟`, `Why a ${city.nameEn} page?`)}
@@ -105,6 +155,19 @@ export function ServiceLocationPage() {
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
                 {lang === 'ar' ? service.introAr : service.introEn}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                {t(
+                  'للدليل العام الكامل دون تخصيص مدينة، راجع صفحة المهنة، ولصفحة المدينة بكل المهن راجع دليل المدينة.',
+                  'For the full trade guide without a city focus, open the service page; for all trades in this city, open the city guide.',
+                )}{' '}
+                <Link className="text-brand hover:underline" to={`/services/${service.slug}`}>
+                  {t(`دليل ${service.nameAr}`, `${service.nameEn} guide`)}
+                </Link>
+                {' · '}
+                <Link className="text-brand hover:underline" to={`/locations/${city.slug}`}>
+                  {t(`خدمات في ${city.nameAr}`, `Services in ${city.nameEn}`)}
+                </Link>
               </p>
             </section>
 
