@@ -4,4 +4,6 @@ Disallow: /admin
 Disallow: /advertise-with-us
 Disallow: /rent-a-page
 
+# /sa/* is crawlable (noindex,follow in page meta) — do not Disallow.
 Sitemap: https://www.saedniksa.com/sitemap.xml
+

@@ -43,251 +43,311 @@
     },
     {
       "source": "/about",
-      "destination": "/index.html"
+      "destination": "/about/index.html"
     },
     {
       "source": "/admin",
-      "destination": "/index.html"
+      "destination": "/admin/index.html"
     },
     {
       "source": "/admin/login",
-      "destination": "/index.html"
+      "destination": "/admin/login/index.html"
     },
     {
       "source": "/blog",
-      "destination": "/index.html"
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/blog/أخطاء-تشطيب-الشقة-في-السعودية",
+      "destination": "/blog/أخطاء-تشطيب-الشقة-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/أنواع-الجبس-بورد-والأسقف-المعلقة-في-السعودية",
+      "destination": "/blog/أنواع-الجبس-بورد-والأسقف-المعلقة-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/أنواع-الدهانات-الداخلية-والخارجية-الفرق-بينها",
+      "destination": "/blog/أنواع-الدهانات-الداخلية-والخارجية-الفرق-بينها/index.html"
+    },
+    {
+      "source": "/blog/اختيار-قدرة-المكيف-المناسبة-للغرفة-في-السعودية",
+      "destination": "/blog/اختيار-قدرة-المكيف-المناسبة-للغرفة-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/السيراميك-أم-البورسلان-لأرضية-البيت",
+      "destination": "/blog/السيراميك-أم-البورسلان-لأرضية-البيت/index.html"
+    },
+    {
+      "source": "/blog/المكيف-لا-يبرد-اشهر-الاعطال-في-السعودية",
+      "destination": "/blog/المكيف-لا-يبرد-اشهر-الاعطال-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/انواع-الحشرات-المنزلية-وطريقة-مكافحة-كل-نوع-في-السعودية",
+      "destination": "/blog/انواع-الحشرات-المنزلية-وطريقة-مكافحة-كل-نوع-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/بنود-عقد-مقاولة-التشطيب-في-السعودية",
+      "destination": "/blog/بنود-عقد-مقاولة-التشطيب-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/تكلفة-تشطيب-الشقة-في-السعودية",
+      "destination": "/blog/تكلفة-تشطيب-الشقة-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/تنظيف-المكيفات-قبل-الصيف-في-السعودية",
+      "destination": "/blog/تنظيف-المكيفات-قبل-الصيف-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/عزل-الأسطح-المائي-والحراري-في-السعودية",
+      "destination": "/blog/عزل-الأسطح-المائي-والحراري-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/كل-كم-شهر-تنظف-خزانات-المياه-في-السعودية",
+      "destination": "/blog/كل-كم-شهر-تنظف-خزانات-المياه-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/كيف-تختار-المقاول-المناسب-قبل-التعاقد",
+      "destination": "/blog/كيف-تختار-المقاول-المناسب-قبل-التعاقد/index.html"
+    },
+    {
+      "source": "/blog/مراحل-تشطيب-الشقة-بالترتيب-الصحيح-في-السعودية",
+      "destination": "/blog/مراحل-تشطيب-الشقة-بالترتيب-الصحيح-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/مكافحة-النمل-الابيض-العلامات-والمراحل-في-السعودية",
+      "destination": "/blog/مكافحة-النمل-الابيض-العلامات-والمراحل-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/نظافة-ما-بعد-التشطيب-في-السعودية",
+      "destination": "/blog/نظافة-ما-بعد-التشطيب-في-السعودية/index.html"
     },
     {
       "source": "/contact",
-      "destination": "/index.html"
+      "destination": "/contact/index.html"
     },
     {
       "source": "/home",
-      "destination": "/index.html"
+      "destination": "/home/index.html"
     },
     {
       "source": "/locations",
-      "destination": "/index.html"
+      "destination": "/locations/index.html"
     },
     {
       "source": "/locations/abha",
-      "destination": "/index.html"
+      "destination": "/locations/abha/index.html"
     },
     {
       "source": "/locations/ahsa",
-      "destination": "/index.html"
+      "destination": "/locations/ahsa/index.html"
     },
     {
       "source": "/locations/al-baha",
-      "destination": "/index.html"
+      "destination": "/locations/al-baha/index.html"
     },
     {
       "source": "/locations/al-bukayriyah",
-      "destination": "/index.html"
+      "destination": "/locations/al-bukayriyah/index.html"
     },
     {
       "source": "/locations/al-kharj",
-      "destination": "/index.html"
+      "destination": "/locations/al-kharj/index.html"
     },
     {
       "source": "/locations/ar-rass",
-      "destination": "/index.html"
+      "destination": "/locations/ar-rass/index.html"
     },
     {
       "source": "/locations/arar",
-      "destination": "/index.html"
+      "destination": "/locations/arar/index.html"
     },
     {
       "source": "/locations/buraydah",
-      "destination": "/index.html"
+      "destination": "/locations/buraydah/index.html"
     },
     {
       "source": "/locations/dammam",
-      "destination": "/index.html"
+      "destination": "/locations/dammam/index.html"
     },
     {
       "source": "/locations/dhahran",
-      "destination": "/index.html"
+      "destination": "/locations/dhahran/index.html"
     },
     {
       "source": "/locations/hail",
-      "destination": "/index.html"
+      "destination": "/locations/hail/index.html"
     },
     {
       "source": "/locations/jazan",
-      "destination": "/index.html"
+      "destination": "/locations/jazan/index.html"
     },
     {
       "source": "/locations/jeddah",
-      "destination": "/index.html"
+      "destination": "/locations/jeddah/index.html"
     },
     {
       "source": "/locations/jubail",
-      "destination": "/index.html"
+      "destination": "/locations/jubail/index.html"
     },
     {
       "source": "/locations/khamis-mushait",
-      "destination": "/index.html"
+      "destination": "/locations/khamis-mushait/index.html"
     },
     {
       "source": "/locations/khobar",
-      "destination": "/index.html"
+      "destination": "/locations/khobar/index.html"
     },
     {
       "source": "/locations/madinah",
-      "destination": "/index.html"
+      "destination": "/locations/madinah/index.html"
     },
     {
       "source": "/locations/makkah",
-      "destination": "/index.html"
+      "destination": "/locations/makkah/index.html"
     },
     {
       "source": "/locations/najran",
-      "destination": "/index.html"
+      "destination": "/locations/najran/index.html"
     },
     {
       "source": "/locations/riyadh",
-      "destination": "/index.html"
+      "destination": "/locations/riyadh/index.html"
     },
     {
       "source": "/locations/sakaka",
-      "destination": "/index.html"
+      "destination": "/locations/sakaka/index.html"
     },
     {
       "source": "/locations/tabuk",
-      "destination": "/index.html"
+      "destination": "/locations/tabuk/index.html"
     },
     {
       "source": "/locations/taif",
-      "destination": "/index.html"
+      "destination": "/locations/taif/index.html"
     },
     {
       "source": "/locations/unaizah",
-      "destination": "/index.html"
+      "destination": "/locations/unaizah/index.html"
     },
     {
       "source": "/privacy",
-      "destination": "/index.html"
+      "destination": "/privacy/index.html"
     },
     {
       "source": "/services",
-      "destination": "/index.html"
+      "destination": "/services/index.html"
     },
     {
       "source": "/services/air-conditioning",
-      "destination": "/index.html"
+      "destination": "/services/air-conditioning/index.html"
     },
     {
       "source": "/services/apartment-finishing",
-      "destination": "/index.html"
+      "destination": "/services/apartment-finishing/index.html"
     },
     {
       "source": "/services/appliance-repair",
-      "destination": "/index.html"
+      "destination": "/services/appliance-repair/index.html"
     },
     {
       "source": "/services/ceramic-installation",
-      "destination": "/index.html"
+      "destination": "/services/ceramic-installation/index.html"
     },
     {
       "source": "/services/commercial-maintenance",
-      "destination": "/index.html"
+      "destination": "/services/commercial-maintenance/index.html"
     },
     {
       "source": "/services/electrical",
-      "destination": "/index.html"
+      "destination": "/services/electrical/index.html"
     },
     {
       "source": "/services/facility-management",
-      "destination": "/index.html"
+      "destination": "/services/facility-management/index.html"
     },
     {
       "source": "/services/furniture-assembly",
-      "destination": "/index.html"
+      "destination": "/services/furniture-assembly/index.html"
     },
     {
       "source": "/services/furniture-moving",
-      "destination": "/index.html"
+      "destination": "/services/furniture-moving/index.html"
     },
     {
       "source": "/services/general-contracting",
-      "destination": "/index.html"
+      "destination": "/services/general-contracting/index.html"
     },
     {
       "source": "/services/gypsum-board",
-      "destination": "/index.html"
+      "destination": "/services/gypsum-board/index.html"
     },
     {
       "source": "/services/home-cleaning",
-      "destination": "/index.html"
+      "destination": "/services/home-cleaning/index.html"
     },
     {
       "source": "/services/landscaping",
-      "destination": "/index.html"
+      "destination": "/services/landscaping/index.html"
     },
     {
       "source": "/services/leak-detection",
-      "destination": "/index.html"
+      "destination": "/services/leak-detection/index.html"
     },
     {
       "source": "/services/marble-porcelain",
-      "destination": "/index.html"
+      "destination": "/services/marble-porcelain/index.html"
     },
     {
       "source": "/services/office-cleaning",
-      "destination": "/index.html"
+      "destination": "/services/office-cleaning/index.html"
     },
     {
       "source": "/services/office-relocation",
-      "destination": "/index.html"
+      "destination": "/services/office-relocation/index.html"
     },
     {
       "source": "/services/packing",
-      "destination": "/index.html"
+      "destination": "/services/packing/index.html"
     },
     {
       "source": "/services/painting",
-      "destination": "/index.html"
+      "destination": "/services/painting/index.html"
     },
     {
       "source": "/services/pest-control",
-      "destination": "/index.html"
+      "destination": "/services/pest-control/index.html"
     },
     {
       "source": "/services/plumbing",
-      "destination": "/index.html"
+      "destination": "/services/plumbing/index.html"
     },
     {
       "source": "/services/post-construction-cleaning",
-      "destination": "/index.html"
+      "destination": "/services/post-construction-cleaning/index.html"
     },
     {
       "source": "/services/renovation",
-      "destination": "/index.html"
+      "destination": "/services/renovation/index.html"
     },
     {
       "source": "/services/storage",
-      "destination": "/index.html"
+      "destination": "/services/storage/index.html"
     },
     {
       "source": "/services/upholstery-cleaning",
-      "destination": "/index.html"
+      "destination": "/services/upholstery-cleaning/index.html"
     },
     {
       "source": "/services/water-tank-cleaning",
-      "destination": "/index.html"
+      "destination": "/services/water-tank-cleaning/index.html"
     },
     {
       "source": "/services/waterproofing",
-      "destination": "/index.html"
+      "destination": "/services/waterproofing/index.html"
     },
     {
       "source": "/terms",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/blog/",
-      "destination": "/index.html"
+      "destination": "/terms/index.html"
     },
     {
       "source": "/admin/:path*",
@@ -295,10 +355,6 @@
     },
     {
       "source": "/sa/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/blog/:path*",
       "destination": "/index.html"
     }
   ]

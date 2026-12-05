@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-sitemap.mjs && tsc --noEmit && vite build && node scripts/prerender-meta.mjs",
-    "sitemap": "node scripts/generate-sitemap.mjs",
+    "build": "node scripts/sync-articles.mjs && node scripts/generate-sitemap.mjs && tsc --noEmit && vite build && node scripts/prerender-meta.mjs",
+    "sitemap": "node scripts/sync-articles.mjs && node scripts/generate-sitemap.mjs",
+    "sync:articles": "node scripts/sync-articles.mjs",
     "audit:sitemap": "node scripts/audit-sitemap-services.mjs",
     "qa:seo": "node scripts/qa-sa-shells.mjs",
     "qa:blog-ssr": "node scripts/qa-blog-ssr.mjs",

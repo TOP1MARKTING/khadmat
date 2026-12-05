@@ -2,239 +2,303 @@
   "urls": [
     {
       "path": "/",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/about",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/contact",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/blog",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/privacy",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/terms",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/general-contracting",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/apartment-finishing",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/ceramic-installation",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/painting",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/marble-porcelain",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/gypsum-board",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/waterproofing",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/renovation",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/plumbing",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/electrical",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/air-conditioning",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/appliance-repair",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/leak-detection",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/home-cleaning",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
+    },
+    {
+      "path": "/services/office-cleaning",
+      "lastmod": "2026-12-05"
+    },
+    {
+      "path": "/services/upholstery-cleaning",
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/water-tank-cleaning",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/post-construction-cleaning",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/pest-control",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/furniture-moving",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/packing",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
+    },
+    {
+      "path": "/services/furniture-assembly",
+      "lastmod": "2026-12-05"
+    },
+    {
+      "path": "/services/office-relocation",
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/storage",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/landscaping",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
+    },
+    {
+      "path": "/services/facility-management",
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/services/commercial-maintenance",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/riyadh",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/al-kharj",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/jeddah",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/makkah",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/taif",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/madinah",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/dammam",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/khobar",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/dhahran",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/jubail",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/ahsa",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/abha",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/khamis-mushait",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/buraydah",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/unaizah",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/ar-rass",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/al-bukayriyah",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/hail",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/tabuk",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/jazan",
-      "lastmod": "2026-12-06"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/najran",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/al-baha",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/sakaka",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
       "path": "/locations/arar",
-      "lastmod": "2026-11-30"
+      "lastmod": "2026-12-05"
     },
     {
-      "path": "/sa/eastern/dhahran/water-tank-cleaning",
-      "lastmod": "2026-12-06"
+      "path": "/blog/أنواع-الجبس-بورد-والأسقف-المعلقة-في-السعودية",
+      "lastmod": "2026-12-05"
     },
     {
-      "path": "/sa/al-baha/al-baha/pest-control",
-      "lastmod": "2026-12-06"
+      "path": "/blog/تنظيف-المكيفات-قبل-الصيف-في-السعودية",
+      "lastmod": "2026-12-05"
     },
     {
-      "path": "/sa/eastern/dammam/ac",
-      "lastmod": "2026-12-06"
+      "path": "/blog/مكافحة-النمل-الابيض-العلامات-والمراحل-في-السعودية",
+      "lastmod": "2026-12-03"
     },
     {
-      "path": "/sa/riyadh/riyadh/plumbing",
-      "lastmod": "2026-12-06"
+      "path": "/blog/انواع-الحشرات-المنزلية-وطريقة-مكافحة-كل-نوع-في-السعودية",
+      "lastmod": "2026-12-03"
     },
     {
-      "path": "/sa/makkah/jeddah/water-tank-cleaning",
-      "lastmod": "2026-12-06"
+      "path": "/blog/كل-كم-شهر-تنظف-خزانات-المياه-في-السعودية",
+      "lastmod": "2026-12-03"
+    },
+    {
+      "path": "/blog/اختيار-قدرة-المكيف-المناسبة-للغرفة-في-السعودية",
+      "lastmod": "2026-12-02"
+    },
+    {
+      "path": "/blog/المكيف-لا-يبرد-اشهر-الاعطال-في-السعودية",
+      "lastmod": "2026-12-02"
+    },
+    {
+      "path": "/blog/أنواع-الدهانات-الداخلية-والخارجية-الفرق-بينها",
+      "lastmod": "2026-12-01"
+    },
+    {
+      "path": "/blog/السيراميك-أم-البورسلان-لأرضية-البيت",
+      "lastmod": "2026-12-01"
+    },
+    {
+      "path": "/blog/كيف-تختار-المقاول-المناسب-قبل-التعاقد",
+      "lastmod": "2026-12-01"
+    },
+    {
+      "path": "/blog/بنود-عقد-مقاولة-التشطيب-في-السعودية",
+      "lastmod": "2026-12-01"
+    },
+    {
+      "path": "/blog/أخطاء-تشطيب-الشقة-في-السعودية",
+      "lastmod": "2026-12-01"
+    },
+    {
+      "path": "/blog/مراحل-تشطيب-الشقة-بالترتيب-الصحيح-في-السعودية",
+      "lastmod": "2026-12-01"
+    },
+    {
+      "path": "/blog/تكلفة-تشطيب-الشقة-في-السعودية",
+      "lastmod": "2026-12-01"
+    },
+    {
+      "path": "/blog/نظافة-ما-بعد-التشطيب-في-السعودية",
+      "lastmod": "2026-12-01"
+    },
+    {
+      "path": "/blog/عزل-الأسطح-المائي-والحراري-في-السعودية",
+      "lastmod": "2026-12-01"
     }
   ]
 }

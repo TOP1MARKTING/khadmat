@@ -12,6 +12,7 @@ import {
 import { useLanguage } from '@/context/LanguageContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getCategory } from '@/data/services'
+import { cities as allCities } from '@/data/cities'
 import { getServiceIcon } from '@/lib/serviceIcons'
 import { useCms } from '@/context/CmsContext'
 import { RelatedArticles } from '@/components/blog/RelatedArticles'
@@ -40,16 +41,19 @@ export function ServiceDetailPage() {
     : []
   const cityArticles = articles.filter((a) => a.citySlug)
 
+  const titleAr = isPublic
+    ? `${service!.nameAr} في السعودية: الأنواع قبل التنفيذ | ساعدني`.slice(0, 60)
+    : 'خدمة غير موجودة | ساعدني'
+  const descAr = isPublic
+    ? (service!.metaDescriptionAr || service!.shortAr || '').slice(0, 155)
+    : ''
+
   usePageMeta({
-    titleAr: isPublic
-      ? `${service!.metaTitleAr || service!.nameAr} | دليل العميل | ساعدني`
-      : 'خدمة غير موجودة | ساعدني',
+    titleAr,
     titleEn: isPublic
-      ? `${service!.nameEn} | Customer guide | Saedni`
+      ? `${service!.nameEn} in Saudi Arabia: types before work | Saedni`
       : 'Service not found | Saedni',
-    descriptionAr: isPublic
-      ? service!.metaDescriptionAr || service!.shortAr || ''
-      : '',
+    descriptionAr: descAr,
     descriptionEn: isPublic ? service!.shortEn || '' : '',
     canonicalPath: isPublic ? `/services/${service!.slug}` : undefined,
     image: isPublic ? service!.image : undefined,
@@ -86,25 +90,72 @@ export function ServiceDetailPage() {
     (src, i, arr) => src && arr.indexOf(src) === i,
   )
 
+  const faqLd =
+    faq.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faq.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: { '@type': 'Answer', text: item.a },
+          })),
+        }
+      : null
+
   return (
     <div>
       <JsonLd
-        id={`service-${service.slug}`}
+        id={`breadcrumb-${service.slug}`}
         data={{
           '@context': 'https://schema.org',
-          '@type': 'WebPage',
-          name: service.nameAr,
-          description: service.metaDescriptionAr || service.shortAr,
-          url: absoluteUrl(`/services/${service.slug}`),
-          inLanguage: 'ar-SA',
-          isPartOf: { '@type': 'WebSite', name: 'ساعدني', url: absoluteUrl('/') },
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'الرئيسية',
+              item: absoluteUrl('/'),
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'المهن',
+              item: absoluteUrl('/services'),
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: service.nameAr,
+              item: absoluteUrl(`/services/${service.slug}`),
+            },
+          ],
         }}
       />
+      {faqLd ? <JsonLd id={`faq-${service.slug}`} data={faqLd} /> : null}
+      <nav
+        className="container-page pt-4 text-sm text-muted"
+        aria-label={t('مسار التنقل', 'Breadcrumb')}
+      >
+        <Link to="/" className="hover:text-brand">
+          {t('الرئيسية', 'Home')}
+        </Link>
+        {' / '}
+        <Link to="/services" className="hover:text-brand">
+          {t('المهن', 'Services')}
+        </Link>
+        {' / '}
+        <span className="text-ink">{name}</span>
+      </nav>
       {/* Modern photo hero */}
       <section className="relative isolate min-h-[320px] overflow-hidden border-b border-line sm:min-h-[420px]">
         <img
           src={service.image}
-          alt={name}
+          alt={`${name} في السعودية`}
+          width={1200}
+          height={675}
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 size-full object-cover"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,25,22,0.35)_0%,rgba(23,25,22,0.55)_45%,rgba(23,25,22,0.88)_100%)]" />
@@ -174,9 +225,12 @@ export function ServiceDetailPage() {
                       >
                         <img
                           src={src}
-                          alt={name}
+                          alt={`${name} — صورة توضيحية`}
+                          width={800}
+                          height={600}
                           className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
                           loading="lazy"
+                          decoding="async"
                         />
                       </div>
                     ))}
@@ -371,9 +425,12 @@ export function ServiceDetailPage() {
                       <div className="aspect-[16/10] overflow-hidden bg-cream">
                         <img
                           src={item.image}
-                          alt=""
+                          alt={lang === 'ar' ? item.nameAr : item.nameEn}
+                          width={640}
+                          height={400}
                           className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"
+                          decoding="async"
                         />
                       </div>
                       <div className="p-4">
@@ -393,6 +450,36 @@ export function ServiceDetailPage() {
               </div>
             </section>
           )}
+
+          <section className="mt-14">
+            <h2 className="heading-section">
+              {t('صفحات مدن مرتبطة بهذه المهنة', 'City pages linked to this trade')}
+            </h2>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {allCities
+                .filter((c) => c.regionSlug)
+                .slice(0, 8)
+                .map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      to={`/locations/${c.slug}`}
+                      className="inline-flex rounded-md border border-line px-3 py-2 text-sm hover:border-brand/30"
+                    >
+                      {lang === 'ar' ? c.nameAr : c.nameEn}
+                    </Link>
+                    <Link
+                      to={`/sa/${c.regionSlug}/${c.slug}/${service.slug}`}
+                      className="ms-1 inline-flex rounded-md border border-line px-3 py-2 text-sm text-brand hover:border-brand/30"
+                    >
+                      {t(
+                        `${service.nameAr} في ${c.nameAr}`,
+                        `${service.nameEn} in ${c.nameEn}`,
+                      )}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </section>
         </div>
       </div>
     </div>

@@ -12,6 +12,8 @@ interface ImportMetaEnv {
   readonly VITE_FIREBASE_MEASUREMENT_ID?: string
   readonly VITE_FIREBASE_ADMIN_EMAIL?: string
   readonly VITE_REVALIDATE_SECRET?: string
+  /** Vercel Deploy Hook URL — triggered on article publish for prerender rebuild */
+  readonly VITE_VERCEL_DEPLOY_HOOK?: string
 }
 
 interface ImportMeta {

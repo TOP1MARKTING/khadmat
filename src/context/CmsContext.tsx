@@ -299,8 +299,14 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       await saveArticleToFirestore(item)
       setSaveState('saved')
       setCmsError('')
-      // Warm SSR + sitemap caches so Google sees new/updated HTML without redeploy.
+      // Rebuild site so the new article is prerendered into /blog/{slug} HTML + sitemap.
       if (item.status === 'published' && item.slug) {
+        const deployHook = import.meta.env.VITE_VERCEL_DEPLOY_HOOK
+        if (deployHook) {
+          void fetch(deployHook, { method: 'POST', cache: 'no-store' }).catch(
+            () => {},
+          )
+        }
         const secret =
           import.meta.env.VITE_REVALIDATE_SECRET || 'saedni-revalidate'
         void fetch(

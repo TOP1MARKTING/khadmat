@@ -4,7 +4,7 @@ import { useCms } from '@/context/CmsContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getCity, cities } from '@/data/cities'
 import { getCategory, getRelatedServices, getService } from '@/data/services'
-import { getSaUniqueContent, isSaIndexable } from '@/data/saUniqueContent'
+import { getSaUniqueContent } from '@/data/saUniqueContent'
 import { Badge } from '@/components/ui/Badge'
 import { ContactForm } from '@/components/forms/ContactForm'
 import { RelatedArticles } from '@/components/blog/RelatedArticles'
@@ -34,9 +34,6 @@ export function ServiceLocationPage() {
     regionSlug && citySlug && serviceSlug
       ? getSaUniqueContent(regionSlug, citySlug, serviceSlug)
       : undefined
-  const indexable =
-    Boolean(regionSlug && citySlug && serviceSlug) &&
-    isSaIndexable(regionSlug || '', citySlug || '', serviceSlug || '')
 
   const articles =
     service && city
@@ -50,10 +47,6 @@ export function ServiceLocationPage() {
       : []
 
   const valid = city && service && city.regionSlug === regionSlug
-  const path =
-    valid && city && service
-      ? `/sa/${city.regionSlug}/${city.slug}/${service.slug}`
-      : undefined
 
   usePageMeta({
     titleAr:
@@ -74,8 +67,9 @@ export function ServiceLocationPage() {
         ? unique?.introEn.slice(0, 160) ||
           `${service.nameEn} guide in ${city.nameEn}, ${city.regionEn}. Learn the trade scope and local context before work starts.`
         : '',
-    canonicalPath: indexable ? path : undefined,
-    robots: indexable ? 'index,follow' : 'noindex,follow',
+    // Phase rule: /sa stays out of the index but passes link equity (follow).
+    canonicalPath: undefined,
+    robots: 'noindex,follow',
   })
 
   if (!valid || !city || !service) return <NotFoundPage />

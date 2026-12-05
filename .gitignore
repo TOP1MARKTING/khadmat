@@ -15,6 +15,10 @@ dist-ssr
 .env.local
 .env.*.local
 scripts/.seed-payload.json
+src/data/generated/
+api/articles-snapshot.json
+public/articles-snapshot.json
+api/_spa-shell.html
 firestore-debug.log
 firebase-debug.log
 *.log

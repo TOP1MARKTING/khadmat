@@ -21,18 +21,14 @@ export function BlogPage() {
   const Arrow = isAr ? ArrowLeft : ArrowRight
 
   usePageMeta({
-    titleAr: 'المدونة | مقالات المهن والخدمات | ساعدني',
-    titleEn: 'Blog | Trade articles | Saedni',
+    titleAr: 'مدونة ساعدني: مقالات عن الشغل والتنفيذ',
+    titleEn: 'Saedni blog: articles about the work',
     descriptionAr:
-      'مدونة ساعدني لمقالات المهن والخدمات في السعودية: تشطيب، مقاولات، دهانات، صيانة، ونظافة — مع روابط لأدلة المهن وصفحات المدن.',
+      'مقالات عملية عن التشطيب والمقاولات والصيانة والنظافة في السعودية مع روابط لأدلة المهن والمدن.',
     descriptionEn:
-      'Saedni blog for trade and service articles in Saudi Arabia — finishing, contracting, painting, maintenance, and cleaning, with links to trade guides and city pages.',
+      'Practical articles on finishing, contracting, maintenance, and cleaning in Saudi Arabia, with links to trade guides and cities.',
     canonicalPath: '/blog',
-    robots: hasServiceFilter
-      ? 'noindex,follow'
-      : articles.length === 0
-        ? 'noindex,follow'
-        : 'index,follow',
+    robots: hasServiceFilter ? 'noindex,follow' : 'index,follow',
   })
 
   const filtered = useMemo(() => {

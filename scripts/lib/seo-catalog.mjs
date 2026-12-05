@@ -28,6 +28,30 @@ function field(block, key) {
   return m?.[1]?.replace(/\\'/g, "'").replace(/\\n/g, ' ').trim() || ''
 }
 
+function stringArray(block, key) {
+  const m = block.match(new RegExp(`${key}:\\s*\\[([\\s\\S]*?)\\]`))
+  if (!m) return []
+  return [...m[1].matchAll(/'((?:\\\\'|[^'])*)'/g)].map((x) =>
+    x[1].replace(/\\'/g, "'"),
+  )
+}
+
+function faqArray(block, key = 'faqAr') {
+  const m = block.match(new RegExp(`${key}:\\s*\\[([\\s\\S]*?)\\n\\s*\\],`))
+  if (!m) return []
+  const items = []
+  const re =
+    /\{\s*q:\s*'((?:\\'|[^'])*)'\s*,\s*a:\s*'((?:\\'|[^'])*)'\s*,?\s*\}/g
+  let match
+  while ((match = re.exec(m[1]))) {
+    items.push({
+      q: match[1].replace(/\\'/g, "'"),
+      a: match[2].replace(/\\'/g, "'"),
+    })
+  }
+  return items
+}
+
 export function extractServices(src, { minBody = 0 } = {}) {
   const out = []
   const blocks = src.split(/\n\s*\{\s*\n\s*slug:\s*'/)
@@ -41,14 +65,26 @@ export function extractServices(src, { minBody = 0 } = {}) {
     if (minBody > 0 && bodyText.length < minBody) continue
     out.push({
       slug,
+      categorySlug: field(block, 'categorySlug'),
       nameAr: field(block, 'nameAr') || slug,
       nameEn: field(block, 'nameEn') || slug,
       shortAr: field(block, 'shortAr'),
       shortEn: field(block, 'shortEn'),
+      introAr: field(block, 'introAr'),
+      introEn: field(block, 'introEn'),
       metaTitleAr: field(block, 'metaTitleAr'),
       metaDescriptionAr: field(block, 'metaDescriptionAr'),
       image: field(block, 'image') || DEFAULT_IMAGE.replace(SITE, ''),
+      imageAltAr: field(block, 'imageAltAr') || field(block, 'nameAr') || slug,
+      bodyAr,
+      bodyEn: field(block, 'bodyEn'),
+      benefitsAr: stringArray(block, 'benefitsAr'),
+      stepsAr: stringArray(block, 'stepsAr'),
+      typesAr: stringArray(block, 'typesAr'),
+      faqAr: faqArray(block, 'faqAr'),
+      popular: /popular:\s*true/.test(block),
       bodyLen: bodyText.length,
+      updatedAt: field(block, 'seoUpdatedAt') || '',
     })
   }
   return out

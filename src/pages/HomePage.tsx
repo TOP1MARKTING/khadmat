@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -82,20 +83,40 @@ export function HomePage() {
   const popular = services.filter((s) => s.popular).slice(0, 6)
   const recentArticles = publishedArticles().slice(0, 3)
   const heroIndex = useHeroSlider()
+  // One hero in the DOM at a time → exactly one <h1> (no CSS-hidden duplicate).
+  const [isDesktop, setIsDesktop] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 640px)')
+    const apply = () => setIsDesktop(mq.matches)
+    apply()
+    mq.addEventListener('change', apply)
+    return () => mq.removeEventListener('change', apply)
+  }, [])
 
   usePageMeta({
-    titleAr: 'ساعدني | منصة المعلومات عن المهن والخدمات المحلية في السعودية',
-    titleEn: 'Saedni | Local trades & services information platform in Saudi Arabia',
+    titleAr: 'ساعدني | أدلة المهن والخدمات في السعودية',
+    titleEn: 'Saedni | Trade & service guides in Saudi Arabia',
     descriptionAr:
-      'ساعدني مرجع معرفي للمهن والخدمات في المملكة العربية السعودية — أدلة عملية تساعدك تفهم طبيعة الشغل ونطاقه قبل التنفيذ.',
+      'أدلة عربية تفهمك طبيعة الشغل ونطاقه وعلامات الجودة قبل ما تتفق مع أي حد في السعودية.',
     descriptionEn:
-      'Saedni is a knowledge reference for trades and services in Saudi Arabia — practical guides to understand the work and scope before you start.',
+      'Arabic guides that explain the work, scope, and quality signs before you agree with anyone in Saudi Arabia.',
     canonicalPath: '/',
     image: '/images/hero/hero-11-contracting-desktop.jpg',
   })
 
   return (
     <>
+      <JsonLd
+        id="organization"
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'ساعدني',
+          url: absoluteUrl('/'),
+          logo: absoluteUrl('/logo.png'),
+          sameAs: ['https://www.instagram.com/saedniksa/'],
+        }}
+      />
       <JsonLd
         id="website"
         data={{
@@ -110,7 +131,8 @@ export function HomePage() {
         }}
       />
       {/* ===== Mobile first fold: photo + overlapping modern sheet ===== */}
-      <section className="flex h-svh flex-col overflow-hidden border-b border-line sm:hidden">
+      {!isDesktop ? (
+      <section className="flex h-svh flex-col overflow-hidden border-b border-line">
         <div className="relative shrink-0">
           <MobileWideHero
             index={heroIndex}
@@ -156,9 +178,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* ===== Laptop: full-bleed photo hero ===== */}
-      <section className="relative isolate hidden min-h-[560px] overflow-x-hidden border-b-4 border-accent sm:block lg:min-h-[640px]">
+      ) : (
+      /* ===== Laptop: full-bleed photo hero ===== */
+      <section className="relative isolate min-h-[560px] overflow-x-hidden border-b-4 border-accent lg:min-h-[640px]">
         <div className="absolute inset-0">
           <HeroBackground index={heroIndex} />
         </div>
@@ -176,8 +198,8 @@ export function HomePage() {
               </p>
               <h1 className="reveal reveal-delay-1 text-4xl font-extrabold leading-[1.12] drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)] lg:text-5xl">
                 {t(
-                  'تحتاج خدمة لمنزلك؟ ابدأ بفهم الخدمة قبل التنفيذ.',
-                  'Need a home service? Understand it before execution.',
+                  'تحتاج خدمة لمنزلك؟ ابدأ بفهمها قبل التنفيذ.',
+                  'Need a home service? Understand it before you start.',
                 )}
               </h1>
               <p className="reveal reveal-delay-2 mt-5 max-w-2xl text-lg font-semibold leading-relaxed text-white/92 lg:text-xl">
@@ -203,6 +225,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* How Saedni helps */}
       <section className="border-b border-line bg-surface section-pad">

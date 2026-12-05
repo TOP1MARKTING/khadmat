@@ -1,21 +1,10 @@
-import { useEffect } from 'react'
-
-/** Inject a single JSON-LD script; replaces previous node with same id. */
+/** Server- and client-visible JSON-LD. Renders in the React tree (prerender + SSR). */
 export function JsonLd({ id, data }: { id: string; data: Record<string, unknown> }) {
-  useEffect(() => {
-    const scriptId = `jsonld-${id}`
-    let el = document.getElementById(scriptId) as HTMLScriptElement | null
-    if (!el) {
-      el = document.createElement('script')
-      el.type = 'application/ld+json'
-      el.id = scriptId
-      document.head.appendChild(el)
-    }
-    el.textContent = JSON.stringify(data)
-    return () => {
-      el?.remove()
-    }
-  }, [id, data])
-
-  return null
+  return (
+    <script
+      id={`jsonld-${id}`}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  )
 }

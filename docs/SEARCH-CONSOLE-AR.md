@@ -5,12 +5,19 @@
 1. ثبّت الدومين الأساسي `https://www.saedniksa.com` (HTTPS + تحويلات بدون حلقات).
 2. أضف الخاصية في Google Search Console (تفضيل Domain أو URL-prefix على www).
 3. أكمل التحقق من الملكية (DNS TXT أو ملف HTML — حسب اختيارك).
-4. أرسل الخريطة: `https://www.saedniksa.com/sitemap.xml` (ديناميكية: تشمل مقالات Firebase وصفحات `/sa` ذات النص الفريد فقط).
+4. أرسل الخريطة: `https://www.saedniksa.com/sitemap.xml`
+   - تضم: الصفحات الثابتة + **27** دليل مهنة + **24** مدينة + كل المقالات المنشورة
+   - مع `<lastmod>` — بدون `/sa/*`
 5. راقب التغطية:
-   - مسودات و404
-   - روابط فلترة `?service=` / `?category=` (`noindex` + canonical للأساس)
-   - صفحات `/sa/` القالبية (`noindex,follow` حتى يُضاف نص فريد في `saUniqueContent`)
-6. المقالات تُقدَّم بـ SSR من Firebase وقت الطلب (بدون redeploy). بعد النشر من اللوحة يُستدعى `/api/revalidate`.
-7. اختبر عناوين/أوصاف من نتائج الفحص الحي بعد النشر، لا من الافتراض.
+   - `/sa/*` = `noindex,follow` (تمرير الروابط دون فهرسة)
+   - فلاتر `?service=` / `?category=` = `noindex,follow`
+   - مقالات جديدة تظهر بعد **Deploy Hook** (إعادة بناء) عند النشر من `/admin`
+6. اختبر عناوين/أوصاف والمحتوى من HTML الأول (بدون JS) بعد النشر.
 
-`robots.txt` يشير للخريطة ولا يُستخدم كبديل لحماية المسودات (المسودات محمية بقواعد السحابة + عدم العرض العام).
+## Deploy Hook (مقالات Firebase)
+
+1. في Vercel → Project → Settings → Git → Deploy Hooks: أنشئ Hook باسم `article-publish`.
+2. ضع الرابط في متغير البيئة: `VITE_VERCEL_DEPLOY_HOOK`
+3. عند نشر مقال من الأدمن يُستدعى الـ Hook تلقائيًا لإعادة البناء وprerender لـ `/blog/{slug}`.
+
+`robots.txt` يشير للخريطة. المسودات محمية بقواعد Firestore + عدم العرض العام.
