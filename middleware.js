@@ -47,12 +47,31 @@ function isStaticAsset(pathname) {
   return /\.[a-zA-Z0-9]{1,8}$/.test(pathname)
 }
 
+function decodePath(pathname) {
+  try {
+    return decodeURIComponent(pathname)
+  } catch {
+    return pathname
+  }
+}
+
 function isAllowed(pathname) {
-  if (pathname === '/') return true
-  if (ALLOW_EXACT.has(pathname)) return true
-  if (ALLOW_PREFIXES.some((p) => pathname.startsWith(p))) return true
-  if (isStaticAsset(pathname)) return true
+  const path = decodePath(pathname)
+  if (path === '/') return true
+  if (ALLOW_EXACT.has(path) || ALLOW_EXACT.has(pathname)) return true
+  if (ALLOW_PREFIXES.some((p) => path.startsWith(p) || pathname.startsWith(p))) {
+    return true
+  }
+  if (isStaticAsset(path)) return true
   return false
+}
+
+function blogSlugFromPath(pathname) {
+  const path = decodePath(pathname)
+  if (!path.startsWith('/blog/')) return ''
+  const rest = path.slice('/blog/'.length)
+  if (!rest || rest.includes('/')) return ''
+  return rest
 }
 
 export default function middleware(request) {
@@ -90,16 +109,19 @@ export default function middleware(request) {
     return res
   }
 
+  // Articles: always SSR from Firebase so Arabic CMS slugs work without
+  // depending on static filesystem path encoding on Vercel.
+  const articleSlug = blogSlugFromPath(pathname)
+  if (articleSlug) {
+    const ssr = new URL('/api/blog-ssr', url.origin)
+    ssr.searchParams.set('slug', articleSlug)
+    return fetch(ssr)
+  }
+
   const ua = request.headers.get('user-agent') || ''
-  // Blog articles and known pages have prerendered shells — don't rewrite Googlebot.
-  // Share bots still get OG HTML for non-prerendered paths.
-  if (
-    SHARE_BOTS.test(ua) &&
-    !pathname.startsWith('/admin') &&
-    !pathname.startsWith('/blog/')
-  ) {
+  if (SHARE_BOTS.test(ua) && !pathname.startsWith('/admin')) {
     const preview = new URL('/api/share-preview', url.origin)
-    preview.searchParams.set('path', pathname)
+    preview.searchParams.set('path', decodePath(pathname))
     return fetch(preview)
   }
 
