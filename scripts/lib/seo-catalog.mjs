@@ -98,22 +98,71 @@ export function extractCities(src) {
     const nameAr = field(part, 'nameAr')
     const nameEn = field(part, 'nameEn')
     const regionSlug = field(part, 'regionSlug')
+    const regionAr = field(part, 'regionAr')
     const descriptionAr = field(part, 'descriptionAr')
     const descriptionEn = field(part, 'descriptionEn')
+    const bodyAr = field(part, 'bodyAr')
     const image = field(part, 'image')
+    const updatedAt = field(part, 'updatedAt')
     if (slug && nameAr && descriptionAr.length > 20) {
       out.push({
         slug,
         nameAr,
         nameEn,
         regionSlug,
+        regionAr,
         descriptionAr,
         descriptionEn,
+        bodyAr,
         image,
+        updatedAt,
       })
     }
   }
   return out
+}
+
+/** Indexable /sa editorial pages from saUniqueContent.ts */
+export function extractSaUnique(src) {
+  const out = []
+  const arrayMatch = src.match(
+    /export const saUniquePages:\s*SaUniquePage\[\]\s*=\s*\[([\s\S]*)\]\s*\n\s*const byKey/,
+  )
+  if (!arrayMatch) return out
+  const chunks = arrayMatch[1].split(/\n\s*\{\s*\n/)
+  for (const chunk of chunks) {
+    const regionSlug = field(chunk, 'regionSlug')
+    const citySlug = field(chunk, 'citySlug')
+    const serviceSlug = field(chunk, 'serviceSlug')
+    const introAr = field(chunk, 'introAr')
+    const introEn = field(chunk, 'introEn')
+    const updatedAt = field(chunk, 'updatedAt')
+    if (!regionSlug || !citySlug || !serviceSlug) continue
+    if (introAr.trim().length < 120) continue
+    out.push({
+      regionSlug,
+      citySlug,
+      serviceSlug,
+      introAr,
+      introEn,
+      pointsAr: stringArray(chunk, 'pointsAr'),
+      pointsEn: stringArray(chunk, 'pointsEn'),
+      updatedAt: updatedAt || '',
+      indexable: true,
+    })
+  }
+  return out
+}
+
+/** Percent-encode path for sitemap loc (Arabic-safe). */
+export function sitemapLoc(path) {
+  if (!path || path === '/') return `${SITE}/`
+  const normalized = path.startsWith('/') ? path : `/${path}`
+  const encoded = normalized
+    .split('/')
+    .map((seg, i) => (i === 0 ? '' : encodeURIComponent(seg)))
+    .join('/')
+  return `${SITE}${encoded}`
 }
 
 export function extractArticles(src) {

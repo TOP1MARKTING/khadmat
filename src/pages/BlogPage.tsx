@@ -9,6 +9,8 @@ import { getServiceIcon } from '@/lib/serviceIcons'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { ModernSelect } from '@/components/ui/ModernSelect'
 import { ArticleCard } from '@/components/blog/ArticleCard'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { absoluteUrl } from '@/lib/siteConfig'
 import { cn } from '@/lib/cn'
 
 export function BlogPage() {
@@ -76,6 +78,32 @@ export function BlogPage() {
 
   return (
     <div className="section-pad">
+      <JsonLd
+        id="organization-blog"
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'ساعدني',
+          url: absoluteUrl('/'),
+          logo: absoluteUrl('/logo.png'),
+        }}
+      />
+      {!hasServiceFilter ? (
+        <JsonLd
+          id="itemlist-blog"
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'مقالات مدونة ساعدني',
+            itemListElement: articles.map((a, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: a.titleAr,
+              url: absoluteUrl(`/blog/${a.slug}`),
+            })),
+          }}
+        />
+      ) : null}
       <div className="container-page">
         <SectionHeading
           as="h1"

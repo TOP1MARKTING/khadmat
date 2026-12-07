@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+// matchMedia keeps a single H1 in the DOM (mobile vs desktop hero)
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,10 +26,9 @@ import { getFeaturedCities } from '@/data/cities'
 import { categories } from '@/data/services'
 import { useCms } from '@/context/CmsContext'
 import {
+  HERO_IMAGE,
   HeroBackground,
-  HeroSlideDots,
   MobileWideHero,
-  useHeroSlider,
 } from '@/components/home/HeroBackground'
 import { ServiceSearch } from '@/components/home/ServiceSearch'
 import { ArticleCard } from '@/components/blog/ArticleCard'
@@ -82,7 +82,6 @@ export function HomePage() {
   const services = publishedServices()
   const popular = services.filter((s) => s.popular).slice(0, 6)
   const recentArticles = publishedArticles().slice(0, 3)
-  const heroIndex = useHeroSlider()
   // One hero in the DOM at a time → exactly one <h1> (no CSS-hidden duplicate).
   const [isDesktop, setIsDesktop] = useState(false)
   useEffect(() => {
@@ -101,7 +100,7 @@ export function HomePage() {
     descriptionEn:
       'Arabic guides that explain the work, scope, and quality signs before you agree with anyone in Saudi Arabia.',
     canonicalPath: '/',
-    image: '/images/hero/hero-11-contracting-desktop.jpg',
+    image: HERO_IMAGE.jpg,
   })
 
   return (
@@ -135,14 +134,10 @@ export function HomePage() {
       <section className="flex h-svh flex-col overflow-hidden border-b border-line">
         <div className="relative shrink-0">
           <MobileWideHero
-            index={heroIndex}
-            showDots={false}
             className="aspect-[5/3] w-full"
+            alt={t(HERO_IMAGE.altAr, HERO_IMAGE.altEn)}
           />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface to-transparent" />
-          <div className="absolute inset-x-0 bottom-4">
-            <HeroSlideDots index={heroIndex} />
-          </div>
         </div>
 
         <div className="relative z-10 -mt-5 flex min-h-0 flex-1 flex-col rounded-t-[1.75rem] bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-5 shadow-[0_-12px_40px_rgba(23,25,22,0.12)]">
@@ -182,7 +177,7 @@ export function HomePage() {
       /* ===== Laptop: full-bleed photo hero ===== */
       <section className="relative isolate min-h-[560px] overflow-x-hidden border-b-4 border-accent lg:min-h-[640px]">
         <div className="absolute inset-0">
-          <HeroBackground index={heroIndex} />
+          <HeroBackground />
         </div>
         <div className="relative flex h-full min-h-[560px] items-end lg:min-h-[640px]">
           <div className="container-page w-full pb-14 pt-10 lg:pb-16 lg:pt-14">
@@ -220,7 +215,6 @@ export function HomePage() {
             </div>
             <div className="reveal reveal-delay-3 mt-9 max-w-3xl">
               <ServiceSearch variant="hero" />
-              <HeroSlideDots index={heroIndex} className="mt-5" />
             </div>
           </div>
         </div>

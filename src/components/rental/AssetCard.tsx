@@ -63,7 +63,7 @@ export function AssetCard({ asset }: { asset: DigitalAsset }) {
           <Button size="sm">{t('تفاصيل الإيجار', 'Rental details')}</Button>
         </Link>
         <Link
-          to={`/sa/${city.regionSlug}/${city.slug}/${service.slug}`}
+          to={`/services/${service.slug}`}
           className="inline-flex h-9 items-center text-sm text-brand hover:underline"
         >
           {t('معاينة الصفحة', 'Preview page')}

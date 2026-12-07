@@ -1,8 +1,10 @@
 /**
  * Edge middleware:
+ * - /index.html → 301 /
  * - Trailing slash → 308
  * - Filter query URLs → X-Robots-Tag noindex
  * - Unknown paths (incl. unknown /blog/*) → real HTTP 404
+ * - /admin → X-Robots-Tag noindex
  * - Share bots → /api/share-preview (except when static shells exist)
  */
 import { next } from '@vercel/edge'
@@ -24,12 +26,21 @@ function notFound() {
 <head>
   <meta charset="utf-8" />
   <meta name="robots" content="noindex,nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>404 | ساعدني</title>
 </head>
-<body style="font-family:system-ui,sans-serif;text-align:center;padding:4rem 1rem">
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:4rem 1rem;line-height:1.7">
   <p>404</p>
   <h1>الصفحة غير موجودة</h1>
-  <p><a href="/">العودة للرئيسية</a></p>
+  <p>ربما تغيّر الرابط أو أن الصفحة غير متاحة.</p>
+  <p>
+    <a href="/">الرئيسية</a> ·
+    <a href="/services">أدلة المهن</a> ·
+    <a href="/blog">المدونة</a> ·
+    <a href="/locations">المدن</a> ·
+    <a href="/about">عن ساعدني</a> ·
+    <a href="/contact">تواصل</a>
+  </p>
 </body>
 </html>`,
     {
@@ -82,6 +93,12 @@ export default function middleware(request) {
     return next()
   }
 
+  // Duplicate home URL → permanent redirect
+  if (pathname === '/index.html' || pathname === '/index.htm') {
+    url.pathname = '/'
+    return Response.redirect(url, 301)
+  }
+
   if (pathname.length > 1 && pathname.endsWith('/')) {
     url.pathname = pathname.replace(/\/+$/, '') || '/'
     return Response.redirect(url, 308)
@@ -116,6 +133,12 @@ export default function middleware(request) {
     const ssr = new URL('/api/blog-ssr', url.origin)
     ssr.searchParams.set('slug', articleSlug)
     return fetch(ssr)
+  }
+
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    const res = next()
+    res.headers.set('x-robots-tag', 'noindex, nofollow, noarchive')
+    return res
   }
 
   const ua = request.headers.get('user-agent') || ''

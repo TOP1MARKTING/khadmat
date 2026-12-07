@@ -6,12 +6,12 @@ export function PrivacyPage() {
   const { t, isAr } = useLanguage()
 
   usePageMeta({
-    titleAr: 'سياسة الخصوصية | ساعدني',
-    titleEn: 'Privacy Policy | Saedni',
+    titleAr: 'سياسة الخصوصية في ساعدني | حماية البيانات',
+    titleEn: 'Saedni privacy policy | how we handle data',
     descriptionAr:
-      'كيف تتعامل منصة ساعدني مع البيانات في المرحلة الحالية: محتوى معرفي، تواصل عبر واتساب، وتخزين محلي محدود.',
+      'كيف تتعامل منصة ساعدني مع البيانات في المرحلة الحالية: محتوى معرفي، تواصل عبر واتساب، وتخزين محلي محدود دون بيع بيانات.',
     descriptionEn:
-      'How Saedni handles data in the current phase: knowledge content, WhatsApp contact, and limited local storage.',
+      'How Saedni handles data in the current phase: knowledge content, WhatsApp contact, and limited local storage without selling data.',
     canonicalPath: '/privacy',
   })
 

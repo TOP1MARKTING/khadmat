@@ -4,6 +4,9 @@ import { useCms } from '@/context/CmsContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getCity, cities } from '@/data/cities'
 import { categories, getPopularServices, services } from '@/data/services'
+import { localServiceHref } from '@/lib/saLinks'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { absoluteUrl } from '@/lib/siteConfig'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -20,22 +23,46 @@ export function CityPage() {
     : []
 
   usePageMeta({
-    titleAr: city ? `خدمات في ${city.nameAr} | ساعدني` : 'مدينة غير موجودة | ساعدني',
-    titleEn: city ? `Services in ${city.nameEn} | Saedni` : 'City not found | Saedni',
-    descriptionAr: city?.descriptionAr || '',
-    descriptionEn: city?.descriptionEn || '',
+    titleAr: city
+      ? `خدمات ${city.nameAr}: أدلة المهن المحلية | ساعدني`
+      : 'مدينة غير موجودة | ساعدني',
+    titleEn: city
+      ? `Services in ${city.nameEn}: local trade guides | Saedni`
+      : 'City not found | Saedni',
+    descriptionAr: city
+      ? (city.descriptionAr || '').slice(0, 155)
+      : '',
+    descriptionEn: city
+      ? (city.descriptionEn || '').slice(0, 155)
+      : '',
     canonicalPath: city ? `/locations/${city.slug}` : undefined,
     image: city?.image,
   })
 
   if (!city) return <NotFoundPage />
 
+  const body = lang === 'ar' ? city.bodyAr : city.bodyEn
+
   return (
     <div>
+      <JsonLd
+        id={`org-city-${city.slug}`}
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'ساعدني',
+          url: absoluteUrl('/'),
+          logo: absoluteUrl('/logo.png'),
+        }}
+      />
       <section className="relative overflow-hidden border-b border-line">
         <img
           src={city.image}
           alt={lang === 'ar' ? city.nameAr : city.nameEn}
+          width={1400}
+          height={900}
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 size-full object-cover"
         />
         <div className="absolute inset-0 bg-ink/70" />
@@ -51,14 +78,27 @@ export function CityPage() {
           </p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75">
             {t(
-              `استخدم هذه الصفحة لاختيار فئة المهنة ثم افتح الدليل المحلي في ${city.nameAr}، أو انتقل إلى دليل المهنة العام والمقالات المرتبطة للتنفيذ بخطوات أوضح.`,
-              `Use this page to pick a trade category and open the local guide in ${city.nameEn}, or jump to the general trade guide and related articles.`,
+              `استخدم هذه الصفحة لاختيار فئة المهنة ثم افتح الدليل المحلي في ${city.nameAr} إن وُجد، أو انتقل إلى دليل المهنة العام والمقالات المرتبطة.`,
+              `Use this page to pick a trade category and open the local guide in ${city.nameEn} when available, or jump to the general trade guide and related articles.`,
             )}
           </p>
         </div>
       </section>
 
       <div className="container-page section-pad space-y-14">
+        {body ? (
+          <section className="max-w-3xl">
+            <SectionHeading
+              title={t(`دليل محلي لـ ${city.nameAr}`, `Local guide for ${city.nameEn}`)}
+            />
+            <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted sm:text-base">
+              {body.split(/\n\n+/).map((para) => (
+                <p key={para.slice(0, 24)}>{para}</p>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         <section>
           <SectionHeading
             title={t('فئات الخدمات في المدينة', 'Service categories in this city')}
@@ -82,7 +122,7 @@ export function CityPage() {
                     {catServices.map((s) => (
                       <li key={s.slug}>
                         <Link
-                          to={`/sa/${city.regionSlug}/${city.slug}/${s.slug}`}
+                          to={localServiceHref(city.regionSlug, city.slug, s.slug)}
                           className="text-sm text-brand hover:underline"
                         >
                           {lang === 'ar' ? s.nameAr : s.nameEn}
@@ -102,7 +142,7 @@ export function CityPage() {
             {popular.map((service) => (
               <Link
                 key={service.slug}
-                to={`/sa/${city.regionSlug}/${city.slug}/${service.slug}`}
+                to={localServiceHref(city.regionSlug, city.slug, service.slug)}
                 className="flex items-center justify-between gap-4 px-4 py-4 hover:bg-cream sm:px-5"
               >
                 <div>

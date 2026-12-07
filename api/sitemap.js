@@ -7,6 +7,28 @@ import { join } from 'node:path'
 import { fetchPublishedArticles } from './_lib/firebase.mjs'
 import { SITE, escapeXml } from './_lib/html.mjs'
 
+function sitemapLoc(path) {
+  if (!path || path === '/') return `${SITE}/`
+  if (/^https?:\/\//i.test(path)) {
+    try {
+      const u = new URL(path)
+      const encoded = u.pathname
+        .split('/')
+        .map((seg, i) => (i === 0 ? '' : encodeURIComponent(decodeURIComponent(seg))))
+        .join('/')
+      return `${u.origin}${encoded || '/'}`
+    } catch {
+      return path
+    }
+  }
+  const normalized = path.startsWith('/') ? path : `/${path}`
+  const encoded = normalized
+    .split('/')
+    .map((seg, i) => (i === 0 ? '' : encodeURIComponent(seg)))
+    .join('/')
+  return `${SITE}${encoded}`
+}
+
 function loadJson(rel) {
   const candidates = [
     join(process.cwd(), rel),
@@ -58,7 +80,7 @@ export default async function handler(req, res) {
     const seen = new Set()
 
     function add(path, lastmod) {
-      const loc = path.startsWith('http') ? path : `${SITE}${path === '/' ? '/' : path}`
+      const loc = path.startsWith('http') ? sitemapLoc(path) : sitemapLoc(path)
       if (seen.has(loc)) return
       seen.add(loc)
       entries.push({ loc, lastmod: isoDay(lastmod) || undefined })

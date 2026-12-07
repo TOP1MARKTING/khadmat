@@ -4,7 +4,10 @@ import { useCms } from '@/context/CmsContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getCity, cities } from '@/data/cities'
 import { getCategory, getRelatedServices, getService } from '@/data/services'
-import { getSaUniqueContent } from '@/data/saUniqueContent'
+import { getSaUniqueContent, isSaIndexable } from '@/data/saUniqueContent'
+import { localServiceHref } from '@/lib/saLinks'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { absoluteUrl } from '@/lib/siteConfig'
 import { Badge } from '@/components/ui/Badge'
 import { ContactForm } from '@/components/forms/ContactForm'
 import { RelatedArticles } from '@/components/blog/RelatedArticles'
@@ -47,6 +50,9 @@ export function ServiceLocationPage() {
       : []
 
   const valid = city && service && city.regionSlug === regionSlug
+  const indexable =
+    Boolean(valid && regionSlug && citySlug && serviceSlug) &&
+    isSaIndexable(regionSlug!, citySlug!, serviceSlug!)
 
   usePageMeta({
     titleAr:
@@ -59,17 +65,19 @@ export function ServiceLocationPage() {
         : 'Page not found | Saedni',
     descriptionAr:
       valid && city && service
-        ? unique?.introAr.slice(0, 160) ||
+        ? (unique?.introAr || '').slice(0, 155) ||
           `دليل ${service.nameAr} في ${city.nameAr}، ${city.regionAr}. تعرّف على نطاق المهنة والسياق المحلي قبل التنفيذ.`
         : '',
     descriptionEn:
       valid && city && service
-        ? unique?.introEn.slice(0, 160) ||
+        ? (unique?.introEn || '').slice(0, 155) ||
           `${service.nameEn} guide in ${city.nameEn}, ${city.regionEn}. Learn the trade scope and local context before work starts.`
         : '',
-    // Phase rule: /sa stays out of the index but passes link equity (follow).
-    canonicalPath: undefined,
-    robots: 'noindex,follow',
+    canonicalPath:
+      indexable && regionSlug && citySlug && serviceSlug
+        ? `/sa/${regionSlug}/${citySlug}/${serviceSlug}`
+        : undefined,
+    robots: indexable ? 'index,follow' : 'noindex,follow',
   })
 
   if (!valid || !city || !service) return <NotFoundPage />
@@ -90,6 +98,42 @@ export function ServiceLocationPage() {
 
   return (
     <div>
+      {indexable ? (
+        <>
+          <JsonLd
+            id="organization-sa"
+            data={{
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'ساعدني',
+              url: absoluteUrl('/'),
+              logo: absoluteUrl('/logo.png'),
+            }}
+          />
+          <JsonLd
+            id={`breadcrumb-sa-${city.slug}-${service.slug}`}
+            data={{
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: absoluteUrl('/') },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: city.nameAr,
+                  item: absoluteUrl(`/locations/${city.slug}`),
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: `${service.nameAr} في ${city.nameAr}`,
+                  item: absoluteUrl(`/sa/${city.regionSlug}/${city.slug}/${service.slug}`),
+                },
+              ],
+            }}
+          />
+        </>
+      ) : null}
       <section className="border-b border-line bg-surface">
         <div className="container-page py-10 sm:py-12">
           <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end">
@@ -114,6 +158,10 @@ export function ServiceLocationPage() {
                   `${service.nameAr} في ${city.nameAr}`,
                   `${service.nameEn} in ${city.nameEn}`,
                 )}
+                width={960}
+                height={660}
+                fetchPriority="high"
+                decoding="async"
                 className="aspect-[16/11] w-full object-cover"
               />
             </div>
@@ -190,7 +238,10 @@ export function ServiceLocationPage() {
                   .filter((c) => c.regionSlug === city.regionSlug && c.slug !== city.slug)
                   .slice(0, 4)
                   .map((c) => (
-                    <Link key={c.slug} to={`/sa/${c.regionSlug}/${c.slug}/${service.slug}`}>
+                    <Link
+                      key={c.slug}
+                      to={localServiceHref(c.regionSlug, c.slug, service.slug)}
+                    >
                       <Badge tone="neutral">{lang === 'ar' ? c.nameAr : c.nameEn}</Badge>
                     </Link>
                   ))}
@@ -229,7 +280,7 @@ export function ServiceLocationPage() {
                 {related.map((item) => (
                   <Link
                     key={item.slug}
-                    to={`/sa/${city.regionSlug}/${city.slug}/${item.slug}`}
+                    to={localServiceHref(city.regionSlug, city.slug, item.slug)}
                     className="rounded-md border border-line p-4 text-sm hover:border-brand/30"
                   >
                     <span className="font-medium text-ink">

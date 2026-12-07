@@ -9,6 +9,7 @@ import {
   absoluteImage,
   absoluteUrl,
   extractCities,
+  extractSaUnique,
   extractServices,
   renderShareHtml,
 } from './lib/seo-catalog.mjs'
@@ -21,6 +22,7 @@ import {
   blogIndexBody,
   articleBody,
   staticPageBody,
+  saLocationBody,
   serviceTitle,
   serviceDescription,
   cityTitle,
@@ -31,6 +33,7 @@ import {
   organizationJsonLd,
   websiteJsonLd,
   articleJsonLd,
+  itemListJsonLd,
 } from './lib/prerender-bodies.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -47,8 +50,16 @@ const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
 const indexHtml = readFileSync(join(dist, 'index.html'), 'utf8')
 const servicesSrc = readFileSync(join(root, 'src/data/services.ts'), 'utf8')
 const citiesSrc = readFileSync(join(root, 'src/data/cities.ts'), 'utf8')
+const saSrc = readFileSync(join(root, 'src/data/saUniqueContent.ts'), 'utf8')
 const services = extractServices(servicesSrc, { minBody: 0 })
 const cities = extractCities(citiesSrc).filter((c) => c.regionSlug)
+const saUnique = extractSaUnique(saSrc)
+const indexableKeys = new Set(
+  saUnique.map((p) => `${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`),
+)
+const saByKey = new Map(
+  saUnique.map((p) => [`${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`, p]),
+)
 
 let articles = []
 if (existsSync(articlesPath)) {
@@ -70,13 +81,14 @@ function stripHeadSeo(html) {
     .replace(/<script\s+type="application\/ld\+json"[\s\S]*?<\/script>/gi, '')
 }
 
-function inject(shellHtml, page, rootInner, extraJsonLd = []) {
+function inject(shellHtml, page, rootInner, extraJsonLd = [], headExtra = '') {
   const share = renderShareHtml(page)
   const headMatch = share.match(/<head>([\s\S]*?)<\/head>/i)
   let metaBlock = headMatch?.[1] || ''
   for (const block of extraJsonLd.filter(Boolean)) {
     metaBlock += `\n${jsonLdScript(block)}`
   }
+  if (headExtra) metaBlock += `\n${headExtra}`
   let html = stripHeadSeo(shellHtml)
   html = html.replace(/<head[^>]*>/i, (m) => `${m}\n${metaBlock}`)
   html = html.replace(
@@ -86,7 +98,7 @@ function inject(shellHtml, page, rootInner, extraJsonLd = []) {
   return html
 }
 
-function writeShell(path, page, rootInner, extraJsonLd = []) {
+function writeShell(path, page, rootInner, extraJsonLd = [], headExtra = '') {
   const outPath =
     path === '/'
       ? join(dist, 'index.html')
@@ -96,7 +108,8 @@ function writeShell(path, page, rootInner, extraJsonLd = []) {
     indexHtml,
     { ...page, path, image: absoluteImage(page.image) },
     rootInner,
-    extraJsonLd,
+    [organizationJsonLd(), ...extraJsonLd],
+    headExtra,
   )
   writeFileSync(outPath, html, 'utf8')
 }
@@ -105,6 +118,8 @@ const featuredCities = ['riyadh', 'jeddah', 'dammam', 'makkah', 'madinah', 'bura
   .map((slug) => cities.find((c) => c.slug === slug))
   .filter(Boolean)
 const cityPool = featuredCities.length ? featuredCities : cities.slice(0, 8)
+
+const heroPreload = `<link rel="preload" as="image" href="/images/hero/hero-home.webp" type="image/webp" fetchpriority="high" />`
 
 // Home
 writeShell(
@@ -118,7 +133,8 @@ writeShell(
     image: '/images/hero/hero-11-contracting-desktop.jpg',
   },
   homeBody({ services, cities, articles }),
-  [organizationJsonLd(), websiteJsonLd()],
+  [websiteJsonLd()],
+  heroPreload,
 )
 
 // Services index
@@ -132,6 +148,12 @@ writeShell(
     type: 'website',
   },
   servicesIndexBody(services),
+  [
+    itemListJsonLd(
+      'أدلة المهن والخدمات في السعودية',
+      services.map((s) => ({ name: s.nameAr, path: `/services/${s.slug}` })),
+    ),
+  ],
 )
 
 // Locations index
@@ -153,35 +175,60 @@ const staticPages = [
     path: '/about',
     title: 'عن ساعدني | أدلة المهن والخدمات في السعودية',
     description:
-      'ساعدني منصة سعودية لأدلة المهن والخدمات — معلومة واضحة عن نطاق الشغل قبل التنفيذ.',
-    body: staticPageBody('/about', 'عن ساعدني', [
-      'ساعدني مرجع معرفي للمهن والخدمات في السعودية. نقدّم أدلة تشرح طبيعة الشغل ونطاقه وعلامات الجودة قبل الاتفاق.',
-    ], [{ href: '/services', label: 'أدلة المهن' }, { href: '/blog', label: 'المدونة' }]),
+      'ساعدني منصة سعودية لأدلة المهن والخدمات — معلومة واضحة عن نطاق الشغل قبل التنفيذ، مع صفحات مدن ضمن المرحلة المعرفية.',
+    body: staticPageBody(
+      '/about',
+      'عن ساعدني',
+      [
+        'ساعدني مرجع معرفي للمهن والخدمات في السعودية. نقدّم أدلة تشرح طبيعة الشغل ونطاقه وعلامات الجودة قبل الاتفاق.',
+        'المرحلة الحالية معلوماتية: بدون حجوزات عامة أو دليل شركات أو إعلانات مدفوعة للجمهور.',
+        'هدفنا مساعدة صاحب المنزل أو المنشأة يفهم الشغل قبل التنفيذ، عبر أدلة المهن وصفحات المدن والمقالات.',
+      ],
+      [
+        { href: '/services', label: 'أدلة المهن' },
+        { href: '/blog', label: 'المدونة' },
+        { href: '/contact', label: 'تواصل' },
+      ],
+    ),
   },
   {
     path: '/contact',
-    title: 'تواصل ودعم | ساعدني',
+    title: 'تواصل ودعم مع فريق ساعدني | واتساب',
     description:
-      'تواصل مع ساعدني للدعم أو اقتراح المحتوى أو تصحيح معلومات الأدلة.',
-    body: staticPageBody('/contact', 'تواصل ودعم', [
-      'للاستفسارات عن المحتوى أو التصحيحات، تواصل عبر القنوات المعتمدة في الصفحة.',
-    ], [{ href: '/', label: 'الرئيسية' }]),
+      'تواصل مع ساعدني للدعم، اقتراح المحتوى، أو تصحيح معلومات الأدلة — عبر واتساب المعتمد وقنوات المنصة.',
+    body: staticPageBody(
+      '/contact',
+      'تواصل ودعم',
+      [
+        'للاستفسارات عن المحتوى أو التصحيحات أو دعم استخدام المنصة، تواصل عبر القنوات المعتمدة في الصفحة.',
+        'نستقبل اقتراحات أدلة جديدة وتصحيحات على المعلومات المنشورة لتحسين جودة المرجع المعرفي.',
+      ],
+      [
+        { href: '/', label: 'الرئيسية' },
+        { href: '/about', label: 'عن ساعدني' },
+      ],
+    ),
   },
   {
     path: '/privacy',
-    title: 'سياسة الخصوصية | ساعدني',
-    description: 'كيف تتعامل منصة ساعدني مع البيانات في المرحلة المعرفية الحالية.',
+    title: 'سياسة الخصوصية في ساعدني | حماية البيانات',
+    description:
+      'كيف تتعامل منصة ساعدني مع البيانات في المرحلة الحالية: محتوى معرفي، تواصل عبر واتساب، وتخزين محلي محدود دون بيع بيانات.',
     body: staticPageBody('/privacy', 'سياسة الخصوصية', [
       'نستخدم بيانات التواصل بالقدر اللازم للرد على الرسائل وتحسين المحتوى المعرفي.',
+      'لا نبيع بياناتك لأطراف ثالثة. التخزين المحلي محدود لإعدادات التصفح الضرورية.',
+      'للأسئلة حول الخصوصية يمكن التواصل عبر صفحة تواصل ساعدني.',
     ]),
   },
   {
     path: '/terms',
-    title: 'شروط الاستخدام | ساعدني',
+    title: 'شروط استخدام منصة ساعدني | المرجع المعرفي',
     description:
-      'شروط استخدام منصة ساعدني كمرجع معرفي للمهن والخدمات في السعودية.',
+      'شروط استخدام منصة ساعدني كمرجع معرفي للمهن والخدمات في السعودية — دون تقديم خدمة تنفيذ أو وساطة حجوزات في المرحلة الحالية.',
     body: staticPageBody('/terms', 'شروط الاستخدام', [
       'المحتوى معرفي ولا يقدّم خدمة تنفيذ أو وساطة حجوزات في المرحلة الحالية.',
+      'استخدام الأدلة للاسترشاد قبل الاتفاق مع مقدّمي الخدمات، دون ضمان نتائج أو أسعار محددة.',
+      'بالاستمرار في التصفح فأنت توافق على هذه الشروط ضمن المرحلة المعرفية الحالية.',
     ]),
   },
 ]
@@ -209,6 +256,12 @@ writeShell(
     type: 'website',
   },
   blogIndexBody(articles),
+  [
+    itemListJsonLd(
+      'مقالات مدونة ساعدني',
+      articles.map((a) => ({ name: a.titleAr, path: `/blog/${a.slug}` })),
+    ),
+  ],
 )
 
 // Service guides (all 27)
@@ -226,7 +279,12 @@ for (const service of services) {
       type: 'website',
       image: service.image,
     },
-    serviceDetailBody(service, { cities: cityPool, related, articles }),
+    serviceDetailBody(service, {
+      cities: cityPool,
+      related,
+      articles,
+      indexableKeys,
+    }),
     [
       breadcrumbJsonLd([
         { name: 'الرئيسية', path: '/' },
@@ -236,6 +294,11 @@ for (const service of services) {
       serviceFaqJsonLd(service),
     ],
   )
+}
+
+function clampDesc(s) {
+  const t = String(s || '').replace(/\s+/g, ' ').trim()
+  return t.length <= 155 ? t : `${t.slice(0, 154).trim()}…`
 }
 
 // City pages
@@ -255,7 +318,7 @@ for (const city of cities) {
       type: 'website',
       image: city.image,
     },
-    cityBody(city, { services: top, articles }),
+    cityBody(city, { services: top, articles, indexableKeys }),
     [
       breadcrumbJsonLd([
         { name: 'الرئيسية', path: '/' },
@@ -264,11 +327,6 @@ for (const city of cities) {
       ]),
     ],
   )
-}
-
-function clampDesc(s) {
-  const t = String(s || '').replace(/\s+/g, ' ').trim()
-  return t.length <= 155 ? t : `${t.slice(0, 154).trim()}…`
 }
 
 // Articles
@@ -290,34 +348,67 @@ for (const article of articles) {
   )
 }
 
-// /sa matrix — noindex,follow shells with light body (pass link equity, stay out of index)
-let saCount = 0
+// /sa matrix
+let saIndexable = 0
+let saShells = 0
 for (const city of cities) {
   for (const service of services) {
+    const key = `${city.regionSlug}/${city.slug}/${service.slug}`
+    const unique = saByKey.get(key)
     const path = `/sa/${city.regionSlug}/${city.slug}/${service.slug}`
-    writeShell(
-      path,
-      {
-        title: `دليل ${service.nameAr} في ${city.nameAr} | ساعدني`,
-        description: `دليل ${service.nameAr} في ${city.nameAr}. سياق محلي مع روابط لدليل المهنة وصفحة المدينة.`,
-        robots: 'noindex,follow',
-        type: 'website',
-        image: service.image,
-        keepCanonical: false,
-      },
-      `<div class="prerender-page container-page section-pad" data-path="${path}">
-  <h1 class="heading-display">دليل ${service.nameAr} في ${city.nameAr}</h1>
-  <p class="body-lead mt-4">صفحة محلية معرفية عن ${service.nameAr} في ${city.nameAr} ضمن ${city.regionAr || ''}.</p>
-  <p class="mt-4"><a href="/services/${service.slug}">دليل ${service.nameAr}</a> · <a href="/locations/${city.slug}">خدمات في ${city.nameAr}</a> · <a href="/blog">المدونة</a></p>
-</div>`,
-    )
-    saCount += 1
+    if (unique) {
+      writeShell(
+        path,
+        {
+          title: `دليل ${service.nameAr} في ${city.nameAr} | ساعدني`,
+          description: clampDesc(unique.introAr),
+          robots: 'index,follow',
+          type: 'website',
+          image: service.image,
+        },
+        saLocationBody({ city, service, unique }),
+        [
+          breadcrumbJsonLd([
+            { name: 'الرئيسية', path: '/' },
+            { name: city.nameAr, path: `/locations/${city.slug}` },
+            { name: `${service.nameAr} في ${city.nameAr}`, path },
+          ]),
+        ],
+      )
+      saIndexable += 1
+    } else {
+      writeShell(
+        path,
+        {
+          title: `دليل ${service.nameAr} في ${city.nameAr} | ساعدني`,
+          description: `دليل ${service.nameAr} في ${city.nameAr}. سياق محلي مع روابط لدليل المهنة وصفحة المدينة.`,
+          robots: 'noindex,follow',
+          type: 'website',
+          image: service.image,
+          keepCanonical: false,
+        },
+        siteChromeLight(path, city, service),
+      )
+      saShells += 1
+    }
   }
+}
+
+function siteChromeLight(path, city, service) {
+  return `<div class="prerender-shell" data-path="${path}">
+  <header class="border-b border-line bg-surface"><div class="container-page py-3"><a href="/">ساعدني</a> · <a href="/services">المهن</a> · <a href="/blog">المدونة</a></div></header>
+  <main class="container-page section-pad">
+  <h1 class="heading-display">دليل ${service.nameAr} في ${city.nameAr}</h1>
+  <p class="body-lead mt-4">صفحة محلية معرفية عن ${service.nameAr} في ${city.nameAr}. للتفاصيل راجع الدليل العام.</p>
+  <p class="mt-4"><a href="/services/${service.slug}">دليل ${service.nameAr}</a> · <a href="/locations/${city.slug}">خدمات في ${city.nameAr}</a> · <a href="/blog">المدونة</a></p>
+  </main>
+  <footer class="border-t border-line mt-10"><div class="container-page py-6 text-sm"><a href="/about">عن ساعدني</a> · <a href="/contact">تواصل</a> · <a href="/privacy">الخصوصية</a> · <a href="/terms">الشروط</a></div></footer>
+</div>`
 }
 
 // SPA shell for request-time fallbacks
 copyFileSync(join(dist, 'index.html'), join(root, 'api', '_spa-shell.html'))
 
 console.log(
-  `prerender-meta → home+indexes+${services.length} services+${cities.length} cities+${articles.length} articles+${saCount} /sa shells (example ${absoluteUrl('/services/painting')})`,
+  `prerender-meta → home+indexes+${services.length} services+${cities.length} cities+${articles.length} articles+${saIndexable} indexable /sa+${saShells} noindex /sa (example ${absoluteUrl('/services/painting')})`,
 )

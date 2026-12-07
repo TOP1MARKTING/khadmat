@@ -84,7 +84,7 @@ export function AssetDetailPage() {
               <div className="rounded-md border border-line p-4">
                 <p className="text-xs text-muted">{t('معاينة الصفحة العامة', 'Public page preview')}</p>
                 <Link
-                  to={`/sa/${city.regionSlug}/${city.slug}/${service.slug}`}
+                  to={`/services/${service.slug}`}
                   className="mt-1 inline-block text-sm font-medium text-brand hover:underline"
                 >
                   {t('افتح صفحة المهنة × المدينة', 'Open trade × city page')}

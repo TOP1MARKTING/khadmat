@@ -9,8 +9,8 @@ export function NotFoundPage() {
   usePageMeta({
     titleAr: 'الصفحة غير موجودة | ساعدني',
     titleEn: 'Page not found | Saedni',
-    descriptionAr: 'الصفحة المطلوبة غير متاحة.',
-    descriptionEn: 'The requested page is not available.',
+    descriptionAr: 'الصفحة المطلوبة غير متاحة. تصفّح أدلة المهن أو المدونة من هنا.',
+    descriptionEn: 'The requested page is not available. Browse trades or the blog from here.',
     robots: 'noindex,nofollow',
   })
 
@@ -31,9 +31,24 @@ export function NotFoundPage() {
           <Button>{t('العودة للرئيسية', 'Back home')}</Button>
         </Link>
         <Link to="/services">
-          <Button variant="outline">{t('تصفح الخدمات', 'Browse services')}</Button>
+          <Button variant="outline">{t('تصفح المهن', 'Browse trades')}</Button>
+        </Link>
+        <Link to="/blog">
+          <Button variant="outline">{t('المدونة', 'Blog')}</Button>
+        </Link>
+        <Link to="/locations">
+          <Button variant="outline">{t('المدن', 'Cities')}</Button>
         </Link>
       </div>
+      <p className="mt-8 text-sm text-muted">
+        <Link to="/about" className="text-brand hover:underline">
+          {t('عن ساعدني', 'About')}
+        </Link>
+        {' · '}
+        <Link to="/contact" className="text-brand hover:underline">
+          {t('تواصل', 'Contact')}
+        </Link>
+      </p>
     </div>
   )
 }

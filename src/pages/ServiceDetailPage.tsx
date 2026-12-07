@@ -13,7 +13,9 @@ import { useLanguage } from '@/context/LanguageContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getCategory } from '@/data/services'
 import { cities as allCities } from '@/data/cities'
+import { getServicePriceGuide } from '@/data/servicePriceGuides'
 import { getServiceIcon } from '@/lib/serviceIcons'
+import { localServiceHref } from '@/lib/saLinks'
 import { useCms } from '@/context/CmsContext'
 import { RelatedArticles } from '@/components/blog/RelatedArticles'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -85,7 +87,13 @@ export function ServiceDetailPage() {
         ? service.stepsEn
         : service.stepsAr
   const types = lang === 'ar' ? service.typesAr : service.typesEn
-  const faq = lang === 'ar' ? service.faqAr : service.faqEn
+  const priceGuide = getServicePriceGuide(service.slug)
+  const faqExtra =
+    lang === 'ar' ? priceGuide?.faqExtraAr || [] : priceGuide?.faqExtraEn || []
+  const faq = [
+    ...(lang === 'ar' ? service.faqAr : service.faqEn),
+    ...faqExtra,
+  ]
   const gallery = [service.image, ...(service.gallery || [])].filter(
     (src, i, arr) => src && arr.indexOf(src) === i,
   )
@@ -105,6 +113,16 @@ export function ServiceDetailPage() {
 
   return (
     <div>
+      <JsonLd
+        id={`org-${service.slug}`}
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'ساعدني',
+          url: absoluteUrl('/'),
+          logo: absoluteUrl('/logo.png'),
+        }}
+      />
       <JsonLd
         id={`breadcrumb-${service.slug}`}
         data={{
@@ -380,6 +398,43 @@ export function ServiceDetailPage() {
             </aside>
           </div>
 
+          {priceGuide ? (
+            <section className="mt-14">
+              <h2 className="heading-section">
+                {lang === 'ar' ? priceGuide.titleAr : priceGuide.titleEn}
+              </h2>
+              <p className="mt-3 text-sm text-muted">
+                {lang === 'ar' ? priceGuide.noteAr : priceGuide.noteEn}
+              </p>
+              <div className="mt-5 overflow-hidden rounded-2xl border border-line">
+                <table className="w-full text-start text-sm">
+                  <thead className="bg-cream/70 text-ink">
+                    <tr>
+                      <th className="px-4 py-3 font-extrabold">
+                        {t('البند', 'Item')}
+                      </th>
+                      <th className="px-4 py-3 font-extrabold">
+                        {t('نطاق تقديري', 'Indicative range')}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {priceGuide.rows.map((row) => (
+                      <tr key={row.labelEn} className="border-t border-line">
+                        <td className="px-4 py-3">
+                          {lang === 'ar' ? row.labelAr : row.labelEn}
+                        </td>
+                        <td className="px-4 py-3 font-semibold text-brand">
+                          {lang === 'ar' ? row.rangeAr : row.rangeEn}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ) : null}
+
           {faq.length > 0 && (
             <section className="mt-14">
               <h2 className="heading-section">{t('أسئلة شائعة', 'Frequently asked questions')}</h2>
@@ -468,7 +523,7 @@ export function ServiceDetailPage() {
                       {lang === 'ar' ? c.nameAr : c.nameEn}
                     </Link>
                     <Link
-                      to={`/sa/${c.regionSlug}/${c.slug}/${service.slug}`}
+                      to={localServiceHref(c.regionSlug, c.slug, service.slug)}
                       className="ms-1 inline-flex rounded-md border border-line px-3 py-2 text-sm text-brand hover:border-brand/30"
                     >
                       {t(

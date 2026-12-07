@@ -1,15 +1,17 @@
 /**
  * Build-time sitemap + allowlist + vercel rewrites + seo-catalog.
- * Includes all 27 services, 24 cities, published articles. Excludes /sa/*.
+ * Includes services, cities, articles, and indexable /sa unique pages.
+ * Sitemap locs are percent-encoded (Arabic-safe).
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  SITE,
   buildSeoCatalog,
   extractCities,
+  extractSaUnique,
   extractServices,
+  sitemapLoc,
 } from './lib/seo-catalog.mjs'
 import {
   serviceTitle,
@@ -23,9 +25,11 @@ const root = resolve(__dirname, '..')
 
 const servicesSrc = readFileSync(resolve(root, 'src/data/services.ts'), 'utf8')
 const citiesSrc = readFileSync(resolve(root, 'src/data/cities.ts'), 'utf8')
+const saSrc = readFileSync(resolve(root, 'src/data/saUniqueContent.ts'), 'utf8')
 
 const services = extractServices(servicesSrc, { minBody: 0 })
 const cities = extractCities(citiesSrc)
+const saUnique = extractSaUnique(saSrc)
 if (services.length !== 27) {
   console.warn(`WARNING: expected 27 services, found ${services.length}`)
 }
@@ -41,39 +45,45 @@ if (existsSync(articlesPath)) {
 }
 
 const BUILD_DAY = new Date().toISOString().slice(0, 10)
+/** Stable editorial stamp when content files were last enriched */
+const CONTENT_DAY = '2026-12-07'
 
 const staticPaths = [
-  { path: '/', lastmod: BUILD_DAY },
-  { path: '/services', lastmod: BUILD_DAY },
-  { path: '/locations', lastmod: BUILD_DAY },
-  { path: '/about', lastmod: BUILD_DAY },
-  { path: '/contact', lastmod: BUILD_DAY },
+  { path: '/', lastmod: CONTENT_DAY },
+  { path: '/services', lastmod: CONTENT_DAY },
+  { path: '/locations', lastmod: CONTENT_DAY },
+  { path: '/about', lastmod: CONTENT_DAY },
+  { path: '/contact', lastmod: CONTENT_DAY },
   { path: '/blog', lastmod: BUILD_DAY },
-  { path: '/privacy', lastmod: BUILD_DAY },
-  { path: '/terms', lastmod: BUILD_DAY },
+  { path: '/privacy', lastmod: CONTENT_DAY },
+  { path: '/terms', lastmod: CONTENT_DAY },
 ]
 
-function isoDay(value) {
-  if (!value) return BUILD_DAY
+function isoDay(value, fallback = CONTENT_DAY) {
+  if (!value) return fallback
   const d = new Date(value)
   if (!Number.isNaN(d.getTime())) return d.toISOString().slice(0, 10)
   if (/^\d{4}-\d{2}-\d{2}/.test(String(value))) return String(value).slice(0, 10)
-  return BUILD_DAY
+  return fallback
 }
 
 const urls = [
   ...staticPaths,
   ...services.map((s) => ({
     path: `/services/${s.slug}`,
-    lastmod: isoDay(s.updatedAt) || BUILD_DAY,
+    lastmod: isoDay(s.updatedAt, CONTENT_DAY),
   })),
   ...cities.map((c) => ({
     path: `/locations/${c.slug}`,
-    lastmod: BUILD_DAY,
+    lastmod: isoDay(c.updatedAt, CONTENT_DAY),
   })),
   ...articles.map((a) => ({
     path: `/blog/${a.slug}`,
-    lastmod: isoDay(a.updatedAt || a.publishedAt),
+    lastmod: isoDay(a.updatedAt || a.publishedAt, BUILD_DAY),
+  })),
+  ...saUnique.map((p) => ({
+    path: `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`,
+    lastmod: isoDay(p.updatedAt, CONTENT_DAY),
   })),
 ]
 
@@ -91,7 +101,7 @@ const body = urls
       ? `\n    <lastmod>${escapeXml(row.lastmod)}</lastmod>`
       : ''
     return `  <url>
-    <loc>${escapeXml(SITE + (row.path === '/' ? '/' : row.path))}</loc>${last}
+    <loc>${escapeXml(sitemapLoc(row.path))}</loc>${last}
   </url>`
   })
   .join('\n')
@@ -108,17 +118,9 @@ const staticJson = `${JSON.stringify({ urls }, null, 2)}\n`
 writeFileSync(resolve(root, 'public/sitemap-static.json'), staticJson, 'utf8')
 writeFileSync(resolve(root, 'api/sitemap-static.json'), staticJson, 'utf8')
 
-// Empty unique /sa index list — all /sa stay noindex per current SEO phase
-writeFileSync(
-  resolve(root, 'public/sa-unique.json'),
-  `${JSON.stringify({ pages: [] }, null, 2)}\n`,
-  'utf8',
-)
-writeFileSync(
-  resolve(root, 'api/sa-unique.json'),
-  `${JSON.stringify({ pages: [] }, null, 2)}\n`,
-  'utf8',
-)
+const saJson = `${JSON.stringify({ pages: saUnique }, null, 2)}\n`
+writeFileSync(resolve(root, 'public/sa-unique.json'), saJson, 'utf8')
+writeFileSync(resolve(root, 'api/sa-unique.json'), saJson, 'utf8')
 
 const catalog = buildSeoCatalog({
   services,
@@ -241,5 +243,5 @@ writeFileSync(
 )
 
 console.log(
-  `sitemap.xml → ${urls.length} urls (services ${services.length}, cities ${cities.length}, articles ${articles.length}); allowExact ${allowExact.size}; rewrites ${dedupedRewrites.length}`,
+  `sitemap.xml → ${urls.length} urls (services ${services.length}, cities ${cities.length}, articles ${articles.length}, sa ${saUnique.length}); allowExact ${allowExact.size}; rewrites ${dedupedRewrites.length}`,
 )

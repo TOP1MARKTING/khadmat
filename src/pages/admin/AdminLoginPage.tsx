@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { useAdminAuth } from '@/context/AdminAuthContext'
+import { usePageMeta } from '@/hooks/usePageMeta'
 import { BrandLogo } from '@/components/BrandLogo'
 import { Button } from '@/components/ui/Button'
 import { Input, Label, FieldError } from '@/components/ui/Input'
@@ -29,6 +30,15 @@ export function AdminLoginPage() {
   const [error, setError] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [busy, setBusy] = useState(false)
+
+  usePageMeta({
+    titleAr: 'دخول الإدارة | ساعدني',
+    titleEn: 'Admin login | Saedni',
+    descriptionAr: 'منطقة إدارة خاصة بمنصة ساعدني.',
+    descriptionEn: 'Private admin area for the Saedni platform.',
+    robots: 'noindex,nofollow,noarchive',
+    canonicalPath: undefined,
+  })
 
   const from =
     (location.state as { from?: string } | null)?.from &&

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { LanguageProvider } from '@/context/LanguageContext'
 import { AdminAuthProvider } from '@/context/AdminAuthContext'
@@ -7,26 +8,85 @@ import { Layout } from '@/components/layout/Layout'
 import { AdminLayout } from '@/components/admin/AdminLayout'
 import { RequireAdmin } from '@/components/admin/RequireAdmin'
 import { HomePage } from '@/pages/HomePage'
-import { ServicesPage } from '@/pages/ServicesPage'
-import { ServiceDetailPage } from '@/pages/ServiceDetailPage'
-import { ServiceLocationPage } from '@/pages/ServiceLocationPage'
-import { CityPage } from '@/pages/CityPage'
-import { LocationsPage } from '@/pages/LocationsPage'
-import { AboutPage } from '@/pages/AboutPage'
-import { ContactPage } from '@/pages/ContactPage'
-import { BlogPage } from '@/pages/BlogPage'
-import { BlogArticlePage } from '@/pages/BlogArticlePage'
-import { PrivacyPage } from '@/pages/PrivacyPage'
-import { TermsPage } from '@/pages/TermsPage'
-import { NotFoundPage } from '@/pages/NotFoundPage'
-import { AdminLoginPage } from '@/pages/admin/AdminLoginPage'
-import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage'
-import { AdminServicesPage } from '@/pages/admin/AdminServicesPage'
-import { AdminServiceEditPage } from '@/pages/admin/AdminServiceEditPage'
-import { AdminBlogPage } from '@/pages/admin/AdminBlogPage'
-import { AdminBlogEditPage } from '@/pages/admin/AdminBlogEditPage'
-import { AdminMediaPage } from '@/pages/admin/AdminMediaPage'
-import { AdminPreviewPage } from '@/pages/admin/AdminPreviewPage'
+
+const ServicesPage = lazy(() =>
+  import('@/pages/ServicesPage').then((m) => ({ default: m.ServicesPage })),
+)
+const ServiceDetailPage = lazy(() =>
+  import('@/pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })),
+)
+const ServiceLocationPage = lazy(() =>
+  import('@/pages/ServiceLocationPage').then((m) => ({ default: m.ServiceLocationPage })),
+)
+const CityPage = lazy(() =>
+  import('@/pages/CityPage').then((m) => ({ default: m.CityPage })),
+)
+const LocationsPage = lazy(() =>
+  import('@/pages/LocationsPage').then((m) => ({ default: m.LocationsPage })),
+)
+const AboutPage = lazy(() =>
+  import('@/pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+)
+const ContactPage = lazy(() =>
+  import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage })),
+)
+const BlogPage = lazy(() =>
+  import('@/pages/BlogPage').then((m) => ({ default: m.BlogPage })),
+)
+const BlogArticlePage = lazy(() =>
+  import('@/pages/BlogArticlePage').then((m) => ({ default: m.BlogArticlePage })),
+)
+const PrivacyPage = lazy(() =>
+  import('@/pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
+)
+const TermsPage = lazy(() =>
+  import('@/pages/TermsPage').then((m) => ({ default: m.TermsPage })),
+)
+const NotFoundPage = lazy(() =>
+  import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+)
+const AdminLoginPage = lazy(() =>
+  import('@/pages/admin/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage })),
+)
+const AdminDashboardPage = lazy(() =>
+  import('@/pages/admin/AdminDashboardPage').then((m) => ({
+    default: m.AdminDashboardPage,
+  })),
+)
+const AdminServicesPage = lazy(() =>
+  import('@/pages/admin/AdminServicesPage').then((m) => ({
+    default: m.AdminServicesPage,
+  })),
+)
+const AdminServiceEditPage = lazy(() =>
+  import('@/pages/admin/AdminServiceEditPage').then((m) => ({
+    default: m.AdminServiceEditPage,
+  })),
+)
+const AdminBlogPage = lazy(() =>
+  import('@/pages/admin/AdminBlogPage').then((m) => ({ default: m.AdminBlogPage })),
+)
+const AdminBlogEditPage = lazy(() =>
+  import('@/pages/admin/AdminBlogEditPage').then((m) => ({
+    default: m.AdminBlogEditPage,
+  })),
+)
+const AdminMediaPage = lazy(() =>
+  import('@/pages/admin/AdminMediaPage').then((m) => ({ default: m.AdminMediaPage })),
+)
+const AdminPreviewPage = lazy(() =>
+  import('@/pages/admin/AdminPreviewPage').then((m) => ({
+    default: m.AdminPreviewPage,
+  })),
+)
+
+function RouteFallback() {
+  return (
+    <div className="container-page py-16 text-center text-sm text-muted" aria-hidden>
+      …
+    </div>
+  )
+}
 
 export default function App() {
   return (
@@ -35,54 +95,55 @@ export default function App() {
         <CmsProvider>
           <AdminAuthProvider>
             <BrowserRouter>
-              <Routes>
-                <Route path="/admin/login" element={<AdminLoginPage />} />
-                <Route
-                  path="/admin"
-                  element={
-                    <RequireAdmin>
-                      <AdminLayout />
-                    </RequireAdmin>
-                  }
-                >
-                  <Route index element={<AdminDashboardPage />} />
-                  <Route path="services" element={<AdminServicesPage />} />
-                  <Route path="settings" element={<Navigate to="/admin" replace />} />
-                  <Route path="services/:serviceId" element={<AdminServiceEditPage />} />
-                  <Route path="blog" element={<AdminBlogPage />} />
-                  <Route path="blog/:articleId" element={<AdminBlogEditPage />} />
-                  <Route path="media" element={<AdminMediaPage />} />
+              <Suspense fallback={<RouteFallback />}>
+                <Routes>
+                  <Route path="/admin/login" element={<AdminLoginPage />} />
                   <Route
-                    path="preview/service/:id"
-                    element={<AdminPreviewPage kind="service" />}
-                  />
-                  <Route
-                    path="preview/article/:id"
-                    element={<AdminPreviewPage kind="article" />}
-                  />
-                </Route>
+                    path="/admin"
+                    element={
+                      <RequireAdmin>
+                        <AdminLayout />
+                      </RequireAdmin>
+                    }
+                  >
+                    <Route index element={<AdminDashboardPage />} />
+                    <Route path="services" element={<AdminServicesPage />} />
+                    <Route path="settings" element={<Navigate to="/admin" replace />} />
+                    <Route path="services/:serviceId" element={<AdminServiceEditPage />} />
+                    <Route path="blog" element={<AdminBlogPage />} />
+                    <Route path="blog/:articleId" element={<AdminBlogEditPage />} />
+                    <Route path="media" element={<AdminMediaPage />} />
+                    <Route
+                      path="preview/service/:id"
+                      element={<AdminPreviewPage kind="service" />}
+                    />
+                    <Route
+                      path="preview/article/:id"
+                      element={<AdminPreviewPage kind="article" />}
+                    />
+                  </Route>
 
-                <Route element={<Layout />}>
-                  <Route index element={<HomePage />} />
-                  <Route path="services" element={<ServicesPage />} />
-                  <Route path="services/:serviceSlug" element={<ServiceDetailPage />} />
-                  <Route
-                    path="sa/:regionSlug/:citySlug/:serviceSlug"
-                    element={<ServiceLocationPage />}
-                  />
-                  <Route path="locations" element={<LocationsPage />} />
-                  <Route path="locations/:citySlug" element={<CityPage />} />
-                  {/* Commercial Phase-2 routes kept as page files; public access blocked (404 middleware + no route). */}
-                  <Route path="blog" element={<BlogPage />} />
-                  <Route path="blog/:articleSlug" element={<BlogArticlePage />} />
-                  <Route path="about" element={<AboutPage />} />
-                  <Route path="contact" element={<ContactPage />} />
-                  <Route path="privacy" element={<PrivacyPage />} />
-                  <Route path="terms" element={<TermsPage />} />
-                  <Route path="home" element={<Navigate to="/" replace />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Route>
-              </Routes>
+                  <Route element={<Layout />}>
+                    <Route index element={<HomePage />} />
+                    <Route path="services" element={<ServicesPage />} />
+                    <Route path="services/:serviceSlug" element={<ServiceDetailPage />} />
+                    <Route
+                      path="sa/:regionSlug/:citySlug/:serviceSlug"
+                      element={<ServiceLocationPage />}
+                    />
+                    <Route path="locations" element={<LocationsPage />} />
+                    <Route path="locations/:citySlug" element={<CityPage />} />
+                    <Route path="blog" element={<BlogPage />} />
+                    <Route path="blog/:articleSlug" element={<BlogArticlePage />} />
+                    <Route path="about" element={<AboutPage />} />
+                    <Route path="contact" element={<ContactPage />} />
+                    <Route path="privacy" element={<PrivacyPage />} />
+                    <Route path="terms" element={<TermsPage />} />
+                    <Route path="home" element={<Navigate to="/" replace />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                  </Route>
+                </Routes>
+              </Suspense>
             </BrowserRouter>
           </AdminAuthProvider>
         </CmsProvider>

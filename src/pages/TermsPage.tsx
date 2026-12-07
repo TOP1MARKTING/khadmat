@@ -6,8 +6,8 @@ export function TermsPage() {
   const { t } = useLanguage()
 
   usePageMeta({
-    titleAr: 'شروط الاستخدام | ساعدني',
-    titleEn: 'Terms of Use | Saedni',
+    titleAr: 'شروط استخدام منصة ساعدني | المرجع المعرفي',
+    titleEn: 'Saedni terms of use | knowledge platform',
     descriptionAr:
       'شروط استخدام منصة ساعدني كمرجع معرفي للمهن والخدمات في السعودية — دون تقديم خدمة تنفيذ أو وساطة حجوزات في المرحلة الحالية.',
     descriptionEn:

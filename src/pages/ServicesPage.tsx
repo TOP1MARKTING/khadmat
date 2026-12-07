@@ -14,6 +14,8 @@ import { useLanguage } from '@/context/LanguageContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { categories } from '@/data/services'
 import { useCms } from '@/context/CmsContext'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { absoluteUrl } from '@/lib/siteConfig'
 import { Input } from '@/components/ui/Input'
 import { cn } from '@/lib/cn'
 
@@ -41,10 +43,12 @@ export function ServicesPage() {
   const searchWrapRef = useRef<HTMLDivElement>(null)
 
   usePageMeta({
-    titleAr: 'دليل المهن والخدمات | ساعدني',
-    titleEn: 'Trades & services directory | Saedni',
-    descriptionAr: 'تصفح مهن وخدمات ساعدني في مدن المملكة العربية السعودية.',
-    descriptionEn: 'Browse Saedni trades and services across Saudi Arabia.',
+    titleAr: 'أدلة المهن والخدمات في السعودية | ساعدني',
+    titleEn: 'Trade & service guides in Saudi Arabia | Saedni',
+    descriptionAr:
+      'تصفّح 27 دليلًا في التشييد والتشطيب، صيانة المنازل، النظافة، والنقل — لفهم نطاق الشغل قبل التنفيذ في السعودية.',
+    descriptionEn:
+      'Browse 27 guides covering finishing, home maintenance, cleaning, and moving — understand scope before work starts in Saudi Arabia.',
     canonicalPath: '/services',
     robots: hasCategoryFilter ? 'noindex,follow' : 'index,follow',
   })
@@ -110,6 +114,32 @@ export function ServicesPage() {
 
   return (
     <>
+      <JsonLd
+        id="organization-services"
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'ساعدني',
+          url: absoluteUrl('/'),
+          logo: absoluteUrl('/logo.png'),
+        }}
+      />
+      {!hasCategoryFilter ? (
+        <JsonLd
+          id="itemlist-services"
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: 'أدلة المهن والخدمات في السعودية',
+            itemListElement: services.map((s, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: s.nameAr,
+              url: absoluteUrl(`/services/${s.slug}`),
+            })),
+          }}
+        />
+      ) : null}
       {/* Full-bleed visual intro */}
       <section className="relative isolate overflow-hidden border-b border-line">
         <img

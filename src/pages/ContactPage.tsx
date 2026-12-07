@@ -41,12 +41,12 @@ export function ContactPage() {
   const { settings } = useSiteSettings()
 
   usePageMeta({
-    titleAr: 'تواصل ودعم | ساعدني',
-    titleEn: 'Support & contact | Saedni',
+    titleAr: 'تواصل ودعم مع فريق ساعدني | واتساب',
+    titleEn: 'Contact Saedni support | WhatsApp help',
     descriptionAr:
-      'تواصل مع ساعدني للدعم، اقتراح المحتوى، أو تصحيح معلومات الأدلة — عبر واتساب المعتمد.',
+      'تواصل مع ساعدني للدعم، اقتراح المحتوى، أو تصحيح معلومات الأدلة — عبر واتساب المعتمد وقنوات المنصة.',
     descriptionEn:
-      'Contact Saedni for support, content suggestions, or guide corrections — via the approved WhatsApp channel.',
+      'Contact Saedni for support, content suggestions, or guide corrections — via the approved WhatsApp channel and platform forms.',
     canonicalPath: '/contact',
   })
 
