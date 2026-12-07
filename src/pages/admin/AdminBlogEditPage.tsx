@@ -5,12 +5,12 @@ import { useCms } from '@/context/CmsContext'
 import { listRevisions, type ContentRevision } from '@/lib/revisions'
 import { cities } from '@/data/cities'
 import {
-  fileToDataUrl,
   slugify,
   type BlogCategory,
   type BlogStatus,
   type CmsArticle,
 } from '@/lib/cms'
+import { uploadCmsImage } from '@/lib/mediaUpload'
 import { Button } from '@/components/ui/Button'
 import { FormSuccess, Input, Label, Textarea } from '@/components/ui/Input'
 import { ModernSelect } from '@/components/ui/ModernSelect'
@@ -141,7 +141,7 @@ export function AdminBlogEditPage() {
       return
     }
     if (!file) return
-    const url = await fileToDataUrl(file)
+    const url = await uploadCmsImage(file, `articles/${form.id || 'draft'}/inline`)
     insertImageHtml(url, atEnd)
   }
 
@@ -600,7 +600,10 @@ export function AdminBlogEditPage() {
                 onChange={async (e) => {
                   const file = e.target.files?.[0]
                   if (!file) return
-                  set('companyLogo', await fileToDataUrl(file))
+                  set(
+                    'companyLogo',
+                    await uploadCmsImage(file, `articles/${form.id || 'draft'}/logo`),
+                  )
                 }}
               />
             </div>
@@ -665,7 +668,10 @@ export function AdminBlogEditPage() {
             onChange={async (e) => {
               const file = e.target.files?.[0]
               if (!file) return
-              set('image', await fileToDataUrl(file))
+              set(
+                'image',
+                await uploadCmsImage(file, `articles/${form.id || 'draft'}/cover`),
+              )
             }}
           />
           <div className="mt-4">

@@ -7,6 +7,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { initializeApp, getApps } from 'firebase/app'
 import { getFirestore, collection, query, where, getDocs } from 'firebase/firestore'
+import { extractArticleImages } from './lib/extract-article-images.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'src/data/generated')
@@ -112,12 +113,16 @@ try {
       ),
     )
 
+  const extracted = extractArticleImages(root, articles)
   writeArticles(articles, 'firestore')
-  console.log(`sync-articles → ${articles.length} published from Firestore`)
+  console.log(
+    `sync-articles → ${articles.length} published from Firestore; extracted ${extracted.filesWritten} image files across ${extracted.articlesTouched} articles`,
+  )
 } catch (err) {
   const prev = readPrevious()
+  const extracted = extractArticleImages(root, prev)
   writeArticles(prev, 'fallback')
   console.warn(
-    `sync-articles WARNING: Firestore sync failed (${err?.message || err}); kept ${prev.length} cached articles`,
+    `sync-articles WARNING: Firestore sync failed (${err?.message || err}); kept ${prev.length} cached articles (extracted ${extracted.filesWritten} images)`,
   )
 }

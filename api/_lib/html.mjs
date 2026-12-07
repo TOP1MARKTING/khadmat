@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { articleBodyHtml, escapeText } from './firebase.mjs'
 
+export { escapeText, articleBodyHtml }
 export const SITE = 'https://www.saedniksa.com'
 export const DEFAULT_IMAGE = `${SITE}/images/hero/hero-11-contracting-desktop.jpg`
 
@@ -15,8 +16,20 @@ export function absoluteUrl(path = '/') {
 export function absoluteImage(src) {
   if (!src || !String(src).trim()) return DEFAULT_IMAGE
   const s = String(src).trim()
+  if (/^data:/i.test(s)) return DEFAULT_IMAGE
   if (/^https?:\/\//i.test(s)) return s
   return absoluteUrl(s.startsWith('/') ? s : `/${s}`)
+}
+
+/** Ensure content images are file URLs + lazy-friendly attributes. */
+export function enhanceContentHtml(html) {
+  if (!html) return ''
+  return String(html).replace(/<img\b([^>]*)>/gi, (full, attrs) => {
+    let next = attrs
+    if (!/\bloading\s*=/i.test(next)) next += ' loading="lazy"'
+    if (!/\bdecoding\s*=/i.test(next)) next += ' decoding="async"'
+    return `<img${next}>`
+  })
 }
 
 export function escapeXml(s) {
@@ -113,10 +126,10 @@ export function injectRoot(html, innerHtml) {
 export function renderArticleRoot(article) {
   const title = escapeText(article.titleAr)
   const excerpt = escapeText(article.excerptAr || '')
-  const body = articleBodyHtml(article)
+  const body = enhanceContentHtml(articleBodyHtml(article))
   const published = escapeText(article.publishedAt || '')
-  const image = article.image
-    ? `<div class="ssr-cover"><img src="${escapeText(absoluteImage(article.image))}" alt="${escapeText(article.imageAltAr || article.titleAr)}" /></div>`
+  const image = article.image && !/^data:/i.test(article.image)
+    ? `<div class="ssr-cover"><img src="${escapeText(absoluteImage(article.image))}" alt="${escapeText(article.imageAltAr || article.titleAr)}" width="1200" height="675" fetchpriority="high" decoding="async" /></div>`
     : ''
   const serviceLink = article.serviceSlug
     ? `<p><a href="/services/${escapeText(article.serviceSlug)}">دليل المهنة المرتبط</a></p>`

@@ -49,7 +49,7 @@ function removeCanonical() {
 
 function toAbsoluteImage(src?: string) {
   const path = (src || DEFAULT_OG_IMAGE).trim()
-  if (!path) return absoluteUrl(DEFAULT_OG_IMAGE)
+  if (!path || /^data:/i.test(path)) return absoluteUrl(DEFAULT_OG_IMAGE)
   if (/^https?:\/\//i.test(path)) return path
   return absoluteUrl(path.startsWith('/') ? path : `/${path}`)
 }

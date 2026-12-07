@@ -37,7 +37,15 @@ export function BlogArticlePage() {
 
   if (!article || article.status !== 'published') return <NotFoundPage />
 
-  const html = article.contentHtmlAr || article.contentAr.map((p) => `<p>${p}</p>`).join('')
+  const rawHtml =
+    article.contentHtmlAr || article.contentAr.map((p) => `<p>${p}</p>`).join('')
+  const html = rawHtml.replace(/<img\b([^>]*)>/gi, (_full, attrs: string) => {
+    let next = attrs
+    if (!/\bloading\s*=/i.test(next)) next += ' loading="lazy"'
+    if (!/\bdecoding\s*=/i.test(next)) next += ' decoding="async"'
+    return `<img${next}>`
+  })
+  const coverIsHosted = Boolean(article.image && !/^data:/i.test(article.image))
 
   return (
     <div className="section-pad">
@@ -52,7 +60,7 @@ export function BlogArticlePage() {
           dateModified: article.updatedAt || article.publishedAt,
           inLanguage: 'ar-SA',
           mainEntityOfPage: absoluteUrl(`/blog/${article.slug}`),
-          image: article.image ? [absoluteUrl(article.image)] : undefined,
+          image: coverIsHosted ? [absoluteUrl(article.image)] : undefined,
           publisher: {
             '@type': 'Organization',
             name: 'ساعدني',
@@ -72,11 +80,15 @@ export function BlogArticlePage() {
         </p>
         <p className="body-lead mt-4">{article.excerptAr}</p>
 
-        {article.image ? (
+        {coverIsHosted ? (
           <div className="mt-8 overflow-hidden rounded-md border border-line">
             <img
               src={article.image}
               alt={article.imageAltAr || article.titleAr}
+              width={1200}
+              height={675}
+              fetchPriority="high"
+              decoding="async"
               className="aspect-[16/9] w-full object-cover"
             />
           </div>

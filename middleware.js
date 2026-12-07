@@ -8,7 +8,11 @@
  * - Share bots → /api/share-preview (except when static shells exist)
  */
 import { next } from '@vercel/edge'
-import { ALLOW_EXACT, ALLOW_PREFIXES } from './path-allowlist.js'
+import {
+  ALLOW_EXACT,
+  ALLOW_PREFIXES,
+  SA_INDEXABLE,
+} from './path-allowlist.js'
 
 const SHARE_BOTS =
   /WhatsApp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|TelegramBot|Discordbot|SkypeUriPreview|Iframely|Embedly|Pinterest|redditbot/i
@@ -133,6 +137,21 @@ export default function middleware(request) {
     const ssr = new URL('/api/blog-ssr', url.origin)
     ssr.searchParams.set('slug', articleSlug)
     return fetch(ssr)
+  }
+
+  // Indexable /sa pages: request-time SSR of unique editorial copy.
+  const saParts = decodePath(pathname).match(
+    /^\/sa\/([^/]+)\/([^/]+)\/([^/]+)\/?$/,
+  )
+  if (saParts) {
+    const key = `${saParts[1]}/${saParts[2]}/${saParts[3]}`
+    if (SA_INDEXABLE.has(key)) {
+      const ssr = new URL('/api/sa-ssr', url.origin)
+      ssr.searchParams.set('region', saParts[1])
+      ssr.searchParams.set('city', saParts[2])
+      ssr.searchParams.set('service', saParts[3])
+      return fetch(ssr)
+    }
   }
 
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {

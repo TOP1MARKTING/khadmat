@@ -2,6 +2,8 @@
  * Shared Firebase client for Vercel serverless SEO endpoints.
  * Public reads only (published articles) — same rules as the browser.
  */
+import { readFileSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { initializeApp, getApps } from 'firebase/app'
 import {
   getFirestore,
@@ -80,8 +82,46 @@ export async function fetchPublishedArticles() {
   const snap = await getDocs(q)
   return snap.docs
     .map(mapArticle)
+    .map((a) => preferHostedImages(a))
     .filter((a) => a.slug && a.status === 'published')
     .sort((a, b) => String(b.updatedAt || b.publishedAt).localeCompare(String(a.updatedAt || a.publishedAt)))
+}
+
+function loadSnapshotArticle(slug) {
+  const candidates = [
+    join(process.cwd(), 'api', 'articles-snapshot.json'),
+    join(process.cwd(), 'public', 'articles-snapshot.json'),
+    join(process.cwd(), 'articles-snapshot.json'),
+  ]
+  for (const file of candidates) {
+    if (!existsSync(file)) continue
+    try {
+      const data = JSON.parse(readFileSync(file, 'utf8'))
+      const list = Array.isArray(data?.articles) ? data.articles : []
+      return list.find((a) => a.slug === slug) || null
+    } catch {
+      /* continue */
+    }
+  }
+  return null
+}
+
+function hasEmbeddedDataImage(article) {
+  const blob = `${article?.image || ''}${article?.contentHtmlAr || ''}`
+  return /data:image\//i.test(blob)
+}
+
+function preferHostedImages(article) {
+  if (!article || !hasEmbeddedDataImage(article)) return article
+  const snap = loadSnapshotArticle(article.slug)
+  if (!snap || hasEmbeddedDataImage(snap)) return article
+  return {
+    ...article,
+    image: snap.image || article.image,
+    contentHtmlAr: snap.contentHtmlAr || article.contentHtmlAr,
+    contentHtmlEn: snap.contentHtmlEn || article.contentHtmlEn,
+    companyLogo: snap.companyLogo || article.companyLogo,
+  }
 }
 
 export async function fetchPublishedArticleBySlug(slug) {
@@ -93,12 +133,15 @@ export async function fetchPublishedArticleBySlug(slug) {
     limit(5),
   )
   const snap = await getDocs(q)
+  let article = null
   if (snap.empty) {
     // Fallback: scan published list (legacy docs may lack composite index)
     const all = await fetchPublishedArticles()
-    return all.find((a) => a.slug === slug) || null
+    article = all.find((a) => a.slug === slug) || null
+  } else {
+    article = mapArticle(snap.docs[0])
   }
-  return mapArticle(snap.docs[0])
+  return preferHostedImages(article)
 }
 
 export function articleBodyHtml(article) {

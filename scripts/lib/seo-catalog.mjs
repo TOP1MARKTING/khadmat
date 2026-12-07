@@ -16,6 +16,7 @@ export function absoluteUrl(path = '/') {
 export function absoluteImage(src) {
   if (!src || !String(src).trim()) return DEFAULT_IMAGE
   const s = String(src).trim()
+  if (/^data:/i.test(s)) return DEFAULT_IMAGE
   if (/^https?:\/\//i.test(s)) return s
   return absoluteUrl(s.startsWith('/') ? s : `/${s}`)
 }

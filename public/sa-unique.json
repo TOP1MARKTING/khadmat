@@ -17,7 +17,10 @@
         "Do not close tile until drain and pressure tests pass in new baths."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الرياض",
+      "serviceNameAr": "السباكة",
+      "image": "/images/services/plumbing.jpg"
     },
     {
       "regionSlug": "riyadh",
@@ -36,7 +39,10 @@
         "Schedule exterior work away from peak wind or coastal fog days."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الرياض",
+      "serviceNameAr": "أعمال الدهانات",
+      "image": "/images/services/painting.jpg"
     },
     {
       "regionSlug": "riyadh",
@@ -55,7 +61,10 @@
         "Log outdoor-unit noise after storms before cooling fails."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الرياض",
+      "serviceNameAr": "التكييف",
+      "image": "/images/services/air-conditioning.jpg"
     },
     {
       "regionSlug": "riyadh",
@@ -74,7 +83,10 @@
         "Book early before peak-season deep-clean demand."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الرياض",
+      "serviceNameAr": "تنظيف المنازل",
+      "image": "/images/services/home-cleaning.jpg"
     },
     {
       "regionSlug": "riyadh",
@@ -93,7 +105,10 @@
         "Photo large items before loading."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الرياض",
+      "serviceNameAr": "نقل الأثاث",
+      "image": "/images/services/furniture-moving.jpg"
     },
     {
       "regionSlug": "riyadh",
@@ -112,7 +127,10 @@
         "Hold final payment until a signed punch list."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الرياض",
+      "serviceNameAr": "تشطيب الشقق",
+      "image": "/images/services/apartment-finishing.jpg"
     },
     {
       "regionSlug": "riyadh",
@@ -131,7 +149,10 @@
         "Keep a daily site log if you are remote."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الرياض",
+      "serviceNameAr": "المقاولات العامة",
+      "image": "/images/services/general-contracting-01-planning.jpg"
     },
     {
       "regionSlug": "riyadh",
@@ -150,7 +171,10 @@
         "Ask child and pet re-entry windows."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الرياض",
+      "serviceNameAr": "مكافحة الحشرات",
+      "image": "/images/services/pest-control.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -169,7 +193,10 @@
         "Do not close tile until drain and pressure tests pass in new baths."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "جدة",
+      "serviceNameAr": "السباكة",
+      "image": "/images/services/plumbing.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -188,7 +215,10 @@
         "Schedule exterior work away from peak wind or coastal fog days."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "جدة",
+      "serviceNameAr": "أعمال الدهانات",
+      "image": "/images/services/painting.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -207,7 +237,10 @@
         "Log outdoor-unit noise after storms before cooling fails."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "جدة",
+      "serviceNameAr": "التكييف",
+      "image": "/images/services/air-conditioning.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -226,7 +259,10 @@
         "Book early before peak-season deep-clean demand."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "جدة",
+      "serviceNameAr": "تنظيف المنازل",
+      "image": "/images/services/home-cleaning.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -245,7 +281,10 @@
         "Photo large items before loading."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "جدة",
+      "serviceNameAr": "نقل الأثاث",
+      "image": "/images/services/furniture-moving.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -264,7 +303,10 @@
         "Hold final payment until a signed punch list."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "جدة",
+      "serviceNameAr": "تشطيب الشقق",
+      "image": "/images/services/apartment-finishing.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -283,7 +325,10 @@
         "Keep a daily site log if you are remote."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "جدة",
+      "serviceNameAr": "المقاولات العامة",
+      "image": "/images/services/general-contracting-01-planning.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -302,7 +347,10 @@
         "Ask child and pet re-entry windows."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "جدة",
+      "serviceNameAr": "مكافحة الحشرات",
+      "image": "/images/services/pest-control.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -321,7 +369,10 @@
         "Do not close tile until drain and pressure tests pass in new baths."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "مكة المكرمة",
+      "serviceNameAr": "السباكة",
+      "image": "/images/services/plumbing.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -340,7 +391,10 @@
         "Schedule exterior work away from peak wind or coastal fog days."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "مكة المكرمة",
+      "serviceNameAr": "أعمال الدهانات",
+      "image": "/images/services/painting.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -359,7 +413,10 @@
         "Log outdoor-unit noise after storms before cooling fails."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "مكة المكرمة",
+      "serviceNameAr": "التكييف",
+      "image": "/images/services/air-conditioning.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -378,7 +435,10 @@
         "Book early before peak-season deep-clean demand."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "مكة المكرمة",
+      "serviceNameAr": "تنظيف المنازل",
+      "image": "/images/services/home-cleaning.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -397,7 +457,10 @@
         "Photo large items before loading."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "مكة المكرمة",
+      "serviceNameAr": "نقل الأثاث",
+      "image": "/images/services/furniture-moving.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -416,7 +479,10 @@
         "Hold final payment until a signed punch list."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "مكة المكرمة",
+      "serviceNameAr": "تشطيب الشقق",
+      "image": "/images/services/apartment-finishing.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -435,7 +501,10 @@
         "Keep a daily site log if you are remote."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "مكة المكرمة",
+      "serviceNameAr": "المقاولات العامة",
+      "image": "/images/services/general-contracting-01-planning.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -454,7 +523,10 @@
         "Ask child and pet re-entry windows."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "مكة المكرمة",
+      "serviceNameAr": "مكافحة الحشرات",
+      "image": "/images/services/pest-control.jpg"
     },
     {
       "regionSlug": "madinah",
@@ -473,7 +545,10 @@
         "Do not close tile until drain and pressure tests pass in new baths."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "المدينة المنورة",
+      "serviceNameAr": "السباكة",
+      "image": "/images/services/plumbing.jpg"
     },
     {
       "regionSlug": "madinah",
@@ -492,7 +567,10 @@
         "Schedule exterior work away from peak wind or coastal fog days."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "المدينة المنورة",
+      "serviceNameAr": "أعمال الدهانات",
+      "image": "/images/services/painting.jpg"
     },
     {
       "regionSlug": "madinah",
@@ -511,7 +589,10 @@
         "Log outdoor-unit noise after storms before cooling fails."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "المدينة المنورة",
+      "serviceNameAr": "التكييف",
+      "image": "/images/services/air-conditioning.jpg"
     },
     {
       "regionSlug": "madinah",
@@ -530,7 +611,10 @@
         "Book early before peak-season deep-clean demand."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "المدينة المنورة",
+      "serviceNameAr": "تنظيف المنازل",
+      "image": "/images/services/home-cleaning.jpg"
     },
     {
       "regionSlug": "madinah",
@@ -549,7 +633,10 @@
         "Photo large items before loading."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "المدينة المنورة",
+      "serviceNameAr": "نقل الأثاث",
+      "image": "/images/services/furniture-moving.jpg"
     },
     {
       "regionSlug": "madinah",
@@ -568,7 +655,10 @@
         "Hold final payment until a signed punch list."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "المدينة المنورة",
+      "serviceNameAr": "تشطيب الشقق",
+      "image": "/images/services/apartment-finishing.jpg"
     },
     {
       "regionSlug": "madinah",
@@ -587,7 +677,10 @@
         "Keep a daily site log if you are remote."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "المدينة المنورة",
+      "serviceNameAr": "المقاولات العامة",
+      "image": "/images/services/general-contracting-01-planning.jpg"
     },
     {
       "regionSlug": "madinah",
@@ -606,7 +699,10 @@
         "Ask child and pet re-entry windows."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "المدينة المنورة",
+      "serviceNameAr": "مكافحة الحشرات",
+      "image": "/images/services/pest-control.jpg"
     },
     {
       "regionSlug": "eastern",
@@ -625,7 +721,10 @@
         "Do not close tile until drain and pressure tests pass in new baths."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الدمام",
+      "serviceNameAr": "السباكة",
+      "image": "/images/services/plumbing.jpg"
     },
     {
       "regionSlug": "eastern",
@@ -644,7 +743,10 @@
         "Schedule exterior work away from peak wind or coastal fog days."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الدمام",
+      "serviceNameAr": "أعمال الدهانات",
+      "image": "/images/services/painting.jpg"
     },
     {
       "regionSlug": "eastern",
@@ -663,7 +765,10 @@
         "Log outdoor-unit noise after storms before cooling fails."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الدمام",
+      "serviceNameAr": "التكييف",
+      "image": "/images/services/air-conditioning.jpg"
     },
     {
       "regionSlug": "eastern",
@@ -682,7 +787,10 @@
         "Book early before peak-season deep-clean demand."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الدمام",
+      "serviceNameAr": "تنظيف المنازل",
+      "image": "/images/services/home-cleaning.jpg"
     },
     {
       "regionSlug": "eastern",
@@ -701,7 +809,10 @@
         "Photo large items before loading."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الدمام",
+      "serviceNameAr": "نقل الأثاث",
+      "image": "/images/services/furniture-moving.jpg"
     },
     {
       "regionSlug": "eastern",
@@ -720,7 +831,10 @@
         "Hold final payment until a signed punch list."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الدمام",
+      "serviceNameAr": "تشطيب الشقق",
+      "image": "/images/services/apartment-finishing.jpg"
     },
     {
       "regionSlug": "eastern",
@@ -739,7 +853,10 @@
         "Keep a daily site log if you are remote."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الدمام",
+      "serviceNameAr": "المقاولات العامة",
+      "image": "/images/services/general-contracting-01-planning.jpg"
     },
     {
       "regionSlug": "eastern",
@@ -758,7 +875,10 @@
         "Ask child and pet re-entry windows."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الدمام",
+      "serviceNameAr": "مكافحة الحشرات",
+      "image": "/images/services/pest-control.jpg"
     },
     {
       "regionSlug": "eastern",
@@ -777,7 +897,10 @@
         "Pair cleaning with a simple water-quality check after nearby plumbing work."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الظهران",
+      "serviceNameAr": "تنظيف خزانات المياه",
+      "image": "/images/services/water-tank-cleaning.jpg"
     },
     {
       "regionSlug": "al-baha",
@@ -796,7 +919,10 @@
         "Ask safety windows for children and pets near gardens or farms."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "الباحة",
+      "serviceNameAr": "مكافحة الحشرات",
+      "image": "/images/services/pest-control.jpg"
     },
     {
       "regionSlug": "makkah",
@@ -815,7 +941,10 @@
         "Use a shorter inspection cycle for old high-rise rooftop tanks."
       ],
       "updatedAt": "2026-12-07",
-      "indexable": true
+      "indexable": true,
+      "cityNameAr": "جدة",
+      "serviceNameAr": "تنظيف خزانات المياه",
+      "image": "/images/services/water-tank-cleaning.jpg"
     }
   ]
 }
