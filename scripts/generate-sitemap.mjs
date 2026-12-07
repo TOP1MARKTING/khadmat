@@ -15,6 +15,12 @@ import {
 } from './lib/seo-catalog.mjs'
 import { extractPriceGuides } from './lib/extract-price-guides.mjs'
 import {
+  gitFileDay,
+  gitPickaxeDay,
+  maxDay,
+  isoDay,
+} from './lib/git-lastmod.mjs'
+import {
   serviceTitle,
   serviceDescription,
   cityTitle,
@@ -51,51 +57,139 @@ if (existsSync(articlesPath)) {
   }
 }
 
-const BUILD_DAY = new Date().toISOString().slice(0, 10)
-/** Editorial stamps — only bump when that surface actually changes */
-const HOME_DAY = '2026-12-08'
-const GUIDES_DAY = '2026-12-08'
-const CITIES_DAY = '2026-12-07'
-const LEGAL_DAY = '2026-12-07'
+/** Fallback only when git history is unavailable (e.g. shallow clone). */
+const FALLBACK_DAY = '2026-11-18'
+
+const servicesFile = 'src/data/services.ts'
+const citiesFile = 'src/data/cities.ts'
+const saFile = 'src/data/saUniqueContent.ts'
+const pricesFile = 'src/data/servicePriceGuides.ts'
+
+function serviceLastmod(slug) {
+  const fromData = isoDay(
+    services.find((s) => s.slug === slug)?.updatedAt || '',
+    '',
+  )
+  const fromGit = gitPickaxeDay(root, servicesFile, `slug: '${slug}'`)
+  // Only the slug's price-guide block — never the whole prices file day
+  const fromPrices = priceGuides[slug]
+    ? maxDay(
+        gitPickaxeDay(root, pricesFile, `'${slug}':`),
+        gitPickaxeDay(root, pricesFile, `"${slug}":`),
+      )
+    : ''
+  return maxDay(fromData, fromGit, fromPrices) || FALLBACK_DAY
+}
+
+function cityLastmod(slug) {
+  const fromGit = gitPickaxeDay(root, citiesFile, `slug: '${slug}'`)
+  // Ignore batch `updatedAt` constants in cities.ts — they stamp every city the same day
+  return fromGit || gitFileDay(root, citiesFile) || FALLBACK_DAY
+}
+
+function saLastmod(page) {
+  // Ignore mass-edited updatedAt stamps in the TS source; use git pickaxe on unique copy
+  const introNeedle = String(page.introAr || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 56)
+  const fromIntro =
+    introNeedle.length >= 24 ? gitPickaxeDay(root, saFile, introNeedle) : ''
+  const fromPair = gitPickaxeDay(
+    root,
+    saFile,
+    `citySlug: '${page.citySlug}'`,
+  )
+  const fromService = gitPickaxeDay(
+    root,
+    saFile,
+    `serviceSlug: '${page.serviceSlug}'`,
+  )
+  // Prefer intro (row-specific); pair/service are coarser fallbacks
+  return fromIntro || fromPair || fromService || gitFileDay(root, saFile) || FALLBACK_DAY
+}
+
+function articleLastmod(article) {
+  // CMS timestamps only — never stamp with build day
+  return (
+    isoDay(article.updatedAt || '', '') ||
+    isoDay(article.publishedAt || '', '') ||
+    ''
+  )
+}
+
+const serviceDays = services.map((s) => serviceLastmod(s.slug))
+const cityDays = cities.map((c) => cityLastmod(c.slug))
+const articleDays = articles.map((a) => articleLastmod(a))
+const saDays = saUnique.map((p) => saLastmod(p))
 
 const staticPaths = [
-  { path: '/', lastmod: HOME_DAY },
-  { path: '/services', lastmod: GUIDES_DAY },
-  { path: '/locations', lastmod: CITIES_DAY },
-  { path: '/about', lastmod: LEGAL_DAY },
-  { path: '/contact', lastmod: LEGAL_DAY },
-  { path: '/blog', lastmod: BUILD_DAY },
-  { path: '/privacy', lastmod: LEGAL_DAY },
-  { path: '/terms', lastmod: LEGAL_DAY },
+  {
+    path: '/',
+    lastmod:
+      maxDay(
+        gitFileDay(root, 'src/pages/HomePage.tsx'),
+        gitFileDay(root, 'scripts/lib/prerender-bodies.mjs'),
+      ) || FALLBACK_DAY,
+  },
+  {
+    path: '/services',
+    lastmod: maxDay(...serviceDays, gitFileDay(root, servicesFile)) || FALLBACK_DAY,
+  },
+  {
+    path: '/locations',
+    lastmod: maxDay(...cityDays, gitFileDay(root, citiesFile)) || FALLBACK_DAY,
+  },
+  {
+    path: '/about',
+    lastmod: gitFileDay(root, 'src/pages/AboutPage.tsx') || FALLBACK_DAY,
+  },
+  {
+    path: '/contact',
+    lastmod: gitFileDay(root, 'src/pages/ContactPage.tsx') || FALLBACK_DAY,
+  },
+  {
+    path: '/blog',
+    lastmod:
+      maxDay(
+        ...articleDays.filter(Boolean),
+        gitFileDay(root, 'src/pages/BlogPage.tsx'),
+      ) || FALLBACK_DAY,
+  },
+  {
+    path: '/privacy',
+    lastmod: gitFileDay(root, 'src/pages/PrivacyPage.tsx') || FALLBACK_DAY,
+  },
+  {
+    path: '/terms',
+    lastmod: gitFileDay(root, 'src/pages/TermsPage.tsx') || FALLBACK_DAY,
+  },
 ]
-
-function isoDay(value, fallback = GUIDES_DAY) {
-  if (!value) return fallback
-  const d = new Date(value)
-  if (!Number.isNaN(d.getTime())) return d.toISOString().slice(0, 10)
-  if (/^\d{4}-\d{2}-\d{2}/.test(String(value))) return String(value).slice(0, 10)
-  return fallback
-}
 
 const urls = [
   ...staticPaths,
-  ...services.map((s) => ({
+  ...services.map((s, i) => ({
     path: `/services/${s.slug}`,
-    lastmod: isoDay(s.updatedAt, GUIDES_DAY),
+    lastmod: serviceDays[i],
   })),
-  ...cities.map((c) => ({
+  ...cities.map((c, i) => ({
     path: `/locations/${c.slug}`,
-    lastmod: isoDay(c.updatedAt, CITIES_DAY),
+    lastmod: cityDays[i],
   })),
-  ...articles.map((a) => ({
+  ...articles.map((a, i) => ({
     path: `/blog/${a.slug}`,
-    lastmod: isoDay(a.updatedAt || a.publishedAt, BUILD_DAY),
+    lastmod: articleDays[i] || FALLBACK_DAY,
   })),
-  ...saUnique.map((p) => ({
+  ...saUnique.map((p, i) => ({
     path: `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`,
-    lastmod: isoDay(p.updatedAt, '2026-12-08'),
+    lastmod: saDays[i],
   })),
 ]
+
+const lastmodCounts = {}
+for (const row of urls) {
+  lastmodCounts[row.lastmod] = (lastmodCounts[row.lastmod] || 0) + 1
+}
 
 function escapeXml(s) {
   return String(s)
@@ -130,7 +224,7 @@ writeFileSync(resolve(root, 'api/sitemap-static.json'), staticJson, 'utf8')
 
 const cityBySlug = new Map(cities.map((c) => [c.slug, c]))
 const serviceBySlug = new Map(services.map((s) => [s.slug, s]))
-const saEnriched = saUnique.map((p) => {
+const saEnriched = saUnique.map((p, i) => {
   const city = cityBySlug.get(p.citySlug)
   const service = serviceBySlug.get(p.serviceSlug)
   return {
@@ -142,7 +236,7 @@ const saEnriched = saUnique.map((p) => {
     serviceIntroAr: service?.introAr || service?.shortAr || '',
     serviceShortAr: service?.shortAr || '',
     image: service?.image || '/images/hero/hero-11-contracting-desktop.jpg',
-    updatedAt: p.updatedAt || '2026-12-08',
+    updatedAt: saDays[i] || FALLBACK_DAY,
   }
 })
 const saJson = `${JSON.stringify({ pages: saEnriched }, null, 2)}\n`
@@ -283,5 +377,5 @@ writeFileSync(
 )
 
 console.log(
-  `sitemap.xml → ${urls.length} urls (services ${services.length}, cities ${cities.length}, articles ${articles.length}, sa ${saUnique.length}); allowExact ${allowExact.size}; rewrites ${dedupedRewrites.length}`,
+  `sitemap.xml → ${urls.length} urls (services ${services.length}, cities ${cities.length}, articles ${articles.length}, sa ${saUnique.length}); allowExact ${allowExact.size}; rewrites ${dedupedRewrites.length}; lastmod ${JSON.stringify(lastmodCounts)}`,
 )
