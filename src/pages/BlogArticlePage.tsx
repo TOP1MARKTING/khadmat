@@ -89,8 +89,10 @@ export function BlogArticlePage() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'Article',
-          headline: article.titleAr,
-          description: article.metaDescriptionAr || article.excerptAr,
+          headline: stripBrand(article.titleAr || ''),
+          description: stripBrand(
+            article.metaDescriptionAr || article.excerptAr || '',
+          ),
           datePublished: article.publishedAt,
           dateModified: article.updatedAt || article.publishedAt,
           inLanguage: 'ar-SA',
@@ -109,11 +111,13 @@ export function BlogArticlePage() {
           {city ? <Badge tone="sand">{city.nameAr}</Badge> : null}
         </div>
 
-        <h1 className="heading-display mt-4">{article.titleAr}</h1>
+        <h1 className="heading-display mt-4">
+          {stripBrand(article.titleAr || '')}
+        </h1>
         <p className="mt-3 text-sm text-muted">
           {t('نُشر في', 'Published')} {article.publishedAt}
         </p>
-        <p className="body-lead mt-4">{article.excerptAr}</p>
+        <p className="body-lead mt-4">{stripBrand(article.excerptAr || '')}</p>
 
         {coverIsHosted ? (
           <div className="mt-8 overflow-hidden rounded-md border border-line">

@@ -176,14 +176,24 @@ export default function middleware(request) {
     return fetch(ssr)
   }
 
-  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+  const ua = request.headers.get('user-agent') || ''
+  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/')
+  if (isAdmin) {
+    // Lock admin from crawlers entirely; browsers get the noindex SPA shell.
+    if (
+      /Googlebot|bingbot|Baiduspider|YandexBot|DuckDuckBot|Slurp|Applebot|Bytespider|petalsearch|SemrushBot|AhrefsBot|DotBot|MJ12bot/i.test(
+        ua,
+      )
+    ) {
+      return notFound()
+    }
     const res = next()
     res.headers.set('x-robots-tag', 'noindex, nofollow, noarchive')
+    res.headers.set('cache-control', 'private, no-store')
     return res
   }
 
-  const ua = request.headers.get('user-agent') || ''
-  if (SHARE_BOTS.test(ua) && !pathname.startsWith('/admin')) {
+  if (SHARE_BOTS.test(ua)) {
     const preview = new URL('/api/share-preview', url.origin)
     preview.searchParams.set('path', decodePath(pathname))
     return fetch(preview)

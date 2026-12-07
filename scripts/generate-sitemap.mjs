@@ -232,15 +232,17 @@ writeFileSync(resolve(root, 'path-allowlist.js'), allowlistJs, 'utf8')
 const spaRewrites = [
   { source: '/', destination: '/index.html' },
   ...[...allowExact]
-    .filter((p) => p !== '/')
+    .filter((p) => p !== '/' && !p.startsWith('/admin'))
     .sort()
     .map((p) => ({ source: p, destination: `${p}/index.html` })),
-  // Fallbacks if a shell is missing
+  // Fallbacks if a shell is missing (never for /admin — soft-home duplicate)
   ...[...allowExact]
-    .filter((p) => p !== '/')
+    .filter((p) => p !== '/' && !p.startsWith('/admin'))
     .sort()
     .map((p) => ({ source: p, destination: '/index.html' })),
-  { source: '/admin/:path*', destination: '/index.html' },
+  // Locked admin SPA shell (noindex) — never fall back to homepage index.html
+  { source: '/admin', destination: '/admin/index.html' },
+  { source: '/admin/:path*', destination: '/admin/index.html' },
   // Do NOT rewrite unknown /sa/* to SPA index (soft-200 homepage duplicates).
 ]
 

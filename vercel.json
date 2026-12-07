@@ -46,14 +46,6 @@
       "destination": "/about/index.html"
     },
     {
-      "source": "/admin",
-      "destination": "/admin/index.html"
-    },
-    {
-      "source": "/admin/login",
-      "destination": "/admin/login/index.html"
-    },
-    {
       "source": "/blog",
       "destination": "/blog/index.html"
     },
@@ -370,8 +362,12 @@
       "destination": "/terms/index.html"
     },
     {
+      "source": "/admin",
+      "destination": "/admin/index.html"
+    },
+    {
       "source": "/admin/:path*",
-      "destination": "/index.html"
+      "destination": "/admin/index.html"
     }
   ]
 }

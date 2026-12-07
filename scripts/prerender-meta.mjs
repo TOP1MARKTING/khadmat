@@ -2,7 +2,7 @@
  * After Vite build: write per-route HTML with full crawler-visible body content
  * (not just head meta) into dist/<path>/index.html.
  */
-import { mkdirSync, readFileSync, writeFileSync, existsSync, copyFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -90,6 +90,7 @@ function stripHeadSeo(html) {
     .replace(/<title>[\s\S]*?<\/title>/i, '')
     .replace(/<meta\s+name="description"[^>]*>/gi, '')
     .replace(/<meta\s+name="robots"[^>]*>/gi, '')
+    .replace(/<meta\s+name="googlebot"[^>]*>/gi, '')
     .replace(/<link\s+rel="canonical"[^>]*>/gi, '')
     .replace(/<meta\s+property="og:[^"]+"[^>]*>/gi, '')
     .replace(/<meta\s+name="twitter:[^"]+"[^>]*>/gi, '')
@@ -135,6 +136,29 @@ const featuredCities = ['riyadh', 'jeddah', 'dammam', 'makkah', 'madinah', 'bura
 const cityPool = featuredCities.length ? featuredCities : cities.slice(0, 8)
 
 const heroPreload = `<link rel="preload" as="image" href="/images/hero/hero-home.webp" type="image/webp" fetchpriority="high" />`
+
+/** Clean Vite SPA shell (no homepage body) — used by request-time SSR + admin lock. */
+function buildBareSpaShell() {
+  let html = stripHeadSeo(indexHtml)
+  const bareHead = `
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة التحكم | ساعدني</title>
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="googlebot" content="noindex,nofollow,noarchive" />
+`
+  html = html.replace(/<head[^>]*>/i, (m) => `${m}\n${bareHead}`)
+  html = html.replace(
+    /<div id="root"><\/div>/i,
+    `<div id="root"><main data-admin-shell="1"><p>لوحة التحكم — غير مخصّصة للفهرسة.</p></main></div>`,
+  )
+  return html
+}
+
+const bareSpaShell = buildBareSpaShell()
+mkdirSync(join(dist, 'admin'), { recursive: true })
+writeFileSync(join(dist, 'admin', 'index.html'), bareSpaShell, 'utf8')
+writeFileSync(join(root, 'api', '_spa-shell.html'), bareSpaShell, 'utf8')
 
 // Home
 writeShell(
@@ -396,9 +420,6 @@ for (const unique of saUnique) {
   saIndexable += 1
 }
 
-// SPA shell for request-time fallbacks
-copyFileSync(join(dist, 'index.html'), join(root, 'api', '_spa-shell.html'))
-
 console.log(
-  `prerender-meta → home+indexes+${services.length} services+${cities.length} cities+${articles.length} articles+${saIndexable} indexable /sa+${Object.keys(priceGuides).length} price tables (example ${absoluteUrl('/services/painting')})`,
+  `prerender-meta → home+indexes+${services.length} services+${cities.length} cities+${articles.length} articles+${saIndexable} indexable /sa+${Object.keys(priceGuides).length} price tables + locked /admin shell (example ${absoluteUrl('/services/painting')})`,
 )
