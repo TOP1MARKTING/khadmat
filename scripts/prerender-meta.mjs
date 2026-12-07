@@ -13,6 +13,7 @@ import {
   extractServices,
   renderShareHtml,
 } from './lib/seo-catalog.mjs'
+import { extractPriceGuides } from './lib/extract-price-guides.mjs'
 import {
   homeBody,
   servicesIndexBody,
@@ -52,15 +53,28 @@ const indexHtml = readFileSync(join(dist, 'index.html'), 'utf8')
 const servicesSrc = readFileSync(join(root, 'src/data/services.ts'), 'utf8')
 const citiesSrc = readFileSync(join(root, 'src/data/cities.ts'), 'utf8')
 const saSrc = readFileSync(join(root, 'src/data/saUniqueContent.ts'), 'utf8')
+const priceSrc = readFileSync(join(root, 'src/data/servicePriceGuides.ts'), 'utf8')
 const services = extractServices(servicesSrc, { minBody: 0 })
 const cities = extractCities(citiesSrc).filter((c) => c.regionSlug)
 const saUnique = extractSaUnique(saSrc)
+const priceGuides = extractPriceGuides(priceSrc)
 const indexableKeys = new Set(
   saUnique.map((p) => `${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`),
 )
 const saByKey = new Map(
   saUnique.map((p) => [`${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`, p]),
 )
+const cityBySlug = new Map(cities.map((c) => [c.slug, c]))
+const serviceBySlug = new Map(services.map((s) => [s.slug, s]))
+const saLinks = saUnique.map((p) => {
+  const city = cityBySlug.get(p.citySlug)
+  const service = serviceBySlug.get(p.serviceSlug)
+  return {
+    ...p,
+    cityNameAr: city?.nameAr || p.citySlug,
+    serviceNameAr: service?.nameAr || p.serviceSlug,
+  }
+})
 
 let articles = []
 if (existsSync(articlesPath)) {
@@ -128,12 +142,12 @@ writeShell(
   {
     title: 'ساعدني | أدلة المهن والخدمات في السعودية',
     description:
-      'أدلة عربية تفهمك طبيعة الشغل ونطاقه وعلامات الجودة قبل ما تتفق مع أي حد في السعودية.',
+      'ساعدني مرجع معرفي سعودي لأدلة المهن والخدمات المنزلية: نطاق الشغل، علامات الجودة، ونطاقات الأسعار قبل الاتفاق.',
     robots: 'index,follow',
     type: 'website',
     image: '/images/hero/hero-11-contracting-desktop.jpg',
   },
-  homeBody({ services, cities, articles }),
+  homeBody({ services, cities, articles, saLinks }),
   [websiteJsonLd()],
   heroPreload,
 )
@@ -285,6 +299,7 @@ for (const service of services) {
       related,
       articles,
       indexableKeys,
+      priceGuide: priceGuides[service.slug],
     }),
     [
       breadcrumbJsonLd([
@@ -348,67 +363,42 @@ for (const article of articles) {
   )
 }
 
-// /sa matrix
+// /sa — only the published unique editorial set (invalid combos → middleware 404/301)
 let saIndexable = 0
-let saShells = 0
-for (const city of cities) {
-  for (const service of services) {
-    const key = `${city.regionSlug}/${city.slug}/${service.slug}`
-    const unique = saByKey.get(key)
-    const path = `/sa/${city.regionSlug}/${city.slug}/${service.slug}`
-    if (unique) {
-      writeShell(
-        path,
-        {
-          title: `دليل ${service.nameAr} في ${city.nameAr} | ساعدني`,
-          description: clampDesc(unique.introAr),
-          robots: 'index,follow',
-          type: 'website',
-          image: service.image,
-        },
-        saLocationBody({ city, service, unique }),
-        [
-          breadcrumbJsonLd([
-            { name: 'الرئيسية', path: '/' },
-            { name: city.nameAr, path: `/locations/${city.slug}` },
-            { name: `${service.nameAr} في ${city.nameAr}`, path },
-          ]),
-        ],
-      )
-      saIndexable += 1
-    } else {
-      writeShell(
-        path,
-        {
-          title: `دليل ${service.nameAr} في ${city.nameAr} | ساعدني`,
-          description: `دليل ${service.nameAr} في ${city.nameAr}. سياق محلي مع روابط لدليل المهنة وصفحة المدينة.`,
-          robots: 'noindex,follow',
-          type: 'website',
-          image: service.image,
-          keepCanonical: false,
-        },
-        siteChromeLight(path, city, service),
-      )
-      saShells += 1
-    }
-  }
-}
-
-function siteChromeLight(path, city, service) {
-  return `<div class="prerender-shell" data-path="${path}">
-  <header class="border-b border-line bg-surface"><div class="container-page py-3"><a href="/">ساعدني</a> · <a href="/services">المهن</a> · <a href="/blog">المدونة</a></div></header>
-  <main class="container-page section-pad">
-  <h1 class="heading-display">دليل ${service.nameAr} في ${city.nameAr}</h1>
-  <p class="body-lead mt-4">صفحة محلية معرفية عن ${service.nameAr} في ${city.nameAr}. للتفاصيل راجع الدليل العام.</p>
-  <p class="mt-4"><a href="/services/${service.slug}">دليل ${service.nameAr}</a> · <a href="/locations/${city.slug}">خدمات في ${city.nameAr}</a> · <a href="/blog">المدونة</a></p>
-  </main>
-  <footer class="border-t border-line mt-10"><div class="container-page py-6 text-sm"><a href="/about">عن ساعدني</a> · <a href="/contact">تواصل</a> · <a href="/privacy">الخصوصية</a> · <a href="/terms">الشروط</a></div></footer>
-</div>`
+for (const unique of saUnique) {
+  const city = cityBySlug.get(unique.citySlug)
+  const service = serviceBySlug.get(unique.serviceSlug)
+  if (!city || !service) continue
+  const path = `/sa/${unique.regionSlug}/${unique.citySlug}/${unique.serviceSlug}`
+  writeShell(
+    path,
+    {
+      title: `دليل ${service.nameAr} في ${city.nameAr} | ساعدني`,
+      description: clampDesc(unique.introAr),
+      robots: 'index,follow',
+      type: 'website',
+      image: service.image,
+    },
+    saLocationBody({
+      city,
+      service,
+      unique,
+      priceGuide: priceGuides[service.slug],
+    }),
+    [
+      breadcrumbJsonLd([
+        { name: 'الرئيسية', path: '/' },
+        { name: city.nameAr, path: `/locations/${city.slug}` },
+        { name: `${service.nameAr} في ${city.nameAr}`, path },
+      ]),
+    ],
+  )
+  saIndexable += 1
 }
 
 // SPA shell for request-time fallbacks
 copyFileSync(join(dist, 'index.html'), join(root, 'api', '_spa-shell.html'))
 
 console.log(
-  `prerender-meta → home+indexes+${services.length} services+${cities.length} cities+${articles.length} articles+${saIndexable} indexable /sa+${saShells} noindex /sa (example ${absoluteUrl('/services/painting')})`,
+  `prerender-meta → home+indexes+${services.length} services+${cities.length} cities+${articles.length} articles+${saIndexable} indexable /sa+${Object.keys(priceGuides).length} price tables (example ${absoluteUrl('/services/painting')})`,
 )

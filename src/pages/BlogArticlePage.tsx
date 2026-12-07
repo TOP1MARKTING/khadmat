@@ -14,7 +14,17 @@ function stripBrand(title: string) {
   return title
     .replace(/\s*[|｜\-–—]\s*(ساعدني|Saedni)\s*$/iu, '')
     .replace(/\s*\(\s*(ساعدني|Saedni)\s*\)\s*$/iu, '')
+    .replace(/\s*\(\s*الصفحة\s*للإيجار\s*\)\s*/gu, ' ')
+    .replace(/\s*الصفحة\s*للإيجار\s*/gu, ' ')
+    .replace(/\s{2,}/g, ' ')
     .trim()
+}
+
+function stripRentalHtml(html: string) {
+  return html
+    .replace(/<p>\s*<strong>\s*الصفحة\s*للإيجار\s*<\/strong>\s*<\/p>/giu, '')
+    .replace(/\(\s*الصفحة\s*للإيجار\s*\)/gu, '')
+    .replace(/الصفحة\s*للإيجار/gu, '')
 }
 
 export function BlogArticlePage() {
@@ -61,8 +71,9 @@ export function BlogArticlePage() {
 
   if (!article || article.status !== 'published') return <NotFoundPage />
 
-  const rawHtml =
-    article.contentHtmlAr || article.contentAr.map((p) => `<p>${p}</p>`).join('')
+  const rawHtml = stripRentalHtml(
+    article.contentHtmlAr || article.contentAr.map((p) => `<p>${p}</p>`).join(''),
+  )
   const html = rawHtml.replace(/<img\b([^>]*)>/gi, (_full, attrs: string) => {
     let next = attrs
     if (!/\bloading\s*=/i.test(next)) next += ' loading="lazy"'

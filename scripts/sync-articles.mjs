@@ -56,13 +56,41 @@ function readPrevious() {
   }
 }
 
+function stripRental(text) {
+  return String(text || '')
+    .replace(/\s*\(\s*الصفحة\s*للإيجار\s*\)\s*/gu, ' ')
+    .replace(/\s*الصفحة\s*للإيجار\s*/gu, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+}
+
+function stripRentalHtml(html) {
+  return String(html || '')
+    .replace(/<p>\s*<strong>\s*الصفحة\s*للإيجار\s*<\/strong>\s*<\/p>\n?/giu, '')
+    .replace(/\(\s*الصفحة\s*للإيجار\s*\)/gu, '')
+    .replace(/الصفحة\s*للإيجار/gu, '')
+}
+
+function sanitizeArticle(a) {
+  return {
+    ...a,
+    titleAr: stripRental(a.titleAr),
+    titleEn: stripRental(a.titleEn),
+    metaTitleAr: stripRental(a.metaTitleAr),
+    metaDescriptionAr: stripRental(a.metaDescriptionAr),
+    excerptAr: stripRental(a.excerptAr),
+    contentHtmlAr: stripRentalHtml(a.contentHtmlAr),
+  }
+}
+
 function writeArticles(articles, source) {
   mkdirSync(outDir, { recursive: true })
+  const cleaned = articles.map(sanitizeArticle)
   const payload = {
     syncedAt: new Date().toISOString(),
     source,
-    count: articles.length,
-    articles,
+    count: cleaned.length,
+    articles: cleaned,
   }
   writeFileSync(outFile, `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
   // Copy for API/sitemap consumers
@@ -77,6 +105,7 @@ function writeArticles(articles, source) {
     `${JSON.stringify(payload, null, 2)}\n`,
     'utf8',
   )
+  return cleaned
 }
 
 try {
@@ -113,10 +142,12 @@ try {
       ),
     )
 
-  const extracted = extractArticleImages(root, articles)
-  writeArticles(articles, 'firestore')
+  const cleaned = writeArticles(articles, 'firestore')
+  const extracted = extractArticleImages(root, cleaned)
+  // Re-write after image extraction mutates contentHtmlAr / image fields
+  writeArticles(cleaned, 'firestore')
   console.log(
-    `sync-articles → ${articles.length} published from Firestore; extracted ${extracted.filesWritten} image files across ${extracted.articlesTouched} articles`,
+    `sync-articles → ${cleaned.length} published from Firestore; extracted ${extracted.filesWritten} image files across ${extracted.articlesTouched} articles`,
   )
 } catch (err) {
   const prev = readPrevious()

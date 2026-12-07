@@ -21,10 +21,18 @@ export function absoluteImage(src) {
   return absoluteUrl(s.startsWith('/') ? s : `/${s}`)
 }
 
+/** Strip leftover CMS rental notices from article bodies. */
+export function stripRentalHtml(html) {
+  return String(html || '')
+    .replace(/<p>\s*<strong>\s*الصفحة\s*للإيجار\s*<\/strong>\s*<\/p>/giu, '')
+    .replace(/\(\s*الصفحة\s*للإيجار\s*\)/gu, '')
+    .replace(/الصفحة\s*للإيجار/gu, '')
+}
+
 /** Ensure content images are file URLs + lazy-friendly attributes. */
 export function enhanceContentHtml(html) {
   if (!html) return ''
-  return String(html).replace(/<img\b([^>]*)>/gi, (full, attrs) => {
+  return stripRentalHtml(html).replace(/<img\b([^>]*)>/gi, (full, attrs) => {
     let next = attrs
     if (!/\bloading\s*=/i.test(next)) next += ' loading="lazy"'
     if (!/\bdecoding\s*=/i.test(next)) next += ' decoding="async"'
@@ -129,12 +137,13 @@ export function injectRoot(html, innerHtml) {
 }
 
 export function renderArticleRoot(article) {
-  const title = escapeText(article.titleAr)
-  const excerpt = escapeText(article.excerptAr || '')
+  const cleanTitle = stripRentalHtml(article.titleAr || '')
+  const title = escapeText(cleanTitle)
+  const excerpt = escapeText(stripRentalHtml(article.excerptAr || ''))
   const body = enhanceContentHtml(articleBodyHtml(article))
   const published = escapeText(article.publishedAt || '')
   const image = article.image && !/^data:/i.test(article.image)
-    ? `<div class="ssr-cover"><img src="${escapeText(absoluteImage(article.image))}" alt="${escapeText(article.imageAltAr || article.titleAr)}" width="1200" height="675" fetchpriority="high" decoding="async" /></div>`
+    ? `<div class="ssr-cover"><img src="${escapeText(absoluteImage(article.image))}" alt="${escapeText(article.imageAltAr || cleanTitle)}" width="1200" height="675" fetchpriority="high" decoding="async" /></div>`
     : ''
   const serviceLink = article.serviceSlug
     ? `<p><a href="/services/${escapeText(article.serviceSlug)}">دليل المهنة المرتبط</a></p>`
@@ -158,11 +167,15 @@ export function articleJsonLd(article) {
     article.image && !/^data:/i.test(article.image)
       ? absoluteImage(article.image)
       : undefined
+  const headline = stripRentalHtml(article.titleAr || '')
+  const description = stripRentalHtml(
+    article.metaDescriptionAr || article.excerptAr || article.titleAr || '',
+  )
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: article.titleAr,
-    description: article.metaDescriptionAr || article.excerptAr || article.titleAr,
+    headline,
+    description,
     datePublished: article.publishedAt || undefined,
     dateModified: article.updatedAt || article.publishedAt || undefined,
     inLanguage: 'ar-SA',

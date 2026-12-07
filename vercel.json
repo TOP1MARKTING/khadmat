@@ -372,10 +372,6 @@
     {
       "source": "/admin/:path*",
       "destination": "/index.html"
-    },
-    {
-      "source": "/sa/:path*",
-      "destination": "/index.html"
     }
   ]
 }

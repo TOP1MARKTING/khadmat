@@ -2,16 +2,20 @@
  * Edge middleware:
  * - /index.html → 301 /
  * - Trailing slash → 308
+ * - Invalid /sa/* → 404; valid but non-indexable /sa → 301 /services/:slug
+ * - Indexable /sa → /api/sa-ssr
  * - Filter query URLs → X-Robots-Tag noindex
- * - Unknown paths (incl. unknown /blog/*) → real HTTP 404
+ * - Unknown paths → real HTTP 404
  * - /admin → X-Robots-Tag noindex
- * - Share bots → /api/share-preview (except when static shells exist)
+ * - Share bots → /api/share-preview
  */
 import { next } from '@vercel/edge'
 import {
   ALLOW_EXACT,
   ALLOW_PREFIXES,
   SA_INDEXABLE,
+  SA_CITY_KEYS,
+  SERVICE_SLUGS,
 } from './path-allowlist.js'
 
 const SHARE_BOTS =
@@ -36,14 +40,12 @@ function notFound() {
 <body style="font-family:system-ui,sans-serif;text-align:center;padding:4rem 1rem;line-height:1.7">
   <p>404</p>
   <h1>الصفحة غير موجودة</h1>
-  <p>ربما تغيّر الرابط أو أن الصفحة غير متاحة.</p>
+  <p>الرابط غير صحيح أو الصفحة غير متاحة ضمن نطاق ساعدني.</p>
   <p>
     <a href="/">الرئيسية</a> ·
     <a href="/services">أدلة المهن</a> ·
     <a href="/blog">المدونة</a> ·
-    <a href="/locations">المدن</a> ·
-    <a href="/about">عن ساعدني</a> ·
-    <a href="/contact">تواصل</a>
+    <a href="/locations">المدن</a>
   </p>
 </body>
 </html>`,
@@ -89,6 +91,41 @@ function blogSlugFromPath(pathname) {
   return rest
 }
 
+/** /sa matrix: only published unique pages SSR; known city×service → service guide; else 404 */
+function handleSaPath(pathname, url) {
+  const path = decodePath(pathname)
+  if (path !== '/sa' && !path.startsWith('/sa/')) return null
+
+  const parts = path.match(/^\/sa\/([^/]+)\/([^/]+)\/([^/]+)\/?$/)
+  if (parts) {
+    const region = parts[1]
+    const city = parts[2]
+    const service = parts[3]
+    const key = `${region}/${city}/${service}`
+
+    if (SA_INDEXABLE.has(key)) {
+      const ssr = new URL('/api/sa-ssr', url.origin)
+      ssr.searchParams.set('region', region)
+      ssr.searchParams.set('city', city)
+      ssr.searchParams.set('service', service)
+      return fetch(ssr)
+    }
+
+    const cityKey = `${region}/${city}`
+    const knownCity = SA_CITY_KEYS && SA_CITY_KEYS.has(cityKey)
+    const knownService = SERVICE_SLUGS && SERVICE_SLUGS.has(service)
+    if (knownCity && knownService) {
+      const dest = new URL(`/services/${service}`, url.origin)
+      return Response.redirect(dest, 301)
+    }
+
+    return notFound()
+  }
+
+  // Incomplete or malformed /sa paths (e.g. /sa, /sa/riyadh, /sa/riyadh/plumbing)
+  return notFound()
+}
+
 export default function middleware(request) {
   const url = new URL(request.url)
   let { pathname } = url
@@ -97,7 +134,6 @@ export default function middleware(request) {
     return next()
   }
 
-  // Duplicate home URL → permanent redirect
   if (pathname === '/index.html' || pathname === '/index.htm') {
     url.pathname = '/'
     return Response.redirect(url, 301)
@@ -117,6 +153,9 @@ export default function middleware(request) {
     return notFound()
   }
 
+  const saResponse = handleSaPath(pathname, url)
+  if (saResponse) return saResponse
+
   if (!isAllowed(pathname)) {
     return notFound()
   }
@@ -130,28 +169,11 @@ export default function middleware(request) {
     return res
   }
 
-  // Articles: always SSR from Firebase so Arabic CMS slugs work without
-  // depending on static filesystem path encoding on Vercel.
   const articleSlug = blogSlugFromPath(pathname)
   if (articleSlug) {
     const ssr = new URL('/api/blog-ssr', url.origin)
     ssr.searchParams.set('slug', articleSlug)
     return fetch(ssr)
-  }
-
-  // Indexable /sa pages: request-time SSR of unique editorial copy.
-  const saParts = decodePath(pathname).match(
-    /^\/sa\/([^/]+)\/([^/]+)\/([^/]+)\/?$/,
-  )
-  if (saParts) {
-    const key = `${saParts[1]}/${saParts[2]}/${saParts[3]}`
-    if (SA_INDEXABLE.has(key)) {
-      const ssr = new URL('/api/sa-ssr', url.origin)
-      ssr.searchParams.set('region', saParts[1])
-      ssr.searchParams.set('city', saParts[2])
-      ssr.searchParams.set('service', saParts[3])
-      return fetch(ssr)
-    }
   }
 
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {

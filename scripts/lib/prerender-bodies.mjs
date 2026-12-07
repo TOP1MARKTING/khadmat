@@ -92,7 +92,16 @@ function saHref(city, serviceSlug, indexableKeys) {
   return `/services/${serviceSlug}`
 }
 
-export function homeBody({ services, cities, articles }) {
+export function homeBody({ services, cities, articles, saLinks = [] }) {
+  const topGuides = (services.filter((s) => s.popular).slice(0, 3).length
+    ? services.filter((s) => s.popular).slice(0, 3)
+    : services.slice(0, 3)
+  )
+    .map(
+      (s) =>
+        `<li><a href="/services/${esc(s.slug)}"><strong>${esc(s.nameAr)}</strong></a> — ${esc(clamp(s.shortAr, 90))}</li>`,
+    )
+    .join('')
   const serviceLinks = services
     .map(
       (s) =>
@@ -103,6 +112,13 @@ export function homeBody({ services, cities, articles }) {
     .map(
       (c) =>
         `<li><a href="/locations/${esc(c.slug)}">${esc(c.nameAr)}</a></li>`,
+    )
+    .join('')
+  const localLinks = (saLinks || [])
+    .slice(0, 8)
+    .map(
+      (p) =>
+        `<li><a href="/sa/${esc(p.regionSlug)}/${esc(p.citySlug)}/${esc(p.serviceSlug)}">${esc(p.serviceNameAr || p.serviceSlug)} في ${esc(p.cityNameAr || p.citySlug)}</a></li>`,
     )
     .join('')
   const articleLinks = articles
@@ -125,11 +141,21 @@ export function homeBody({ services, cities, articles }) {
       </picture>
       <p class="eyebrow mt-6">ساعدني</p>
       <h1 class="heading-display">تحتاج خدمة لمنزلك؟ ابدأ بفهمها قبل التنفيذ.</h1>
-      <p class="body-lead mt-4">أدلة عربية تفهمك طبيعة الشغل ونطاقه وعلامات الجودة قبل ما تتفق مع أي حد في السعودية.</p>
+      <p class="body-lead mt-4">ساعدني مرجع معرفي سعودي لأدلة المهن والخدمات المنزلية: نشرح نطاق الشغل، علامات الجودة، ونطاقات الأسعار التقديرية قبل الاتفاق — من غير حجوزات وهمية.</p>
+      <p class="mt-3 text-base leading-relaxed text-muted">تصفّح أدلة المهن، صفحات المدن، والأدلة المحلية (مدينة × مهنة) ثم اقرأ المقالات العملية قبل التنفيذ.</p>
       <p class="mt-4"><a class="text-brand" href="/services">استكشف كل المهن</a> · <a class="text-brand" href="/locations">صفحات المدن</a> · <a class="text-brand" href="/blog">المدونة</a> · <a class="text-brand" href="/about">عن ساعدني</a> · <a class="text-brand" href="/contact">تواصل</a></p>
     </div>
   </section>
   <section class="container-page section-pad">
+    <h2 class="heading-section">أحدث الأدلة المختارة</h2>
+    <ul class="mt-4 space-y-2">${topGuides}</ul>
+  </section>
+  ${
+    localLinks
+      ? `<section class="container-page section-pad border-t border-line"><h2 class="heading-section">أدلة محلية (مدينة × مهنة)</h2><ul class="mt-4 grid gap-2 sm:grid-cols-2">${localLinks}</ul><p class="mt-4"><a href="/locations">كل المدن</a></p></section>`
+      : ''
+  }
+  <section class="container-page section-pad border-t border-line">
     <h2 class="heading-section">أدلة المهن (${services.length})</h2>
     <ul class="mt-4 grid gap-2 sm:grid-cols-2">${serviceLinks}</ul>
   </section>
@@ -182,7 +208,10 @@ export function locationsIndexBody(cities) {
   )
 }
 
-export function serviceDetailBody(service, { cities, related, articles, indexableKeys }) {
+export function serviceDetailBody(
+  service,
+  { cities, related, articles, indexableKeys, priceGuide },
+) {
   const faq = Array.isArray(service.faqAr) ? service.faqAr : []
   const faqHtml = faq
     .map(
@@ -225,6 +254,23 @@ export function serviceDetailBody(service, { cities, related, articles, indexabl
     )
     .join('')
 
+  const priceRows = (priceGuide?.rows || [])
+    .map(
+      (r) =>
+        `<tr><td class="border border-line px-3 py-2">${esc(r.labelAr)}</td><td class="border border-line px-3 py-2 font-semibold text-brand">${esc(r.rangeAr)}</td></tr>`,
+    )
+    .join('')
+  const priceHtml = priceRows
+    ? `<section class="container-page pb-10">
+  <h2 class="heading-section">${esc(priceGuide.titleAr || 'نطاقات سعرية تقديرية')}</h2>
+  <p class="mt-3 text-sm text-muted">${esc(priceGuide.noteAr || 'الأرقام تقديرية وتختلف حسب المدينة والنطاق.')}</p>
+  <table class="mt-5 w-full text-sm border-collapse">
+    <thead><tr><th class="border border-line px-3 py-2 text-start">البند</th><th class="border border-line px-3 py-2 text-start">نطاق تقديري</th></tr></thead>
+    <tbody>${priceRows}</tbody>
+  </table>
+</section>`
+    : ''
+
   const img = absoluteImage(service.image)
   const alt = esc(service.imageAltAr || `${service.nameAr} في السعودية`)
 
@@ -238,6 +284,7 @@ export function serviceDetailBody(service, { cities, related, articles, indexabl
     <p class="body-lead mt-4">${esc(service.introAr || service.shortAr)}</p>
     <div class="prose-article mt-8 space-y-4 text-base leading-relaxed">${service.bodyAr || ''}</div>
   </section>
+  ${priceHtml}
   ${benefits ? `<section class="container-page pb-10"><h2 class="heading-section">ما الذي يهمك عند تقييم العمل؟</h2><ul class="mt-4 grid gap-3 sm:grid-cols-2">${benefits}</ul></section>` : ''}
   ${steps ? `<section class="container-page pb-10"><h2 class="heading-section">مراحل الشغل باختصار</h2><ol class="mt-4 space-y-3">${steps}</ol></section>` : ''}
   ${types ? `<section class="container-page pb-10"><h2 class="heading-section">أنواع الأعمال ضمن هذه المهنة</h2><ul class="mt-4 grid grid-cols-2 gap-2">${types}</ul></section>` : ''}
@@ -356,10 +403,34 @@ export function staticPageBody(path, title, paragraphs, links = []) {
   )
 }
 
-export function saLocationBody({ city, service, unique }) {
+export function saLocationBody({ city, service, unique, priceGuide }) {
   const points = (unique?.pointsAr || [])
     .map((p) => `<li>${esc(p)}</li>`)
     .join('')
+  const priceRows = (priceGuide?.rows || [])
+    .map(
+      (r) =>
+        `<tr><td class="border border-line px-3 py-2">${esc(r.labelAr)}</td><td class="border border-line px-3 py-2 font-semibold text-brand">${esc(r.rangeAr)}</td></tr>`,
+    )
+    .join('')
+  const priceHtml = priceRows
+    ? `<section class="mt-10">
+  <h2 class="heading-section">${esc(priceGuide.titleAr || 'نطاقات سعرية تقديرية')}</h2>
+  <p class="mt-3 text-sm text-muted">${esc(priceGuide.noteAr || '')}</p>
+  <table class="mt-5 w-full text-sm border-collapse">
+    <thead><tr><th class="border border-line px-3 py-2 text-start">البند</th><th class="border border-line px-3 py-2 text-start">نطاق تقديري</th></tr></thead>
+    <tbody>${priceRows}</tbody>
+  </table>
+</section>`
+    : ''
+  const cityExtra = city.bodyAr
+    ? `<div class="prose-article mt-8 space-y-4 text-base leading-relaxed">${city.bodyAr}</div>`
+    : city.descriptionAr
+      ? `<p class="mt-6 text-base leading-relaxed text-muted">${esc(city.descriptionAr)}</p>`
+      : ''
+  const serviceExtra = service.introAr || service.shortAr
+    ? `<p class="mt-6 text-base leading-relaxed">${esc(service.introAr || service.shortAr)}</p>`
+    : ''
   return siteChrome(
     `<div class="container-page section-pad">
   <nav class="text-sm" aria-label="breadcrumb">
@@ -369,8 +440,10 @@ export function saLocationBody({ city, service, unique }) {
   <h1 class="heading-display mt-6">دليل ${esc(service.nameAr)} في ${esc(city.nameAr)}</h1>
   <p class="body-lead mt-4">${esc(unique?.introAr || '')}</p>
   ${points ? `<h2 class="heading-section mt-8">ما يهم في ${esc(city.nameAr)} قبل التنفيذ</h2><ul class="mt-4 list-disc space-y-2 pe-5">${points}</ul>` : ''}
-  <p class="mt-6 text-base leading-relaxed text-muted">${esc(city.descriptionAr || '')}</p>
-  <p class="mt-4"><a href="/services/${esc(service.slug)}">دليل ${esc(service.nameAr)}</a> · <a href="/locations/${esc(city.slug)}">خدمات في ${esc(city.nameAr)}</a> · <a href="/blog">المدونة</a></p>
+  ${serviceExtra}
+  ${cityExtra}
+  ${priceHtml}
+  <p class="mt-8"><a href="/services/${esc(service.slug)}">دليل ${esc(service.nameAr)} الكامل</a> · <a href="/locations/${esc(city.slug)}">خدمات في ${esc(city.nameAr)}</a> · <a href="/blog">المدونة</a></p>
 </div>`,
     { path: `/sa/${city.regionSlug}/${city.slug}/${service.slug}` },
   )

@@ -22,8 +22,9 @@ import { useLanguage } from '@/context/LanguageContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/siteConfig'
-import { getFeaturedCities } from '@/data/cities'
+import { getCity, getFeaturedCities } from '@/data/cities'
 import { categories } from '@/data/services'
+import { saUniquePages } from '@/data/saUniqueContent'
 import { useCms } from '@/context/CmsContext'
 import {
   HERO_IMAGE,
@@ -78,7 +79,7 @@ export function HomePage() {
   const { t, lang, isAr } = useLanguage()
   const Arrow = isAr ? ArrowLeft : ArrowRight
   const featuredCities = getFeaturedCities()
-  const { publishedServices, publishedArticles } = useCms()
+  const { publishedServices, publishedArticles, getServiceBySlug } = useCms()
   const services = publishedServices()
   const popular = services.filter((s) => s.popular).slice(0, 6)
   const recentArticles = publishedArticles().slice(0, 3)
@@ -92,13 +93,24 @@ export function HomePage() {
     return () => mq.removeEventListener('change', apply)
   }, [])
 
+  const localGuides = saUniquePages.slice(0, 8).map((p) => {
+    const service = getServiceBySlug(p.serviceSlug)
+    const city = getCity(p.citySlug)
+    return {
+      ...p,
+      href: `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`,
+      labelAr: `${service?.nameAr || p.serviceSlug} في ${city?.nameAr || p.citySlug}`,
+      labelEn: `${service?.nameEn || p.serviceSlug} in ${city?.nameEn || p.citySlug}`,
+    }
+  })
+
   usePageMeta({
     titleAr: 'ساعدني | أدلة المهن والخدمات في السعودية',
     titleEn: 'Saedni | Trade & service guides in Saudi Arabia',
     descriptionAr:
-      'أدلة عربية تفهمك طبيعة الشغل ونطاقه وعلامات الجودة قبل ما تتفق مع أي حد في السعودية.',
+      'ساعدني مرجع معرفي سعودي لأدلة المهن والخدمات المنزلية: نطاق الشغل، علامات الجودة، ونطاقات الأسعار قبل الاتفاق.',
     descriptionEn:
-      'Arabic guides that explain the work, scope, and quality signs before you agree with anyone in Saudi Arabia.',
+      'Saedni is a Saudi knowledge hub for trade guides: scope, quality signs, and indicative price ranges before you agree.',
     canonicalPath: '/',
     image: HERO_IMAGE.jpg,
   })
@@ -393,6 +405,43 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Local city×service guides */}
+      {localGuides.length > 0 ? (
+        <section className="border-b border-line bg-cream/40 section-pad">
+          <div className="container-page">
+            <SectionHeading
+              eyebrow={t('أدلة محلية', 'Local guides')}
+              title={t('مدينة × مهنة', 'City × trade')}
+              description={t(
+                'صفحات محلية بمحتوى تحريري خاص — ابدأ من مدينتك ومهنتك.',
+                'Local pages with unique editorial copy — start from your city and trade.',
+              )}
+            />
+            <ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              {localGuides.map((g) => (
+                <li key={g.href}>
+                  <Link
+                    to={g.href}
+                    className="block rounded-lg border border-line bg-surface px-3 py-2.5 text-sm font-bold text-ink hover:border-brand/40 hover:text-brand"
+                  >
+                    {lang === 'ar' ? g.labelAr : g.labelEn}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-5">
+              <Link
+                to="/locations"
+                className="inline-flex h-10 items-center gap-1 text-sm font-bold text-accent hover:text-brand"
+              >
+                {t('كل المدن', 'All cities')}
+                <Arrow className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* Cities */}
       <section className="section-pad">

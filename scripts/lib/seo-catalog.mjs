@@ -26,6 +26,18 @@ export function stripBrandFromTitle(title) {
   return String(title || '')
     .replace(/\s*[|｜\-–—]\s*(ساعدني|Saedni)\s*$/iu, '')
     .replace(/\s*\(\s*(ساعدني|Saedni)\s*\)\s*$/iu, '')
+    .replace(/\s*\(\s*الصفحة\s*للإيجار\s*\)\s*/gu, ' ')
+    .replace(/\s*الصفحة\s*للإيجار\s*/gu, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+}
+
+export function stripRentalPhrases(text) {
+  return String(text || '')
+    .replace(/\s*\(\s*الصفحة\s*للإيجار\s*\)\s*/gu, ' ')
+    .replace(/\s*الصفحة\s*للإيجار\s*/gu, ' ')
+    .replace(/<p>\s*<strong>\s*الصفحة\s*للإيجار\s*<\/strong>\s*<\/p>/giu, '')
+    .replace(/\s{2,}/g, ' ')
     .trim()
 }
 
@@ -36,11 +48,9 @@ export function articleSeoTitle(article) {
 
 /** Article meta description — CMS meta description first. */
 export function articleSeoDescription(article) {
-  return String(
+  return stripRentalPhrases(
     article?.metaDescriptionAr || article?.excerptAr || article?.titleAr || '',
   )
-    .replace(/\s+/g, ' ')
-    .trim()
 }
 
 function field(block, key) {
