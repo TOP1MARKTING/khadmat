@@ -81,6 +81,10 @@ export function usePageMeta({
     upsertMeta('property', 'og:locale', lang === 'ar' ? 'ar_SA' : 'en_US')
     upsertMeta('property', 'og:type', ogType)
     upsertMeta('property', 'og:image', imageUrl)
+    upsertMeta('property', 'og:image:secure_url', imageUrl)
+    upsertMeta('property', 'og:image:width', '1200')
+    upsertMeta('property', 'og:image:height', '630')
+    upsertMeta('property', 'og:image:alt', title)
 
     upsertMeta('name', 'twitter:card', 'summary_large_image')
     upsertMeta('name', 'twitter:title', title)

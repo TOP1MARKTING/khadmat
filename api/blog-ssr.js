@@ -16,6 +16,10 @@ import {
   notFoundHtml,
   absoluteImage,
 } from './_lib/html.mjs'
+import {
+  articleSeoTitle,
+  articleSeoDescription,
+} from '../scripts/lib/seo-catalog.mjs'
 
 function normalizeSlug(raw) {
   if (!raw) return ''
@@ -61,16 +65,17 @@ export default async function handler(req, res) {
     }
 
     const path = `/blog/${article.slug}`
-    const title = `${article.metaTitleAr || article.titleAr} | ساعدني`
-    const description =
-      article.metaDescriptionAr || article.excerptAr || article.titleAr
+    const title = articleSeoTitle(article)
+    const description = articleSeoDescription(article)
+    const cover = absoluteImage(article.image)
 
     let html = loadSpaShell()
     html = injectHead(html, {
       path,
       title,
       description,
-      image: absoluteImage(article.image),
+      image: cover,
+      imageAlt: article.imageAltAr || article.titleAr || title,
       robots: 'index,follow',
       type: 'article',
       jsonLd: articleJsonLd(article),

@@ -27,6 +27,7 @@ import {
   serviceDescription,
   cityTitle,
   articleTitle,
+  articleDescription,
   jsonLdScript,
   serviceFaqJsonLd,
   breadcrumbJsonLd,
@@ -336,12 +337,11 @@ for (const article of articles) {
     path,
     {
       title: articleTitle(article),
-      description: clampDesc(
-        article.metaDescriptionAr || article.excerptAr || article.titleAr,
-      ),
+      description: articleDescription(article),
       robots: 'index,follow',
       type: 'article',
       image: article.image,
+      imageAlt: article.imageAltAr || article.titleAr || '',
     },
     articleBody(article),
     [articleJsonLd(article)],

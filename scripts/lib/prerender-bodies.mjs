@@ -1,7 +1,13 @@
 /**
  * Build crawler-visible HTML bodies matching app section structure/classes.
  */
-import { absoluteUrl, absoluteImage, SITE } from './seo-catalog.mjs'
+import {
+  absoluteUrl,
+  absoluteImage,
+  SITE,
+  articleSeoTitle,
+  articleSeoDescription,
+} from './seo-catalog.mjs'
 
 function esc(s) {
   return String(s || '')
@@ -35,8 +41,12 @@ export function cityTitle(nameAr) {
 }
 
 export function articleTitle(article) {
-  const kw = article.metaTitleAr || article.titleAr
-  return clamp(`${kw} | ساعدني`, 60)
+  // CMS meta title only — do not append brand name
+  return clamp(articleSeoTitle(article), 70)
+}
+
+export function articleDescription(article) {
+  return clamp(articleSeoDescription(article), 155)
 }
 
 export function jsonLdScript(data) {

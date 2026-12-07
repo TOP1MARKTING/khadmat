@@ -84,6 +84,7 @@ export function injectHead(html, page) {
   const keepCanonical = page.keepCanonical === true || !robots.includes('noindex')
   const esc = escapeText
 
+  const imageAlt = page.imageAlt || page.title || ''
   const block = `
   <title>${esc(page.title)}</title>
   <meta name="description" content="${esc(page.description)}" />
@@ -94,6 +95,10 @@ export function injectHead(html, page) {
   <meta property="og:title" content="${esc(page.title)}" />
   <meta property="og:description" content="${esc(page.description)}" />
   <meta property="og:image" content="${esc(image)}" />
+  <meta property="og:image:secure_url" content="${esc(image)}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${esc(imageAlt)}" />
   ${keepCanonical ? `<meta property="og:url" content="${esc(url)}" />` : ''}
   <meta property="og:locale" content="ar_SA" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -149,6 +154,10 @@ export function renderArticleRoot(article) {
 
 export function articleJsonLd(article) {
   const path = `/blog/${article.slug}`
+  const cover =
+    article.image && !/^data:/i.test(article.image)
+      ? absoluteImage(article.image)
+      : undefined
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -158,7 +167,7 @@ export function articleJsonLd(article) {
     dateModified: article.updatedAt || article.publishedAt || undefined,
     inLanguage: 'ar-SA',
     mainEntityOfPage: absoluteUrl(path),
-    image: article.image ? [absoluteImage(article.image)] : undefined,
+    image: cover ? [cover] : undefined,
     publisher: {
       '@type': 'Organization',
       name: 'ساعدني',

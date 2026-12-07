@@ -10,6 +10,13 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/siteConfig'
 import { NotFoundPage } from './NotFoundPage'
 
+function stripBrand(title: string) {
+  return title
+    .replace(/\s*[|｜\-–—]\s*(ساعدني|Saedni)\s*$/iu, '')
+    .replace(/\s*\(\s*(ساعدني|Saedni)\s*\)\s*$/iu, '')
+    .trim()
+}
+
 export function BlogArticlePage() {
   const { articleSlug } = useParams()
   const { t } = useLanguage()
@@ -23,13 +30,30 @@ export function BlogArticlePage() {
         .slice(0, 2)
     : []
 
+  const seoTitleAr = stripBrand(
+    article?.metaTitleAr?.trim() || article?.titleAr || '',
+  )
+  const seoTitleEn = stripBrand(
+    article?.metaTitleEn?.trim() ||
+      article?.titleEn ||
+      article?.metaTitleAr ||
+      article?.titleAr ||
+      '',
+  )
+  const seoDescAr =
+    article?.metaDescriptionAr?.trim() || article?.excerptAr || ''
+  const seoDescEn =
+    article?.metaDescriptionEn?.trim() ||
+    article?.excerptEn ||
+    article?.metaDescriptionAr ||
+    article?.excerptAr ||
+    ''
+
   usePageMeta({
-    titleAr: article
-      ? `${article.metaTitleAr || article.titleAr} | ساعدني`
-      : 'مقال غير موجود | ساعدني',
-    titleEn: article ? `${article.titleEn || article.titleAr} | Saedni` : 'Article not found',
-    descriptionAr: article?.metaDescriptionAr || article?.excerptAr || '',
-    descriptionEn: article?.excerptEn || article?.excerptAr || '',
+    titleAr: article ? seoTitleAr : 'مقال غير موجود',
+    titleEn: article ? seoTitleEn || seoTitleAr : 'Article not found',
+    descriptionAr: seoDescAr,
+    descriptionEn: seoDescEn || seoDescAr,
     canonicalPath: article ? `/blog/${article.slug}` : undefined,
     image: article?.image,
     ogType: 'article',

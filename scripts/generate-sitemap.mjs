@@ -18,6 +18,7 @@ import {
   serviceDescription,
   cityTitle,
   articleTitle,
+  articleDescription,
 } from './lib/prerender-bodies.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -175,6 +176,8 @@ for (const a of articles) {
   const path = `/blog/${a.slug}`
   if (catalog[path]) {
     catalog[path].title = articleTitle(a)
+    catalog[path].description = articleDescription(a)
+    catalog[path].imageAlt = a.imageAltAr || a.titleAr || ''
     catalog[path].robots = 'index,follow'
     catalog[path].type = 'article'
   }

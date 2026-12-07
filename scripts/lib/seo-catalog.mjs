@@ -21,6 +21,28 @@ export function absoluteImage(src) {
   return absoluteUrl(s.startsWith('/') ? s : `/${s}`)
 }
 
+/** Remove trailing brand suffixes so CMS meta title is used as-is. */
+export function stripBrandFromTitle(title) {
+  return String(title || '')
+    .replace(/\s*[|｜\-–—]\s*(ساعدني|Saedni)\s*$/iu, '')
+    .replace(/\s*\(\s*(ساعدني|Saedni)\s*\)\s*$/iu, '')
+    .trim()
+}
+
+/** Article <title>/og:title — CMS meta title first, never auto-append brand. */
+export function articleSeoTitle(article) {
+  return stripBrandFromTitle(article?.metaTitleAr || article?.titleAr || '')
+}
+
+/** Article meta description — CMS meta description first. */
+export function articleSeoDescription(article) {
+  return String(
+    article?.metaDescriptionAr || article?.excerptAr || article?.titleAr || '',
+  )
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 function field(block, key) {
   const m =
     block.match(new RegExp(`${key}:\\s*'((?:\\\\'|[^'])*)'`)) ||
@@ -299,9 +321,10 @@ export function buildSeoCatalog({ services, cities, articles }) {
     const path = `/blog/${a.slug}`
     pages[path] = {
       path,
-      title: `${a.metaTitleAr || a.titleAr} | ساعدني`,
-      description: a.metaDescriptionAr || a.excerptAr || a.titleAr,
+      title: articleSeoTitle(a),
+      description: articleSeoDescription(a),
       image: absoluteImage(a.image),
+      imageAlt: a.imageAltAr || a.titleAr || '',
       robots: 'index,follow',
       type: 'article',
     }
@@ -339,6 +362,10 @@ export function renderShareHtml(page) {
   <meta property="og:title" content="${esc(page.title)}" />
   <meta property="og:description" content="${esc(page.description)}" />
   <meta property="og:image" content="${esc(image)}" />
+  <meta property="og:image:secure_url" content="${esc(image)}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  ${page.imageAlt ? `<meta property="og:image:alt" content="${esc(page.imageAlt)}" />` : ''}
   ${showCanonical ? `<meta property="og:url" content="${esc(url)}" />` : ''}
   <meta property="og:locale" content="ar_SA" />
   <meta name="twitter:card" content="summary_large_image" />
