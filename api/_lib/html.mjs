@@ -137,7 +137,39 @@ export function injectRoot(html, innerHtml) {
   return html.replace(/<\/body>/i, `<div id="root">${innerHtml}</div></body>`)
 }
 
-export function renderArticleRoot(article) {
+function siteChromeNav() {
+  return `<header class="ssr-chrome-header">
+  <p class="ssr-brand"><a href="/">ساعدني</a></p>
+  <nav class="ssr-chrome-nav" aria-label="التنقل الرئيسي">
+    <a href="/services">المهن</a>
+    <a href="/blog">المدونة</a>
+    <a href="/locations">المدن</a>
+    <a href="/about">عن ساعدني</a>
+    <a href="/contact">تواصل</a>
+  </nav>
+</header>`
+}
+
+function siteChromeFooter() {
+  return `<footer class="ssr-chrome-footer">
+  <p><a href="/">ساعدني</a></p>
+  <nav aria-label="تذييل">
+    <a href="/services">المهن</a>
+    <a href="/blog">المدونة</a>
+    <a href="/about">عن ساعدني</a>
+    <a href="/contact">تواصل</a>
+    <a href="/privacy">الخصوصية</a>
+    <a href="/terms">شروط الاستخدام</a>
+  </nav>
+</footer>`
+}
+
+/**
+ * First-HTML article body for crawlers: chrome nav + service link + related articles.
+ * @param {object} article
+ * @param {{ related?: Array<{ slug: string, titleAr?: string }> }} [opts]
+ */
+export function renderArticleRoot(article, opts = {}) {
   const cleanTitle = stripRentalHtml(article.titleAr || '')
   const title = escapeText(cleanTitle)
   const excerpt = escapeText(stripRentalHtml(article.excerptAr || ''))
@@ -147,19 +179,36 @@ export function renderArticleRoot(article) {
     ? `<div class="ssr-cover"><img src="${escapeText(absoluteImage(article.image))}" alt="${escapeText(article.imageAltAr || cleanTitle)}" width="1200" height="675" fetchpriority="high" decoding="async" /></div>`
     : ''
   const serviceLink = article.serviceSlug
-    ? `<p><a href="/services/${escapeText(article.serviceSlug)}">دليل المهنة المرتبط</a></p>`
+    ? `<p class="ssr-service-link"><a href="/services/${escapeText(article.serviceSlug)}">دليل المهنة المرتبط</a> · <a href="/blog">كل المقالات</a></p>`
+    : `<p class="ssr-service-link"><a href="/blog">كل المقالات</a></p>`
+
+  const related = Array.isArray(opts.related) ? opts.related.slice(0, 2) : []
+  const relatedHtml = related.length
+    ? `<section class="ssr-related">
+  <h2>مقالات ذات صلة</h2>
+  <ul>${related
+    .map(
+      (r) =>
+        `<li><a href="/blog/${escapeText(r.slug)}">${escapeText(stripRentalHtml(r.titleAr || r.slug))}</a></li>`,
+    )
+    .join('')}</ul>
+</section>`
     : ''
 
-  return `<main class="ssr-article" data-ssr-article="${escapeText(article.slug)}">
+  return `${siteChromeNav()}
+<main class="ssr-article" data-ssr-article="${escapeText(article.slug)}">
   <article>
+    <nav class="ssr-breadcrumb" aria-label="breadcrumb"><a href="/">الرئيسية</a> / <a href="/blog">المدونة</a> / <span>${title}</span></nav>
     <h1>${title}</h1>
     ${published ? `<p class="ssr-date">نُشر في ${published}</p>` : ''}
     ${excerpt ? `<p class="ssr-excerpt">${excerpt}</p>` : ''}
     ${image}
     <div class="ssr-body">${body}</div>
     ${serviceLink}
+    ${relatedHtml}
   </article>
-</main>`
+</main>
+${siteChromeFooter()}`
 }
 
 export function articleJsonLd(article) {

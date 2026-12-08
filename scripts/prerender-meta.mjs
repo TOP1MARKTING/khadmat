@@ -372,6 +372,27 @@ for (const city of cities) {
 // Articles
 for (const article of articles) {
   const path = `/blog/${article.slug}`
+  const related = articles
+    .filter(
+      (a) =>
+        a.slug &&
+        a.slug !== article.slug &&
+        a.serviceSlug &&
+        a.serviceSlug === article.serviceSlug,
+    )
+    .slice(0, 2)
+  const relatedFallback =
+    related.length >= 2
+      ? related
+      : [
+          ...related,
+          ...articles.filter(
+            (a) =>
+              a.slug &&
+              a.slug !== article.slug &&
+              !related.some((r) => r.slug === a.slug),
+          ),
+        ].slice(0, 2)
   writeShell(
     path,
     {
@@ -382,7 +403,7 @@ for (const article of articles) {
       image: article.image,
       imageAlt: article.imageAltAr || article.titleAr || '',
     },
-    articleBody(article),
+    articleBody(article, { related: relatedFallback }),
     [articleJsonLd(article)],
   )
 }

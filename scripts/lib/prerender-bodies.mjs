@@ -357,10 +357,19 @@ export function blogIndexBody(articles) {
   )
 }
 
-export function articleBody(article) {
+export function articleBody(article, { related = [] } = {}) {
   const body =
     article.contentHtmlAr ||
     (article.contentAr || []).map((p) => `<p>${esc(p)}</p>`).join('')
+  const relatedHtml = (related || []).slice(0, 2).length
+    ? `<section class="mt-10"><h2 class="heading-section">مقالات ذات صلة</h2><ul class="mt-4 space-y-2">${related
+        .slice(0, 2)
+        .map(
+          (r) =>
+            `<li><a href="/blog/${esc(r.slug)}">${esc(r.titleAr || r.slug)}</a></li>`,
+        )
+        .join('')}</ul></section>`
+    : ''
   return siteChrome(
     `<div class="container-page section-pad max-w-3xl">
   <nav class="text-sm" aria-label="breadcrumb"><a href="/">الرئيسية</a> / <a href="/blog">المدونة</a> / <span>${esc(article.titleAr)}</span></nav>
@@ -370,6 +379,7 @@ export function articleBody(article) {
   ${article.image ? `<img src="${esc(absoluteImage(article.image))}" alt="${esc(article.imageAltAr || article.titleAr)}" width="1200" height="675" class="mt-8 aspect-[16/9] w-full object-cover rounded-md border border-line" decoding="async" fetchpriority="high" />` : ''}
   <div class="prose-article mt-8 space-y-4 text-base leading-relaxed ssr-body">${body}</div>
   ${article.serviceSlug ? `<p class="mt-8"><a href="/services/${esc(article.serviceSlug)}">دليل المهنة المرتبط</a> · <a href="/blog">كل المقالات</a></p>` : `<p class="mt-8"><a href="/blog">كل المقالات</a></p>`}
+  ${relatedHtml}
 </div>`,
     { path: `/blog/${article.slug}` },
   )

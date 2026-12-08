@@ -3,6 +3,8 @@
  * injects title/H1/body/meta/self-canonical into the SPA shell (first HTML).
  * Cache: short ISR (s-maxage) + stale-while-revalidate; purge via /api/revalidate.
  */
+import { readFileSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
 import {
   fetchPublishedArticleBySlug,
   articleBodyHtml,
@@ -20,6 +22,43 @@ import {
   articleSeoTitle,
   articleSeoDescription,
 } from '../scripts/lib/seo-catalog.mjs'
+
+function loadSnapshotArticles() {
+  const candidates = [
+    join(process.cwd(), 'api', 'articles-snapshot.json'),
+    join(process.cwd(), 'public', 'articles-snapshot.json'),
+    join(process.cwd(), 'articles-snapshot.json'),
+  ]
+  for (const file of candidates) {
+    if (!existsSync(file)) continue
+    try {
+      const data = JSON.parse(readFileSync(file, 'utf8'))
+      return Array.isArray(data?.articles) ? data.articles : []
+    } catch {
+      /* continue */
+    }
+  }
+  return []
+}
+
+function relatedArticlesFor(article, pool) {
+  const sameService = pool.filter(
+    (a) =>
+      a.slug &&
+      a.slug !== article.slug &&
+      a.status !== 'draft' &&
+      a.serviceSlug &&
+      a.serviceSlug === article.serviceSlug,
+  )
+  const rest = pool.filter(
+    (a) =>
+      a.slug &&
+      a.slug !== article.slug &&
+      a.status !== 'draft' &&
+      !sameService.some((s) => s.slug === a.slug),
+  )
+  return [...sameService, ...rest].slice(0, 2)
+}
 
 function normalizeSlug(raw) {
   if (!raw) return ''
@@ -80,7 +119,8 @@ export default async function handler(req, res) {
       type: 'article',
       jsonLd: articleJsonLd(article),
     })
-    html = injectRoot(html, renderArticleRoot(article))
+    const related = relatedArticlesFor(article, loadSnapshotArticles())
+    html = injectRoot(html, renderArticleRoot(article, { related }))
 
     const bypass = url.searchParams.get('revalidate') === '1'
     res.statusCode = 200
