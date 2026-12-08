@@ -1,6 +1,7 @@
 /**
  * Request-time SSR for indexable /sa/{region}/{city}/{service} pages.
- * Injects unique editorial copy + price table + self-canonical + index,follow.
+ * Unique editorial copy + self-canonical + index,follow.
+ * Price tables stay on /services/:slug only (avoid identical city×service tables).
  */
 import { readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
@@ -43,11 +44,6 @@ function loadSaUniqueMap() {
   return map
 }
 
-function loadPriceGuides() {
-  const data = loadJson('api/price-guides.json') || loadJson('public/price-guides.json')
-  return data && typeof data === 'object' ? data : {}
-}
-
 function notFound() {
   return `<!doctype html>
 <html lang="ar" dir="rtl"><head>
@@ -59,25 +55,7 @@ function notFound() {
 </body></html>`
 }
 
-function renderPriceTable(guide) {
-  if (!guide?.rows?.length) return ''
-  const rows = guide.rows
-    .map(
-      (r) =>
-        `<tr><td>${escapeText(r.labelAr)}</td><td><strong>${escapeText(r.rangeAr)}</strong></td></tr>`,
-    )
-    .join('')
-  return `<section>
-  <h2>${escapeText(guide.titleAr || 'نطاقات سعرية تقديرية')}</h2>
-  <p>${escapeText(guide.noteAr || 'الأرقام تقديرية وتختلف حسب المدينة والنطاق.')}</p>
-  <table>
-    <thead><tr><th>البند</th><th>نطاق تقديري</th></tr></thead>
-    <tbody>${rows}</tbody>
-  </table>
-</section>`
-}
-
-function renderSaRoot(page, priceGuide) {
+function renderSaRoot(page) {
   const city = escapeText(page.cityNameAr || page.citySlug)
   const service = escapeText(page.serviceNameAr || page.serviceSlug)
   const intro = escapeText(page.introAr || '')
@@ -105,7 +83,7 @@ function renderSaRoot(page, priceGuide) {
   }
   ${serviceIntro ? `<p>${serviceIntro}</p>` : ''}
   ${cityBody}
-  ${renderPriceTable(priceGuide)}
+  <p>لنطاقات الأسعار التقديرية راجع <a href="/services/${escapeText(page.serviceSlug)}">دليل ${service} الكامل</a> — الأرقام هناك تقديرية وتختلف حسب المدينة والنطاق.</p>
   <p><a href="/services/${escapeText(page.serviceSlug)}">دليل ${service} الكامل</a> · <a href="/locations/${escapeText(page.citySlug)}">خدمات في ${city}</a> · <a href="/blog">المدونة</a></p>
 </main>`
 }
@@ -132,8 +110,6 @@ export default async function handler(req, res) {
     const path = `/sa/${regionSlug}/${citySlug}/${serviceSlug}`
     const title = `دليل ${page.serviceNameAr || serviceSlug} في ${page.cityNameAr || citySlug} | ساعدني`
     const description = String(page.introAr || '').replace(/\s+/g, ' ').trim().slice(0, 155)
-    const guides = loadPriceGuides()
-    const priceGuide = guides[serviceSlug] || null
 
     const jsonLd = JSON.stringify({
       '@context': 'https://schema.org',
@@ -165,7 +141,7 @@ export default async function handler(req, res) {
       type: 'website',
       jsonLd,
     })
-    html = injectRoot(html, renderSaRoot(page, priceGuide))
+    html = injectRoot(html, renderSaRoot(page))
 
     res.statusCode = 200
     res.setHeader('Content-Type', 'text/html; charset=utf-8')

@@ -403,26 +403,11 @@ export function staticPageBody(path, title, paragraphs, links = []) {
   )
 }
 
-export function saLocationBody({ city, service, unique, priceGuide }) {
+export function saLocationBody({ city, service, unique }) {
   const points = (unique?.pointsAr || [])
     .map((p) => `<li>${esc(p)}</li>`)
     .join('')
-  const priceRows = (priceGuide?.rows || [])
-    .map(
-      (r) =>
-        `<tr><td class="border border-line px-3 py-2">${esc(r.labelAr)}</td><td class="border border-line px-3 py-2 font-semibold text-brand">${esc(r.rangeAr)}</td></tr>`,
-    )
-    .join('')
-  const priceHtml = priceRows
-    ? `<section class="mt-10">
-  <h2 class="heading-section">${esc(priceGuide.titleAr || 'نطاقات سعرية تقديرية')}</h2>
-  <p class="mt-3 text-sm text-muted">${esc(priceGuide.noteAr || '')}</p>
-  <table class="mt-5 w-full text-sm border-collapse">
-    <thead><tr><th class="border border-line px-3 py-2 text-start">البند</th><th class="border border-line px-3 py-2 text-start">نطاق تقديري</th></tr></thead>
-    <tbody>${priceRows}</tbody>
-  </table>
-</section>`
-    : ''
+  // Price tables live only on /services/:slug — identical city copies are doorway risk.
   const cityExtra = city.bodyAr
     ? `<div class="prose-article mt-8 space-y-4 text-base leading-relaxed">${city.bodyAr}</div>`
     : city.descriptionAr
@@ -442,8 +427,8 @@ export function saLocationBody({ city, service, unique, priceGuide }) {
   ${points ? `<h2 class="heading-section mt-8">ما يهم في ${esc(city.nameAr)} قبل التنفيذ</h2><ul class="mt-4 list-disc space-y-2 pe-5">${points}</ul>` : ''}
   ${serviceExtra}
   ${cityExtra}
-  ${priceHtml}
-  <p class="mt-8"><a href="/services/${esc(service.slug)}">دليل ${esc(service.nameAr)} الكامل</a> · <a href="/locations/${esc(city.slug)}">خدمات في ${esc(city.nameAr)}</a> · <a href="/blog">المدونة</a></p>
+  <p class="mt-8 text-base leading-relaxed">لنطاقات الأسعار التقديرية راجع <a href="/services/${esc(service.slug)}">دليل ${esc(service.nameAr)} الكامل</a> — الأرقام هناك تقديرية وتختلف حسب المدينة والنطاق.</p>
+  <p class="mt-4"><a href="/services/${esc(service.slug)}">دليل ${esc(service.nameAr)} الكامل</a> · <a href="/locations/${esc(city.slug)}">خدمات في ${esc(city.nameAr)}</a> · <a href="/blog">المدونة</a></p>
 </div>`,
     { path: `/sa/${city.regionSlug}/${city.slug}/${service.slug}` },
   )

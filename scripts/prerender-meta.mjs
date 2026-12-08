@@ -407,7 +407,6 @@ for (const unique of saUnique) {
       city,
       service,
       unique,
-      priceGuide: priceGuides[service.slug],
     }),
     [
       breadcrumbJsonLd([
