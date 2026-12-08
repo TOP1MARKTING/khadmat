@@ -30,7 +30,7 @@ function stripRentalHtml(html: string) {
 export function BlogArticlePage() {
   const { articleSlug } = useParams()
   const { t } = useLanguage()
-  const { getArticleBySlug, getServiceBySlug, publishedArticles } = useCms()
+  const { cmsReady, getArticleBySlug, getServiceBySlug, publishedArticles } = useCms()
   const article = getArticleBySlug(articleSlug || '')
   const service = article?.serviceSlug ? getServiceBySlug(article.serviceSlug) : undefined
   const city = article?.citySlug ? getCity(article.citySlug) : undefined
@@ -60,14 +60,23 @@ export function BlogArticlePage() {
     ''
 
   usePageMeta({
-    titleAr: article ? seoTitleAr : 'مقال غير موجود',
-    titleEn: article ? seoTitleEn || seoTitleAr : 'Article not found',
+    titleAr: article ? seoTitleAr : cmsReady ? 'مقال غير موجود' : '…',
+    titleEn: article ? seoTitleEn || seoTitleAr : cmsReady ? 'Article not found' : '…',
     descriptionAr: seoDescAr,
     descriptionEn: seoDescEn || seoDescAr,
     canonicalPath: article ? `/blog/${article.slug}` : undefined,
     image: article?.image,
     ogType: 'article',
   })
+
+  // Wait for build-time article snapshot before treating a miss as 404.
+  if (!cmsReady) {
+    return (
+      <div className="container-page py-16 text-center text-sm text-muted" aria-hidden>
+        …
+      </div>
+    )
+  }
 
   if (!article || article.status !== 'published') return <NotFoundPage />
 

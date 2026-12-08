@@ -88,7 +88,7 @@ function normalizeService(s: CmsService): CmsService {
   }
 }
 
-function normalizeArticle(a: CmsArticle): CmsArticle {
+export function normalizeArticle(a: CmsArticle): CmsArticle {
   return {
     ...a,
     citySlug: a.citySlug || undefined,
@@ -108,6 +108,63 @@ function normalizeArticle(a: CmsArticle): CmsArticle {
     companyLogo: a.companyLogo || '',
     companyAboutAr: a.companyAboutAr || '',
     companyAboutEn: a.companyAboutEn || '',
+  }
+}
+
+type GeneratedArticlesFile = {
+  articles?: Array<Partial<CmsArticle> & Pick<CmsArticle, 'slug' | 'titleAr'>>
+}
+
+/**
+ * Build-time Firestore snapshot (scripts/sync-articles.mjs).
+ * Loaded on demand so public pages never need the Firebase SDK.
+ */
+export async function loadBuildArticlesSnapshot(): Promise<CmsArticle[]> {
+  try {
+    const mod = (await import('@/data/generated/articles.json')) as
+      | GeneratedArticlesFile
+      | { default: GeneratedArticlesFile }
+    const payload = 'default' in mod ? mod.default : mod
+    const list = Array.isArray(payload.articles) ? payload.articles : []
+    return dedupeBySlug(
+      list.map((a) =>
+        normalizeArticle({
+          id: a.id || `art_${a.slug}`,
+          slug: a.slug,
+          serviceSlug: a.serviceSlug || '',
+          citySlug: a.citySlug,
+          titleAr: a.titleAr || '',
+          titleEn: a.titleEn || a.titleAr || '',
+          excerptAr: a.excerptAr || '',
+          excerptEn: a.excerptEn || a.excerptAr || '',
+          contentHtmlAr: a.contentHtmlAr || '',
+          contentHtmlEn: a.contentHtmlEn || '',
+          contentAr: Array.isArray(a.contentAr) ? a.contentAr : [],
+          contentEn: Array.isArray(a.contentEn) ? a.contentEn : [],
+          publishedAt: a.publishedAt || '',
+          readMinutes: a.readMinutes || 5,
+          image: a.image || '',
+          imageAltAr: a.imageAltAr || a.titleAr || '',
+          imageAltEn: a.imageAltEn || a.titleEn || a.titleAr || '',
+          category: a.category || 'trades',
+          author: a.author || '',
+          tags: a.tags || a.serviceSlug || '',
+          status: a.status === 'draft' ? 'draft' : 'published',
+          featured: Boolean(a.featured),
+          metaTitleAr: a.metaTitleAr || '',
+          metaDescriptionAr: a.metaDescriptionAr || '',
+          metaTitleEn: a.metaTitleEn || '',
+          metaDescriptionEn: a.metaDescriptionEn || '',
+          companyName: a.companyName || '',
+          companyLogo: a.companyLogo || '',
+          companyAboutAr: a.companyAboutAr || '',
+          companyAboutEn: a.companyAboutEn || '',
+          updatedAt: a.updatedAt || a.publishedAt || '',
+        }),
+      ),
+    )
+  } catch {
+    return []
   }
 }
 

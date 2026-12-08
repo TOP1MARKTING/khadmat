@@ -8,20 +8,13 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { onAuthStateChanged } from 'firebase/auth'
-import {
-  collection,
-  onSnapshot,
-  query,
-  where,
-  type QueryDocumentSnapshot,
-  type Unsubscribe,
-} from 'firebase/firestore'
+import { useLocation } from 'react-router-dom'
 import {
   emptyArticle,
   emptyService,
   ensurePublicServices,
   getSeedCmsServices,
+  loadBuildArticlesSnapshot,
   loadCmsArticles,
   loadCmsServices,
   dedupeBySlug,
@@ -30,15 +23,9 @@ import {
   type CmsArticle,
   type CmsService,
 } from '@/lib/cms'
-import { getDb, getFirebaseAuth, isFirebaseConfigured } from '@/lib/firebase'
 import { isEmailAllowedAdmin } from '@/lib/adminAllowlist'
-import {
-  COL,
-  deleteArticleFromFirestore,
-  deleteServiceFromFirestore,
-  saveArticleToFirestore,
-  saveServiceToFirestore,
-} from '@/lib/firestoreData'
+import { isAdminPath, isFirebaseConfigured } from '@/lib/firebaseConfig'
+
 
 export type SaveState = 'idle' | 'saving' | 'saved' | 'error'
 
@@ -67,9 +54,11 @@ type CmsContextValue = {
 
 const CmsContext = createContext<CmsContextValue | null>(null)
 
-function mapServices(docs: QueryDocumentSnapshot[]): CmsService[] {
+type QueryDoc = { id: string; data: () => Record<string, unknown> }
+
+function mapServices(docs: QueryDoc[]): CmsService[] {
   return docs.map((d) => {
-    const data = d.data() as CmsService
+    const data = d.data() as unknown as CmsService
     return {
       ...data,
       id: data.id || d.id,
@@ -84,9 +73,9 @@ function mergePublicServices(cloud: CmsService[]): CmsService[] {
   return ensurePublicServices([...getSeedCmsServices(), ...cloud, ...loadCmsServices()])
 }
 
-function mapArticles(docs: QueryDocumentSnapshot[]): CmsArticle[] {
+function mapArticles(docs: QueryDoc[]): CmsArticle[] {
   return docs.map((d) => {
-    const data = d.data() as CmsArticle
+    const data = d.data() as unknown as CmsArticle
     return { ...data, id: data.id || d.id }
   })
 }
@@ -95,7 +84,13 @@ function publicOnlyArticles(list: CmsArticle[]) {
   return dedupeBySlug(list.filter((a) => a.status === 'published' && a.slug))
 }
 
+function toQueryDocs(docs: Array<{ id: string; data: () => Record<string, unknown> }>): QueryDoc[] {
+  return docs.map((d) => ({ id: d.id, data: () => d.data() as Record<string, unknown> }))
+}
+
 export function CmsProvider({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation()
+  const onAdmin = isAdminPath(pathname)
   const [services, setServices] = useState<CmsService[]>(() => ensurePublicServices(loadCmsServices()))
   const [articles, setArticles] = useState<CmsArticle[]>(() =>
     publicOnlyArticles(loadCmsArticles()),
@@ -109,20 +104,31 @@ export function CmsProvider({ children }: { children: ReactNode }) {
   const [saveState, setSaveState] = useState<SaveState>('idle')
   const [saveError, setSaveError] = useState('')
   const [isAdminSession, setIsAdminSession] = useState(false)
-  const unsubs = useRef<Unsubscribe[]>([])
+  const unsubs = useRef<Array<() => void>>([])
 
   const clearListeners = () => {
     for (const u of unsubs.current) u()
     unsubs.current = []
   }
 
-  const attachListeners = useCallback((admin: boolean) => {
+  const attachListeners = useCallback(async (admin: boolean) => {
     if (!isFirebaseConfigured()) {
       setServicesReady(true)
       setArticlesReady(true)
       setCmsSource('local')
       return
     }
+
+    const [
+      { getDb },
+      { collection, onSnapshot, query, where },
+      { COL },
+    ] = await Promise.all([
+      import('@/lib/firebase'),
+      import('firebase/firestore'),
+      import('@/lib/firestoreData'),
+    ])
+
     clearListeners()
     setIsAdminSession(admin)
     // Do not flip ready→false here: that froze the UI on "جارٍ التحميل" until Firestore answered.
@@ -140,7 +146,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       onSnapshot(
         servicesRef,
         (snap) => {
-          const list = mapServices(snap.docs)
+          const list = mapServices(toQueryDocs(snap.docs))
           if (!admin) {
             const next = mergePublicServices(list)
             setServices(next)
@@ -173,7 +179,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       onSnapshot(
         articlesRef,
         (snap) => {
-          const list = mapArticles(snap.docs)
+          const list = mapArticles(toQueryDocs(snap.docs))
           if (list.length === 0 && !admin) {
             setArticles(publicOnlyArticles(loadCmsArticles()))
           } else {
@@ -197,32 +203,73 @@ export function CmsProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const refreshFromFirebase = useCallback(async () => {
+    if (!isFirebaseConfigured() || !onAdmin) return
+    const { getFirebaseAuth } = await import('@/lib/firebase')
     const admin = isEmailAllowedAdmin(getFirebaseAuth().currentUser?.email)
-    attachListeners(admin)
-  }, [attachListeners])
+    await attachListeners(admin)
+  }, [attachListeners, onAdmin])
 
   useEffect(() => {
+    // Public pages: local seeds + build snapshot — never download the Firebase SDK.
+    if (!onAdmin) {
+      clearListeners()
+      setIsAdminSession(false)
+      setCmsSource('local')
+      setServices(ensurePublicServices(loadCmsServices()))
+      setServicesReady(true)
+
+      let cancelled = false
+      setArticlesReady(false)
+      void (async () => {
+        const [snapshot, local] = await Promise.all([
+          loadBuildArticlesSnapshot(),
+          Promise.resolve(publicOnlyArticles(loadCmsArticles())),
+        ])
+        if (cancelled) return
+        const merged = publicOnlyArticles(dedupeBySlug([...snapshot, ...local]))
+        setArticles(merged)
+        if (merged.length) saveCmsArticles(merged)
+        setCmsSource('local')
+        setArticlesReady(true)
+      })()
+
+      return () => {
+        cancelled = true
+      }
+    }
+
     if (!isFirebaseConfigured()) {
       setServicesReady(true)
       setArticlesReady(true)
       return
     }
-    const unsubAuth = onAuthStateChanged(getFirebaseAuth(), (user) => {
-      attachListeners(isEmailAllowedAdmin(user?.email))
-    })
+
+    let cancelled = false
+    let unsubAuth: (() => void) | undefined
+
+    void (async () => {
+      const [{ getFirebaseAuth }, { onAuthStateChanged }] = await Promise.all([
+        import('@/lib/firebase'),
+        import('firebase/auth'),
+      ])
+      if (cancelled) return
+      unsubAuth = onAuthStateChanged(getFirebaseAuth(), (user) => {
+        void attachListeners(isEmailAllowedAdmin(user?.email))
+      })
+    })()
+
     return () => {
-      unsubAuth()
+      cancelled = true
+      unsubAuth?.()
       clearListeners()
     }
-  }, [attachListeners])
+  }, [attachListeners, onAdmin])
 
-  const requireAdminCloud = () => {
+  const requireAdminCloud = async () => {
+    if (!isFirebaseConfigured()) return false
+    const { getFirebaseAuth } = await import('@/lib/firebase')
     const email = getFirebaseAuth().currentUser?.email
-    return Boolean(
-      isFirebaseConfigured() &&
-        getFirebaseAuth().currentUser &&
-        isEmailAllowedAdmin(email),
-    )
+    return Boolean(getFirebaseAuth().currentUser && isEmailAllowedAdmin(email))
   }
 
   const upsertService = useCallback(async (service: CmsService) => {
@@ -239,7 +286,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       saveCmsServices(next)
       return next
     })
-    if (!requireAdminCloud()) {
+    if (!(await requireAdminCloud())) {
       setSaveState('error')
       setSaveError('يلزم دخول الأدمن لحفظ التعديل في السحابة')
       return
@@ -247,6 +294,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     setSaveState('saving')
     setSaveError('')
     try {
+      const { saveServiceToFirestore } = await import('@/lib/firestoreData')
       await saveServiceToFirestore(item)
       setSaveState('saved')
       setCmsError('')
@@ -266,8 +314,9 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       saveCmsServices(next)
       return next
     })
-    if (!requireAdminCloud()) return
+    if (!(await requireAdminCloud())) return
     try {
+      const { deleteServiceFromFirestore } = await import('@/lib/firestoreData')
       await deleteServiceFromFirestore(id)
       setCmsError('')
     } catch (err) {
@@ -288,7 +337,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       saveCmsArticles(next)
       return next
     })
-    if (!requireAdminCloud()) {
+    if (!(await requireAdminCloud())) {
       setSaveState('error')
       setSaveError('يلزم دخول الأدمن لحفظ التعديل في السحابة')
       return
@@ -296,6 +345,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
     setSaveState('saving')
     setSaveError('')
     try {
+      const { saveArticleToFirestore } = await import('@/lib/firestoreData')
       await saveArticleToFirestore(item)
       setSaveState('saved')
       setCmsError('')
@@ -330,8 +380,9 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       saveCmsArticles(next)
       return next
     })
-    if (!requireAdminCloud()) return
+    if (!(await requireAdminCloud())) return
     try {
+      const { deleteArticleFromFirestore } = await import('@/lib/firestoreData')
       await deleteArticleFromFirestore(id)
       setCmsError('')
     } catch (err) {

@@ -7,17 +7,13 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import {
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  signOut,
-  type User,
-} from 'firebase/auth'
-import { FirebaseError } from 'firebase/app'
-import { getFirebaseAuth, isFirebaseConfigured } from '@/lib/firebase'
+import { useLocation } from 'react-router-dom'
 import { isEmailAllowedAdmin } from '@/lib/adminAllowlist'
+import { isAdminPath, isFirebaseConfigured } from '@/lib/firebaseConfig'
 
 type LoginResult = { ok: true } | { ok: false; message: string }
+
+type AdminUser = { email: string | null }
 
 type AdminAuthContextValue = {
   isAuthenticated: boolean
@@ -30,51 +26,72 @@ type AdminAuthContextValue = {
 const AdminAuthContext = createContext<AdminAuthContextValue | null>(null)
 
 function mapAuthError(err: unknown): string {
-  if (err instanceof FirebaseError) {
-    switch (err.code) {
-      case 'auth/invalid-email':
-        return 'صيغة البريد الإلكتروني غير صحيحة'
-      case 'auth/user-not-found':
-      case 'auth/wrong-password':
-      case 'auth/invalid-credential':
-        return 'البريد أو كلمة المرور غير صحيحة'
-      case 'auth/too-many-requests':
-        return 'محاولات كثيرة. حاول بعد قليل'
-      case 'auth/network-request-failed':
-        return 'مشكلة في الاتصال. تحقق من الإنترنت'
-      default:
-        return err.message || 'تعذر تسجيل الدخول'
-    }
+  const code =
+    typeof err === 'object' && err !== null && 'code' in err
+      ? String((err as { code: unknown }).code)
+      : ''
+  switch (code) {
+    case 'auth/invalid-email':
+      return 'صيغة البريد الإلكتروني غير صحيحة'
+    case 'auth/user-not-found':
+    case 'auth/wrong-password':
+    case 'auth/invalid-credential':
+      return 'البريد أو كلمة المرور غير صحيحة'
+    case 'auth/too-many-requests':
+      return 'محاولات كثيرة. حاول بعد قليل'
+    case 'auth/network-request-failed':
+      return 'مشكلة في الاتصال. تحقق من الإنترنت'
+    default:
+      if (err instanceof Error) return err.message || 'تعذر تسجيل الدخول'
+      return 'تعذر تسجيل الدخول'
   }
-  if (err instanceof Error) return err.message
-  return 'تعذر تسجيل الدخول'
 }
 
 export function AdminAuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-  const [authReady, setAuthReady] = useState(!isFirebaseConfigured())
+  const { pathname } = useLocation()
+  const onAdmin = isAdminPath(pathname)
+  const [user, setUser] = useState<AdminUser | null>(null)
+  const [authReady, setAuthReady] = useState(!onAdmin || !isFirebaseConfigured())
 
   useEffect(() => {
-    if (!isFirebaseConfigured()) {
+    if (!onAdmin || !isFirebaseConfigured()) {
+      setUser(null)
       setAuthReady(true)
       return
     }
-    const auth = getFirebaseAuth()
-    return onAuthStateChanged(auth, async (next) => {
-      if (next && !isEmailAllowedAdmin(next.email)) {
-        try {
-          await signOut(auth)
-        } catch {
-          /* ignore */
+
+    let cancelled = false
+    let unsub: (() => void) | undefined
+
+    void (async () => {
+      const [{ getFirebaseAuth }, { onAuthStateChanged, signOut }] = await Promise.all([
+        import('@/lib/firebase'),
+        import('firebase/auth'),
+      ])
+      if (cancelled) return
+      const auth = getFirebaseAuth()
+      unsub = onAuthStateChanged(auth, async (next) => {
+        if (cancelled) return
+        if (next && !isEmailAllowedAdmin(next.email)) {
+          try {
+            await signOut(auth)
+          } catch {
+            /* ignore */
+          }
+          setUser(null)
+          setAuthReady(true)
+          return
         }
-        setUser(null)
+        setUser(next ? { email: next.email } : null)
         setAuthReady(true)
-        return
-      }
-      setUser(next)
-      setAuthReady(true)
-    })
-  }, [])
+      })
+    })()
+
+    return () => {
+      cancelled = true
+      unsub?.()
+    }
+  }, [onAdmin])
 
   const login = useCallback(async (email: string, password: string): Promise<LoginResult> => {
     const trimmedEmail = email.trim()
@@ -92,6 +109,10 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
       }
     }
     try {
+      const [{ getFirebaseAuth }, { signInWithEmailAndPassword, signOut }] = await Promise.all([
+        import('@/lib/firebase'),
+        import('firebase/auth'),
+      ])
       const cred = await signInWithEmailAndPassword(
         getFirebaseAuth(),
         trimmedEmail,
@@ -114,6 +135,10 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
       return
     }
     try {
+      const [{ getFirebaseAuth }, { signOut }] = await Promise.all([
+        import('@/lib/firebase'),
+        import('firebase/auth'),
+      ])
       await signOut(getFirebaseAuth())
     } catch {
       /* ignore */

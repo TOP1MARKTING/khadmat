@@ -91,10 +91,10 @@ function RouteFallback() {
 export default function App() {
   return (
     <LanguageProvider>
-      <SiteSettingsProvider>
-        <CmsProvider>
-          <AdminAuthProvider>
-            <BrowserRouter>
+      <BrowserRouter>
+        <SiteSettingsProvider>
+          <CmsProvider>
+            <AdminAuthProvider>
               <Suspense fallback={<RouteFallback />}>
                 <Routes>
                   <Route path="/admin/login" element={<AdminLoginPage />} />
@@ -144,10 +144,10 @@ export default function App() {
                   </Route>
                 </Routes>
               </Suspense>
-            </BrowserRouter>
-          </AdminAuthProvider>
-        </CmsProvider>
-      </SiteSettingsProvider>
+            </AdminAuthProvider>
+          </CmsProvider>
+        </SiteSettingsProvider>
+      </BrowserRouter>
     </LanguageProvider>
   )
 }

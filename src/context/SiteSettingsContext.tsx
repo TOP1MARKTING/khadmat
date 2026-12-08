@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { doc, onSnapshot } from 'firebase/firestore'
+import { useLocation } from 'react-router-dom'
 import {
   DEFAULT_SITE_SETTINGS,
   loadSiteSettings,
@@ -16,9 +16,8 @@ import {
   saveSiteSettings,
   type SiteSettings,
 } from '@/lib/siteSettings'
-import { getDb, getFirebaseAuth, isFirebaseConfigured } from '@/lib/firebase'
 import { isEmailAllowedAdmin } from '@/lib/adminAllowlist'
-import { COL, saveSiteSettingsToFirestore } from '@/lib/firestoreData'
+import { isAdminPath, isFirebaseConfigured } from '@/lib/firebaseConfig'
 
 type SiteSettingsContextValue = {
   settings: SiteSettings
@@ -38,42 +37,60 @@ function asSiteSettings(raw: Record<string, unknown> | undefined): SiteSettings 
 }
 
 export function SiteSettingsProvider({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation()
+  const onAdmin = isAdminPath(pathname)
   const [settings, setSettings] = useState<SiteSettings>(() => loadSiteSettings())
 
   useEffect(() => {
-    if (!isFirebaseConfigured()) return
-    const ref = doc(getDb(), COL.settings, 'site')
-    const unsub = onSnapshot(
-      ref,
-      (snap) => {
-        if (!snap.exists()) return
-        const remote = asSiteSettings(snap.data())
-        if (!remote) return
-        saveSiteSettings(remote)
-        setSettings(remote)
-      },
-      (err) => {
-        console.warn(err)
-      },
-    )
-    return () => unsub()
-  }, [])
+    // Public pages stay on local defaults/cache — do not pull the Firebase chunk.
+    if (!onAdmin || !isFirebaseConfigured()) return
 
-  const canWriteCloud = () => {
+    let cancelled = false
+    let unsub: (() => void) | undefined
+
+    void (async () => {
+      const [{ getDb }, { doc, onSnapshot }, { COL }] = await Promise.all([
+        import('@/lib/firebase'),
+        import('firebase/firestore'),
+        import('@/lib/firestoreData'),
+      ])
+      if (cancelled) return
+      const ref = doc(getDb(), COL.settings, 'site')
+      unsub = onSnapshot(
+        ref,
+        (snap) => {
+          if (!snap.exists()) return
+          const remote = asSiteSettings(snap.data())
+          if (!remote) return
+          saveSiteSettings(remote)
+          setSettings(remote)
+        },
+        (err) => {
+          console.warn(err)
+        },
+      )
+    })()
+
+    return () => {
+      cancelled = true
+      unsub?.()
+    }
+  }, [onAdmin])
+
+  const canWriteCloud = async () => {
+    if (!isFirebaseConfigured()) return false
+    const { getFirebaseAuth } = await import('@/lib/firebase')
     const email = getFirebaseAuth().currentUser?.email
-    return Boolean(
-      isFirebaseConfigured() &&
-        getFirebaseAuth().currentUser &&
-        isEmailAllowedAdmin(email),
-    )
+    return Boolean(getFirebaseAuth().currentUser && isEmailAllowedAdmin(email))
   }
 
   const updateSettings = useCallback(async (next: Partial<SiteSettings>) => {
     const merged = { ...loadSiteSettings(), ...next }
     saveSiteSettings(merged)
     setSettings(merged)
-    if (canWriteCloud()) {
+    if (await canWriteCloud()) {
       try {
+        const { saveSiteSettingsToFirestore } = await import('@/lib/firestoreData')
         await saveSiteSettingsToFirestore(merged)
       } catch (err) {
         console.error(err)
@@ -84,8 +101,9 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
   const replaceSettings = useCallback(async (next: SiteSettings) => {
     saveSiteSettings(next)
     setSettings(next)
-    if (canWriteCloud()) {
+    if (await canWriteCloud()) {
       try {
+        const { saveSiteSettingsToFirestore } = await import('@/lib/firestoreData')
         await saveSiteSettingsToFirestore(next)
       } catch (err) {
         console.error(err)
@@ -96,8 +114,9 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
   const resetSettings = useCallback(async () => {
     const defaults = resetSiteSettings()
     setSettings(defaults)
-    if (canWriteCloud()) {
+    if (await canWriteCloud()) {
       try {
+        const { saveSiteSettingsToFirestore } = await import('@/lib/firestoreData')
         await saveSiteSettingsToFirestore(defaults)
       } catch (err) {
         console.error(err)
