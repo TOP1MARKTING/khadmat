@@ -82,9 +82,26 @@ function serviceLastmod(slug) {
 }
 
 function cityLastmod(slug) {
-  const fromGit = gitPickaxeDay(root, citiesFile, `slug: '${slug}'`)
-  // Ignore batch `updatedAt` constants in cities.ts — they stamp every city the same day
-  return fromGit || gitFileDay(root, citiesFile) || FALLBACK_DAY
+  const city = cities.find((c) => c.slug === slug)
+  // Prefer last commit that touched this city's editorial text (bodyAr / descriptionAr),
+  // NOT the slug line — slug rarely changes when copy is rewritten (e.g. 4a50ad0).
+  const bodyNeedle = String(city?.bodyAr || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 48)
+  const descNeedle = String(city?.descriptionAr || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 48)
+  const fromBody =
+    bodyNeedle.length >= 20 ? gitPickaxeDay(root, citiesFile, bodyNeedle) : ''
+  const fromDesc =
+    descNeedle.length >= 20 ? gitPickaxeDay(root, citiesFile, descNeedle) : ''
+  return (
+    maxDay(fromBody, fromDesc) ||
+    gitFileDay(root, citiesFile) ||
+    FALLBACK_DAY
+  )
 }
 
 function saLastmod(page) {
