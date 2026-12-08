@@ -403,7 +403,7 @@ export function staticPageBody(path, title, paragraphs, links = []) {
   )
 }
 
-export function saLocationBody({ city, service, unique }) {
+export function saLocationBody({ city, service, unique, relatedInCity = [] }) {
   const points = (unique?.pointsAr || [])
     .map((p) => `<li>${esc(p)}</li>`)
     .join('')
@@ -416,6 +416,14 @@ export function saLocationBody({ city, service, unique }) {
   const serviceExtra = service.introAr || service.shortAr
     ? `<p class="mt-6 text-base leading-relaxed">${esc(service.introAr || service.shortAr)}</p>`
     : ''
+  const relatedHtml = (relatedInCity || [])
+    .slice(0, 8)
+    .map((p) => {
+      const href = `/sa/${esc(p.regionSlug)}/${esc(p.citySlug)}/${esc(p.serviceSlug)}`
+      const label = esc(p.serviceNameAr || p.serviceSlug)
+      return `<li><a href="${href}">${label} في ${esc(city.nameAr)}</a></li>`
+    })
+    .join('')
   return siteChrome(
     `<div class="container-page section-pad">
   <nav class="text-sm" aria-label="breadcrumb">
@@ -428,6 +436,11 @@ export function saLocationBody({ city, service, unique }) {
   ${serviceExtra}
   ${cityExtra}
   <p class="mt-8 text-base leading-relaxed">لنطاقات الأسعار التقديرية راجع <a href="/services/${esc(service.slug)}">دليل ${esc(service.nameAr)} الكامل</a> — الأرقام هناك تقديرية وتختلف حسب المدينة والنطاق.</p>
+  ${
+    relatedHtml
+      ? `<section class="mt-8"><h2 class="heading-section">مهن تانية في ${esc(city.nameAr)}</h2><ul class="mt-4 space-y-2">${relatedHtml}</ul></section>`
+      : ''
+  }
   <p class="mt-4"><a href="/services/${esc(service.slug)}">دليل ${esc(service.nameAr)} الكامل</a> · <a href="/locations/${esc(city.slug)}">خدمات في ${esc(city.nameAr)}</a> · <a href="/blog">المدونة</a></p>
 </div>`,
     { path: `/sa/${city.regionSlug}/${city.slug}/${service.slug}` },

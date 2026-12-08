@@ -394,6 +394,18 @@ for (const unique of saUnique) {
   const service = serviceBySlug.get(unique.serviceSlug)
   if (!city || !service) continue
   const path = `/sa/${unique.regionSlug}/${unique.citySlug}/${unique.serviceSlug}`
+  const relatedInCity = saUnique
+    .filter(
+      (p) =>
+        p.regionSlug === unique.regionSlug &&
+        p.citySlug === unique.citySlug &&
+        p.serviceSlug !== unique.serviceSlug,
+    )
+    .slice(0, 8)
+    .map((p) => ({
+      ...p,
+      serviceNameAr: serviceBySlug.get(p.serviceSlug)?.nameAr || p.serviceSlug,
+    }))
   writeShell(
     path,
     {
@@ -407,6 +419,7 @@ for (const unique of saUnique) {
       city,
       service,
       unique,
+      relatedInCity,
     }),
     [
       breadcrumbJsonLd([

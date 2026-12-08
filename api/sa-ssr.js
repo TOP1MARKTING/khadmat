@@ -1,6 +1,6 @@
 /**
  * Request-time SSR for indexable /sa/{region}/{city}/{service} pages.
- * Unique editorial copy + self-canonical + index,follow.
+ * Unique editorial copy + same-city /sa links + self-canonical + index,follow.
  * Price tables stay on /services/:slug only (avoid identical city×service tables).
  */
 import { readFileSync, existsSync } from 'node:fs'
@@ -31,17 +31,34 @@ function loadJson(rel) {
   return null
 }
 
-function loadSaUniqueMap() {
+function loadSaUniquePages() {
   const data = loadJson('api/sa-unique.json') || loadJson('public/sa-unique.json')
   const pages = Array.isArray(data?.pages) ? data.pages : []
+  return pages.filter((p) => {
+    if (!p?.regionSlug || !p?.citySlug || !p?.serviceSlug) return false
+    if (p.indexable === false) return false
+    return String(p.introAr || '').trim().length >= 120
+  })
+}
+
+function loadSaUniqueMap(pages) {
   const map = new Map()
   for (const p of pages) {
-    if (!p?.regionSlug || !p?.citySlug || !p?.serviceSlug) continue
-    if (p.indexable === false) continue
-    if (!String(p.introAr || '').trim() || String(p.introAr).trim().length < 120) continue
     map.set(`${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`, p)
   }
   return map
+}
+
+/** Other indexable /sa pages in the same city (5–8), excluding current. */
+function sameCityLinks(pages, page, limit = 8) {
+  return pages
+    .filter(
+      (p) =>
+        p.regionSlug === page.regionSlug &&
+        p.citySlug === page.citySlug &&
+        p.serviceSlug !== page.serviceSlug,
+    )
+    .slice(0, limit)
 }
 
 function notFound() {
@@ -55,7 +72,7 @@ function notFound() {
 </body></html>`
 }
 
-function renderSaRoot(page) {
+function renderSaRoot(page, relatedInCity) {
   const city = escapeText(page.cityNameAr || page.citySlug)
   const service = escapeText(page.serviceNameAr || page.serviceSlug)
   const intro = escapeText(page.introAr || '')
@@ -68,6 +85,13 @@ function renderSaRoot(page) {
     : cityDesc
       ? `<p>${cityDesc}</p>`
       : ''
+  const relatedHtml = (relatedInCity || [])
+    .map((p) => {
+      const href = `/sa/${escapeText(p.regionSlug)}/${escapeText(p.citySlug)}/${escapeText(p.serviceSlug)}`
+      const label = escapeText(p.serviceNameAr || p.serviceSlug)
+      return `<li><a href="${href}">${label} في ${city}</a></li>`
+    })
+    .join('')
   const img = absoluteImage(page.image)
   return `<main class="ssr-sa" data-ssr-sa="${escapeText(page.regionSlug)}/${escapeText(page.citySlug)}/${escapeText(page.serviceSlug)}">
   <header>
@@ -84,6 +108,14 @@ function renderSaRoot(page) {
   ${serviceIntro ? `<p>${serviceIntro}</p>` : ''}
   ${cityBody}
   <p>لنطاقات الأسعار التقديرية راجع <a href="/services/${escapeText(page.serviceSlug)}">دليل ${service} الكامل</a> — الأرقام هناك تقديرية وتختلف حسب المدينة والنطاق.</p>
+  ${
+    relatedHtml
+      ? `<section>
+  <h2>مهن تانية في ${city}</h2>
+  <ul>${relatedHtml}</ul>
+</section>`
+      : ''
+  }
   <p><a href="/services/${escapeText(page.serviceSlug)}">دليل ${service} الكامل</a> · <a href="/locations/${escapeText(page.citySlug)}">خدمات في ${city}</a> · <a href="/blog">المدونة</a></p>
 </main>`
 }
@@ -97,7 +129,8 @@ export default async function handler(req, res) {
     const serviceSlug = String(url.searchParams.get('service') || '').trim()
     const key = `${regionSlug}/${citySlug}/${serviceSlug}`
 
-    const map = loadSaUniqueMap()
+    const allPages = loadSaUniquePages()
+    const map = loadSaUniqueMap(allPages)
     const page = map.get(key)
     if (!page) {
       res.statusCode = 404
@@ -107,6 +140,7 @@ export default async function handler(req, res) {
       return
     }
 
+    const relatedInCity = sameCityLinks(allPages, page, 8)
     const path = `/sa/${regionSlug}/${citySlug}/${serviceSlug}`
     const title = `دليل ${page.serviceNameAr || serviceSlug} في ${page.cityNameAr || citySlug} | ساعدني`
     const description = String(page.introAr || '').replace(/\s+/g, ' ').trim().slice(0, 155)
@@ -141,7 +175,7 @@ export default async function handler(req, res) {
       type: 'website',
       jsonLd,
     })
-    html = injectRoot(html, renderSaRoot(page))
+    html = injectRoot(html, renderSaRoot(page, relatedInCity))
 
     res.statusCode = 200
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
