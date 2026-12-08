@@ -340,15 +340,17 @@ export const SERVICE_SLUGS = new Set(${JSON.stringify(serviceSlugs)});
 `
 writeFileSync(resolve(root, 'path-allowlist.js'), allowlistJs, 'utf8')
 
+// /home is middleware 301 → / (no shell). Never rewrite it to missing /home/index.html.
+const rewriteExact = [...allowExact].filter(
+  (p) => p !== '/' && p !== '/home' && !p.startsWith('/admin'),
+)
 const spaRewrites = [
   { source: '/', destination: '/index.html' },
-  ...[...allowExact]
-    .filter((p) => p !== '/' && !p.startsWith('/admin'))
+  ...rewriteExact
     .sort()
     .map((p) => ({ source: p, destination: `${p}/index.html` })),
   // Fallbacks if a shell is missing (never for /admin — soft-home duplicate)
-  ...[...allowExact]
-    .filter((p) => p !== '/' && !p.startsWith('/admin'))
+  ...rewriteExact
     .sort()
     .map((p) => ({ source: p, destination: '/index.html' })),
   // Locked admin SPA shell (noindex) — never fall back to homepage index.html

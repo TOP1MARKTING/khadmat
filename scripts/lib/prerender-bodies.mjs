@@ -41,8 +41,8 @@ export function cityTitle(nameAr) {
 }
 
 export function articleTitle(article) {
-  // CMS meta title only — do not append brand name
-  return clamp(articleSeoTitle(article), 70)
+  // CMS meta title only — do not append brand name (≤60 for SERP).
+  return clamp(articleSeoTitle(article), 60)
 }
 
 export function articleDescription(article) {

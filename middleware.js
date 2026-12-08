@@ -139,6 +139,12 @@ export default function middleware(request) {
     return Response.redirect(url, 301)
   }
 
+  // Legacy/home alias — always 301 to `/` (do not soft-404 via missing /home/index.html rewrite).
+  if (pathname === '/home') {
+    url.pathname = '/'
+    return Response.redirect(url, 301)
+  }
+
   if (pathname.length > 1 && pathname.endsWith('/')) {
     url.pathname = pathname.replace(/\/+$/, '') || '/'
     return Response.redirect(url, 308)

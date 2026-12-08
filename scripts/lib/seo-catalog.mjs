@@ -41,9 +41,15 @@ export function stripRentalPhrases(text) {
     .trim()
 }
 
+function clampTitle(s, n = 60) {
+  const t = String(s || '').replace(/\s+/g, ' ').trim()
+  if (t.length <= n) return t
+  return `${t.slice(0, n - 1).trim()}…`
+}
+
 /** Article <title>/og:title — CMS meta title first, never auto-append brand. */
 export function articleSeoTitle(article) {
-  return stripBrandFromTitle(article?.metaTitleAr || article?.titleAr || '')
+  return clampTitle(stripBrandFromTitle(article?.metaTitleAr || article?.titleAr || ''), 60)
 }
 
 /** Article meta description — CMS meta description first. */
