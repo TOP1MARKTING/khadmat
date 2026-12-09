@@ -20,6 +20,7 @@ import { useCms } from '@/context/CmsContext'
 import { RelatedArticles } from '@/components/blog/RelatedArticles'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/siteConfig'
+import { ServiceHeroPicture } from '@/components/services/ServiceHeroPicture'
 import { NotFoundPage } from './NotFoundPage'
 
 export function ServiceDetailPage() {
@@ -167,13 +168,12 @@ export function ServiceDetailPage() {
       </nav>
       {/* Modern photo hero */}
       <section className="relative isolate min-h-[320px] overflow-hidden border-b border-line sm:min-h-[420px]">
-        <img
+        <ServiceHeroPicture
           src={service.image}
           alt={`${name} في السعودية`}
           width={1200}
           height={675}
           fetchPriority="high"
-          decoding="async"
           className="absolute inset-0 size-full object-cover"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,25,22,0.35)_0%,rgba(23,25,22,0.55)_45%,rgba(23,25,22,0.88)_100%)]" />

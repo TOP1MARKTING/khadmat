@@ -126,9 +126,22 @@ function handleSaPath(pathname, url) {
   return notFound()
 }
 
+function isPreviewHost(hostname) {
+  const host = String(hostname || '').toLowerCase()
+  return host === 'saedniksa.vercel.app' || host.endsWith('.vercel.app')
+}
+
+async function withPreviewNoindex(response) {
+  const upstream = await response
+  const res = new Response(upstream.body, upstream)
+  res.headers.set('x-robots-tag', 'noindex, nofollow, noarchive')
+  return res
+}
+
 export default function middleware(request) {
   const url = new URL(request.url)
   let { pathname } = url
+  const previewHost = isPreviewHost(url.hostname)
 
   if (/^\/google[a-z0-9]+\.html$/i.test(pathname)) {
     return next()
@@ -160,7 +173,12 @@ export default function middleware(request) {
   }
 
   const saResponse = handleSaPath(pathname, url)
-  if (saResponse) return saResponse
+  if (saResponse) {
+    if (previewHost) {
+      return Promise.resolve(saResponse).then(withPreviewNoindex)
+    }
+    return saResponse
+  }
 
   if (!isAllowed(pathname)) {
     return notFound()
@@ -171,7 +189,10 @@ export default function middleware(request) {
     pathname === '/services' && url.searchParams.has('category')
   if (isBlogFilter || isServicesFilter) {
     const res = next()
-    res.headers.set('x-robots-tag', 'noindex, follow')
+    res.headers.set(
+      'x-robots-tag',
+      previewHost ? 'noindex, nofollow, noarchive' : 'noindex, follow',
+    )
     return res
   }
 
@@ -179,7 +200,9 @@ export default function middleware(request) {
   if (articleSlug) {
     const ssr = new URL('/api/blog-ssr', url.origin)
     ssr.searchParams.set('slug', articleSlug)
-    return fetch(ssr)
+    const ssrRes = fetch(ssr)
+    if (previewHost) return ssrRes.then(withPreviewNoindex)
+    return ssrRes
   }
 
   const ua = request.headers.get('user-agent') || ''
@@ -202,8 +225,14 @@ export default function middleware(request) {
   if (SHARE_BOTS.test(ua)) {
     const preview = new URL('/api/share-preview', url.origin)
     preview.searchParams.set('path', decodePath(pathname))
-    return fetch(preview)
+    const shareRes = fetch(preview)
+    if (previewHost) return shareRes.then(withPreviewNoindex)
+    return shareRes
   }
 
-  return next()
+  const res = next()
+  if (previewHost) {
+    res.headers.set('x-robots-tag', 'noindex, nofollow, noarchive')
+  }
+  return res
 }

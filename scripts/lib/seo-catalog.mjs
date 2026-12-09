@@ -232,7 +232,21 @@ export function extractArticles(src) {
   return out
 }
 
-export function buildSeoCatalog({ services, cities, articles }) {
+/** Indexable /sa page title — keep in sync with api/sa-ssr.js + prerender-meta. */
+export function saSeoTitle(page) {
+  const service = page?.serviceNameAr || page?.serviceSlug || ''
+  const city = page?.cityNameAr || page?.citySlug || ''
+  return clampTitle(`دليل ${service} في ${city} | ساعدني`, 60)
+}
+
+export function saSeoDescription(page) {
+  return String(page?.introAr || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 155)
+}
+
+export function buildSeoCatalog({ services, cities, articles, saPages = [] }) {
   /** @type {Record<string, object>} */
   const pages = {
     '/': {
@@ -343,6 +357,19 @@ export function buildSeoCatalog({ services, cities, articles }) {
       imageAlt: a.imageAltAr || a.titleAr || '',
       robots: 'index,follow',
       type: 'article',
+    }
+  }
+
+  for (const p of saPages) {
+    if (!p?.regionSlug || !p?.citySlug || !p?.serviceSlug) continue
+    const path = `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`
+    pages[path] = {
+      path,
+      title: saSeoTitle(p),
+      description: saSeoDescription(p),
+      image: absoluteImage(p.image),
+      robots: 'index,follow',
+      type: 'website',
     }
   }
 

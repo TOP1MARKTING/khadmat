@@ -13,6 +13,19 @@ export function absoluteUrl(path = '/') {
   return `${SITE}${normalized === '/' ? '/' : normalized}`
 }
 
+/** Preview / alternate hosts must not compete with www in Google. */
+export function isVercelPreviewHost(reqOrHost) {
+  const host = String(
+    typeof reqOrHost === 'string'
+      ? reqOrHost
+      : reqOrHost?.headers?.['x-forwarded-host'] || reqOrHost?.headers?.host || '',
+  )
+    .split(',')[0]
+    .trim()
+    .toLowerCase()
+  return host === 'saedniksa.vercel.app' || host.endsWith('.vercel.app')
+}
+
 export function absoluteImage(src) {
   if (!src || !String(src).trim()) return DEFAULT_IMAGE
   const s = String(src).trim()

@@ -12,6 +12,7 @@ import {
   absoluteImage,
   absoluteUrl,
   escapeText,
+  isVercelPreviewHost,
 } from './_lib/html.mjs'
 
 function loadJson(rel) {
@@ -144,6 +145,8 @@ export default async function handler(req, res) {
     const path = `/sa/${regionSlug}/${citySlug}/${serviceSlug}`
     const title = `دليل ${page.serviceNameAr || serviceSlug} في ${page.cityNameAr || citySlug} | ساعدني`
     const description = String(page.introAr || '').replace(/\s+/g, ' ').trim().slice(0, 155)
+    const preview = isVercelPreviewHost(req)
+    const robots = preview ? 'noindex,nofollow' : 'index,follow'
 
     const jsonLd = JSON.stringify({
       '@context': 'https://schema.org',
@@ -171,7 +174,7 @@ export default async function handler(req, res) {
       title,
       description,
       image: absoluteImage(page.image),
-      robots: 'index,follow',
+      robots,
       type: 'website',
       jsonLd,
     })
@@ -181,7 +184,10 @@ export default async function handler(req, res) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400')
     res.setHeader('x-saedni-ssr', 'sa')
-    res.setHeader('x-robots-tag', 'index, follow')
+    res.setHeader(
+      'x-robots-tag',
+      preview ? 'noindex, nofollow, noarchive' : 'index, follow',
+    )
     res.end(html)
   } catch (err) {
     console.error('sa-ssr', err)

@@ -37,6 +37,7 @@ import {
   articleJsonLd,
   itemListJsonLd,
 } from './lib/prerender-bodies.mjs'
+import { serviceHeroPreloadTags } from './lib/service-hero-lcp.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -92,6 +93,7 @@ function stripHeadSeo(html) {
     .replace(/<meta\s+name="robots"[^>]*>/gi, '')
     .replace(/<meta\s+name="googlebot"[^>]*>/gi, '')
     .replace(/<link\s+rel="canonical"[^>]*>/gi, '')
+    .replace(/<link\s+rel="preload"\s+as="image"[^>]*>/gi, '')
     .replace(/<meta\s+property="og:[^"]+"[^>]*>/gi, '')
     .replace(/<meta\s+name="twitter:[^"]+"[^>]*>/gi, '')
     .replace(/<script\s+type="application\/ld\+json"[\s\S]*?<\/script>/gi, '')
@@ -107,10 +109,17 @@ function inject(shellHtml, page, rootInner, extraJsonLd = [], headExtra = '') {
   if (headExtra) metaBlock += `\n${headExtra}`
   let html = stripHeadSeo(shellHtml)
   html = html.replace(/<head[^>]*>/i, (m) => `${m}\n${metaBlock}`)
-  html = html.replace(
-    /<div id="root"><\/div>/i,
-    `<div id="root">${rootInner}</div>`,
-  )
+  if (/<div id="root">\s*<\/div>/i.test(html)) {
+    html = html.replace(
+      /<div id="root">\s*<\/div>/i,
+      `<div id="root">${rootInner}</div>`,
+    )
+  } else {
+    html = html.replace(
+      /<div id="root">[\s\S]*?(?=\s*<\/body>)/i,
+      `<div id="root">${rootInner}</div>`,
+    )
+  }
   return html
 }
 
@@ -333,6 +342,7 @@ for (const service of services) {
       ]),
       serviceFaqJsonLd(service),
     ],
+    serviceHeroPreloadTags(service.image),
   )
 }
 
@@ -449,6 +459,7 @@ for (const unique of saUnique) {
         { name: `${service.nameAr} في ${city.nameAr}`, path },
       ]),
     ],
+    serviceHeroPreloadTags(service.image),
   )
   saIndexable += 1
 }

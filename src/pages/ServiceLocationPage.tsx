@@ -11,6 +11,7 @@ import { absoluteUrl } from '@/lib/siteConfig'
 import { Badge } from '@/components/ui/Badge'
 import { ContactForm } from '@/components/forms/ContactForm'
 import { RelatedArticles } from '@/components/blog/RelatedArticles'
+import { ServiceHeroPicture } from '@/components/services/ServiceHeroPicture'
 import { NotFoundPage } from './NotFoundPage'
 
 function locationIntro(
@@ -152,7 +153,7 @@ export function ServiceLocationPage() {
               <p className="body-lead mt-4">{lead}</p>
             </div>
             <div className="overflow-hidden rounded-md border border-line">
-              <img
+              <ServiceHeroPicture
                 src={service.image}
                 alt={t(
                   `${service.nameAr} في ${city.nameAr}`,
@@ -161,7 +162,6 @@ export function ServiceLocationPage() {
                 width={960}
                 height={660}
                 fetchPriority="high"
-                decoding="async"
                 className="aspect-[16/11] w-full object-cover"
               />
             </div>

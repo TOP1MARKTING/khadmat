@@ -1,5 +1,6 @@
 import { blogArticles, type BlogArticle } from '@/data/blog'
-import { services as seedServices, type Service } from '@/data/services'
+import { servicesLite } from '@/data/servicesLite'
+import type { Service } from '@/data/services'
 
 export type PublishStatus = 'draft' | 'published'
 
@@ -168,8 +169,7 @@ export async function loadBuildArticlesSnapshot(): Promise<CmsArticle[]> {
   }
 }
 
-/** Stable seed ids so cloud docs stay consistent across browsers/exports. */
-export function getSeedCmsServices(): CmsService[] {
+function mapSeedServices(seedServices: Service[]): CmsService[] {
   const now = new Date().toISOString()
   return seedServices.map((s) =>
     normalizeService({
@@ -186,6 +186,20 @@ export function getSeedCmsServices(): CmsService[] {
       updatedAt: now,
     }),
   )
+}
+
+/**
+ * Slim seeds for home/blog shells — keeps full `services.ts` out of the initial JS.
+ * Call `loadFullSeedCmsServices()` on /services and /sa routes for long-form bodies.
+ */
+export function getSeedCmsServices(): CmsService[] {
+  return mapSeedServices(servicesLite)
+}
+
+/** Full editorial seeds (bodies/FAQ/gallery). Separate chunk via dynamic import. */
+export async function loadFullSeedCmsServices(): Promise<CmsService[]> {
+  const { services } = await import('@/data/services')
+  return mapSeedServices(services)
 }
 
 function seedCmsServices(): CmsService[] {

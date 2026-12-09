@@ -14,6 +14,7 @@ import {
   emptyService,
   ensurePublicServices,
   getSeedCmsServices,
+  loadFullSeedCmsServices,
   loadBuildArticlesSnapshot,
   loadCmsArticles,
   loadCmsServices,
@@ -218,7 +219,23 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       setServices(ensurePublicServices(loadCmsServices()))
       setServicesReady(true)
 
+      const needsFullServiceSeeds =
+        pathname.startsWith('/services') ||
+        pathname.startsWith('/sa/') ||
+        pathname.startsWith('/locations')
       let cancelled = false
+      if (needsFullServiceSeeds) {
+        void (async () => {
+          try {
+            const full = await loadFullSeedCmsServices()
+            if (cancelled) return
+            setServices(ensurePublicServices([...full, ...loadCmsServices()]))
+          } catch (err) {
+            console.warn(err)
+          }
+        })()
+      }
+
       setArticlesReady(false)
       void (async () => {
         const [snapshot, local] = await Promise.all([
@@ -263,7 +280,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       unsubAuth?.()
       clearListeners()
     }
-  }, [attachListeners, onAdmin])
+  }, [attachListeners, onAdmin, pathname])
 
   const requireAdminCloud = async () => {
     if (!isFirebaseConfigured()) return false

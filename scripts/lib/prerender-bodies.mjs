@@ -8,6 +8,9 @@ import {
   articleSeoTitle,
   articleSeoDescription,
 } from './seo-catalog.mjs'
+import {
+  serviceHeroPictureHtml,
+} from './service-hero-lcp.mjs'
 
 function esc(s) {
   return String(s || '')
@@ -271,15 +274,22 @@ export function serviceDetailBody(
 </section>`
     : ''
 
-  const img = absoluteImage(service.image)
   const alt = esc(service.imageAltAr || `${service.nameAr} في السعودية`)
+  const heroImg = serviceHeroPictureHtml(service.image, {
+    alt,
+    width: 1024,
+    height: 576,
+    className: 'aspect-[16/9] w-full object-cover rounded-md border border-line',
+    absoluteImage,
+    esc,
+  })
 
   return siteChrome(
     `<nav class="container-page pt-6 text-sm" aria-label="breadcrumb">
     <a href="/">الرئيسية</a> / <a href="/services">المهن</a> / <span>${esc(service.nameAr)}</span>
   </nav>
   <section class="container-page section-pad">
-    <img src="${esc(img)}" alt="${alt}" width="1024" height="576" fetchpriority="high" decoding="async" class="aspect-[16/9] w-full object-cover rounded-md border border-line" />
+    ${heroImg}
     <h1 class="heading-display mt-6">${esc(service.nameAr)}</h1>
     <p class="body-lead mt-4">${esc(service.introAr || service.shortAr)}</p>
     <div class="prose-article mt-8 space-y-4 text-base leading-relaxed">${service.bodyAr || ''}</div>
@@ -439,7 +449,14 @@ export function saLocationBody({ city, service, unique, relatedInCity = [] }) {
   <nav class="text-sm" aria-label="breadcrumb">
     <a href="/">الرئيسية</a> / <a href="/locations/${esc(city.slug)}">${esc(city.nameAr)}</a> / <span>${esc(service.nameAr)}</span>
   </nav>
-  <img src="${esc(absoluteImage(service.image))}" alt="${esc(`${service.nameAr} في ${city.nameAr}`)}" width="960" height="540" fetchpriority="high" decoding="async" class="mt-6 aspect-[16/9] w-full object-cover rounded-md border border-line" />
+  ${serviceHeroPictureHtml(service.image, {
+    alt: esc(`${service.nameAr} في ${city.nameAr}`),
+    width: 960,
+    height: 540,
+    className: 'mt-6 aspect-[16/9] w-full object-cover rounded-md border border-line',
+    absoluteImage,
+    esc,
+  })}
   <h1 class="heading-display mt-6">دليل ${esc(service.nameAr)} في ${esc(city.nameAr)}</h1>
   <p class="body-lead mt-4">${esc(unique?.introAr || '')}</p>
   ${points ? `<h2 class="heading-section mt-8">ما يهم في ${esc(city.nameAr)} قبل التنفيذ</h2><ul class="mt-4 list-disc space-y-2 pe-5">${points}</ul>` : ''}

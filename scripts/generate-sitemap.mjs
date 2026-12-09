@@ -271,6 +271,7 @@ const catalog = buildSeoCatalog({
     excerptAr: a.excerptAr,
     image: a.image,
   })),
+  saPages: saEnriched,
 })
 
 // Override titles/descriptions to new templates
@@ -305,6 +306,18 @@ for (const a of articles) {
     catalog[path].imageAlt = a.imageAltAr || a.titleAr || ''
     catalog[path].robots = 'index,follow'
     catalog[path].type = 'article'
+  }
+}
+for (const p of saEnriched) {
+  const path = `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`
+  if (catalog[path]) {
+    catalog[path].title = `دليل ${p.serviceNameAr} في ${p.cityNameAr} | ساعدني`
+    catalog[path].description = String(p.introAr || '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 155)
+    catalog[path].robots = 'index,follow'
+    catalog[path].type = 'website'
   }
 }
 

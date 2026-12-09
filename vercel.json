@@ -86,6 +86,10 @@
       "destination": "/blog/بنود-عقد-مقاولة-التشطيب-في-السعودية/index.html"
     },
     {
+      "source": "/blog/تخزين-الأثاث-في-السعودية-متى-وكيف-تختار-المكان",
+      "destination": "/blog/تخزين-الأثاث-في-السعودية-متى-وكيف-تختار-المكان/index.html"
+    },
+    {
       "source": "/blog/تسليك-مجاري-وسباكة-في-بريدة",
       "destination": "/blog/تسليك-مجاري-وسباكة-في-بريدة/index.html"
     },
@@ -100,6 +104,10 @@
     {
       "source": "/blog/تنظيف-المكيفات-قبل-الصيف-في-السعودية",
       "destination": "/blog/تنظيف-المكيفات-قبل-الصيف-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/دهانات-وديكورات-في-بريدة",
+      "destination": "/blog/دهانات-وديكورات-في-بريدة/index.html"
     },
     {
       "source": "/blog/عزل-الأسطح-المائي-والحراري-في-السعودية",
@@ -126,6 +134,10 @@
       "destination": "/blog/مكافحة-النمل-الابيض-العلامات-والمراحل-في-السعودية/index.html"
     },
     {
+      "source": "/blog/مكافحة-حشرات-في-بريدة",
+      "destination": "/blog/مكافحة-حشرات-في-بريدة/index.html"
+    },
+    {
       "source": "/blog/نظافة-ما-بعد-التشطيب-في-السعودية",
       "destination": "/blog/نظافة-ما-بعد-التشطيب-في-السعودية/index.html"
     },
@@ -136,10 +148,6 @@
     {
       "source": "/contact",
       "destination": "/contact/index.html"
-    },
-    {
-      "source": "/home",
-      "destination": "/home/index.html"
     },
     {
       "source": "/locations",

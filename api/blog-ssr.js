@@ -17,6 +17,7 @@ import {
   articleJsonLd,
   notFoundHtml,
   absoluteImage,
+  isVercelPreviewHost,
 } from './_lib/html.mjs'
 import {
   articleSeoTitle,
@@ -107,6 +108,8 @@ export default async function handler(req, res) {
     const title = articleSeoTitle(article)
     const description = articleSeoDescription(article)
     const cover = absoluteImage(article.image)
+    const preview = isVercelPreviewHost(req)
+    const robots = preview ? 'noindex,nofollow' : 'index,follow'
 
     let html = loadSpaShell()
     html = injectHead(html, {
@@ -115,7 +118,7 @@ export default async function handler(req, res) {
       description,
       image: cover,
       imageAlt: article.imageAltAr || article.titleAr || title,
-      robots: 'index,follow',
+      robots,
       type: 'article',
       jsonLd: articleJsonLd(article),
     })
@@ -132,6 +135,10 @@ export default async function handler(req, res) {
         : 'public, s-maxage=60, stale-while-revalidate=300',
     )
     res.setHeader('x-saedni-ssr', 'blog')
+    res.setHeader(
+      'x-robots-tag',
+      preview ? 'noindex, nofollow, noarchive' : 'index, follow',
+    )
     res.end(html)
   } catch (err) {
     console.error('blog-ssr', err)

@@ -7,8 +7,9 @@ import { CmsProvider } from '@/context/CmsContext'
 import { Layout } from '@/components/layout/Layout'
 import { AdminLayout } from '@/components/admin/AdminLayout'
 import { RequireAdmin } from '@/components/admin/RequireAdmin'
-import { HomePage } from '@/pages/HomePage'
-
+const HomePage = lazy(() =>
+  import('@/pages/HomePage').then((m) => ({ default: m.HomePage })),
+)
 const ServicesPage = lazy(() =>
   import('@/pages/ServicesPage').then((m) => ({ default: m.ServicesPage })),
 )

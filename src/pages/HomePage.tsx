@@ -23,7 +23,7 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/siteConfig'
 import { getCity, getFeaturedCities } from '@/data/cities'
-import { categories } from '@/data/services'
+import { categories } from '@/data/serviceCategories'
 import { saUniquePages } from '@/data/saUniqueContent'
 import { useCms } from '@/context/CmsContext'
 import {
