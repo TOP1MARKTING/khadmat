@@ -15,6 +15,7 @@ import {
   ensurePublicServices,
   getSeedCmsServices,
   loadFullSeedCmsServices,
+  loadBuildArticlesLite,
   loadBuildArticlesSnapshot,
   loadCmsArticles,
   loadCmsServices,
@@ -236,10 +237,15 @@ export function CmsProvider({ children }: { children: ReactNode }) {
         })()
       }
 
+      // Full article HTML only on article detail / admin; shells use lite cards.
+      const needsFullArticles =
+        /^\/blog\/.+/.test(pathname) || pathname.startsWith('/admin')
       setArticlesReady(false)
       void (async () => {
         const [snapshot, local] = await Promise.all([
-          loadBuildArticlesSnapshot(),
+          needsFullArticles
+            ? loadBuildArticlesSnapshot()
+            : loadBuildArticlesLite(),
           Promise.resolve(publicOnlyArticles(loadCmsArticles())),
         ])
         if (cancelled) return

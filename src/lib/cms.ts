@@ -116,57 +116,82 @@ type GeneratedArticlesFile = {
   articles?: Array<Partial<CmsArticle> & Pick<CmsArticle, 'slug' | 'titleAr'>>
 }
 
-/**
- * Build-time Firestore snapshot (scripts/sync-articles.mjs).
- * Loaded on demand so public pages never need the Firebase SDK.
- */
-export async function loadBuildArticlesSnapshot(): Promise<CmsArticle[]> {
+function mapGeneratedArticles(
+  list: Array<Partial<CmsArticle> & Pick<CmsArticle, 'slug' | 'titleAr'>>,
+): CmsArticle[] {
+  return dedupeBySlug(
+    list.map((a) =>
+      normalizeArticle({
+        id: a.id || `art_${a.slug}`,
+        slug: a.slug,
+        serviceSlug: a.serviceSlug || '',
+        citySlug: a.citySlug,
+        titleAr: a.titleAr || '',
+        titleEn: a.titleEn || a.titleAr || '',
+        excerptAr: a.excerptAr || '',
+        excerptEn: a.excerptEn || a.excerptAr || '',
+        contentHtmlAr: a.contentHtmlAr || '',
+        contentHtmlEn: a.contentHtmlEn || '',
+        contentAr: Array.isArray(a.contentAr) ? a.contentAr : [],
+        contentEn: Array.isArray(a.contentEn) ? a.contentEn : [],
+        publishedAt: a.publishedAt || '',
+        readMinutes: a.readMinutes || 5,
+        image: a.image || '',
+        imageAltAr: a.imageAltAr || a.titleAr || '',
+        imageAltEn: a.imageAltEn || a.titleEn || a.titleAr || '',
+        category: a.category || 'trades',
+        author: a.author || '',
+        tags: a.tags || a.serviceSlug || '',
+        status: a.status === 'draft' ? 'draft' : 'published',
+        featured: Boolean(a.featured),
+        metaTitleAr: a.metaTitleAr || '',
+        metaDescriptionAr: a.metaDescriptionAr || '',
+        metaTitleEn: a.metaTitleEn || '',
+        metaDescriptionEn: a.metaDescriptionEn || '',
+        companyName: a.companyName || '',
+        companyLogo: a.companyLogo || '',
+        companyAboutAr: a.companyAboutAr || '',
+        companyAboutEn: a.companyAboutEn || '',
+        updatedAt: a.updatedAt || a.publishedAt || '',
+      }),
+    ),
+  )
+}
+
+async function importGeneratedArticles(
+  loader: () => Promise<GeneratedArticlesFile | { default: GeneratedArticlesFile }>,
+): Promise<CmsArticle[]> {
   try {
-    const mod = (await import('@/data/generated/articles.json')) as
-      | GeneratedArticlesFile
-      | { default: GeneratedArticlesFile }
+    const mod = await loader()
     const payload = 'default' in mod ? mod.default : mod
     const list = Array.isArray(payload.articles) ? payload.articles : []
-    return dedupeBySlug(
-      list.map((a) =>
-        normalizeArticle({
-          id: a.id || `art_${a.slug}`,
-          slug: a.slug,
-          serviceSlug: a.serviceSlug || '',
-          citySlug: a.citySlug,
-          titleAr: a.titleAr || '',
-          titleEn: a.titleEn || a.titleAr || '',
-          excerptAr: a.excerptAr || '',
-          excerptEn: a.excerptEn || a.excerptAr || '',
-          contentHtmlAr: a.contentHtmlAr || '',
-          contentHtmlEn: a.contentHtmlEn || '',
-          contentAr: Array.isArray(a.contentAr) ? a.contentAr : [],
-          contentEn: Array.isArray(a.contentEn) ? a.contentEn : [],
-          publishedAt: a.publishedAt || '',
-          readMinutes: a.readMinutes || 5,
-          image: a.image || '',
-          imageAltAr: a.imageAltAr || a.titleAr || '',
-          imageAltEn: a.imageAltEn || a.titleEn || a.titleAr || '',
-          category: a.category || 'trades',
-          author: a.author || '',
-          tags: a.tags || a.serviceSlug || '',
-          status: a.status === 'draft' ? 'draft' : 'published',
-          featured: Boolean(a.featured),
-          metaTitleAr: a.metaTitleAr || '',
-          metaDescriptionAr: a.metaDescriptionAr || '',
-          metaTitleEn: a.metaTitleEn || '',
-          metaDescriptionEn: a.metaDescriptionEn || '',
-          companyName: a.companyName || '',
-          companyLogo: a.companyLogo || '',
-          companyAboutAr: a.companyAboutAr || '',
-          companyAboutEn: a.companyAboutEn || '',
-          updatedAt: a.updatedAt || a.publishedAt || '',
-        }),
-      ),
-    )
+    return mapGeneratedArticles(list)
   } catch {
     return []
   }
+}
+
+/**
+ * Card/list metadata only — keeps full article HTML out of home/shell chunks.
+ */
+export async function loadBuildArticlesLite(): Promise<CmsArticle[]> {
+  return importGeneratedArticles(
+    () => import('@/data/generated/articles-lite.json') as Promise<
+      GeneratedArticlesFile | { default: GeneratedArticlesFile }
+    >,
+  )
+}
+
+/**
+ * Full build-time Firestore snapshot (scripts/sync-articles.mjs).
+ * Load only on article detail / admin — never on the home shell.
+ */
+export async function loadBuildArticlesSnapshot(): Promise<CmsArticle[]> {
+  return importGeneratedArticles(
+    () => import('@/data/generated/articles.json') as Promise<
+      GeneratedArticlesFile | { default: GeneratedArticlesFile }
+    >,
+  )
 }
 
 function mapSeedServices(seedServices: Service[]): CmsService[] {

@@ -108,7 +108,9 @@ function handleSaPath(pathname, url) {
       ssr.searchParams.set('region', region)
       ssr.searchParams.set('city', city)
       ssr.searchParams.set('service', service)
-      return fetch(ssr)
+      return fetch(ssr, { headers: { 'accept-encoding': 'identity' } }).then(
+        unwrapEncodedHtml,
+      )
     }
 
     const cityKey = `${region}/${city}`
@@ -131,6 +133,24 @@ function isPreviewHost(hostname) {
   return host === 'saedniksa.vercel.app' || host.endsWith('.vercel.app')
 }
 
+/** Drop upstream content-encoding so the edge/CDN can compress once. */
+async function unwrapEncodedHtml(response) {
+  const upstream = await response
+  const type = String(upstream.headers.get('content-type') || '')
+  if (!type.includes('text/html')) return upstream
+  const encoding = String(upstream.headers.get('content-encoding') || '').toLowerCase()
+  if (!encoding || encoding === 'identity') return upstream
+  const html = await upstream.text()
+  const headers = new Headers(upstream.headers)
+  headers.delete('content-encoding')
+  headers.delete('content-length')
+  return new Response(html, {
+    status: upstream.status,
+    statusText: upstream.statusText,
+    headers,
+  })
+}
+
 async function withPreviewNoindex(response) {
   const upstream = await response
   const type = String(upstream.headers.get('content-type') || '')
@@ -140,15 +160,27 @@ async function withPreviewNoindex(response) {
     return res
   }
   const html = await upstream.text()
-  const rewritten = html
-    .replace(
-      /<meta\s+name=["']robots["'][^>]*>/i,
-      '<meta name="robots" content="noindex,nofollow,noarchive" />',
+  let rewritten = html.replace(
+    /<meta\s+name=["']robots["'][^>]*>/i,
+    '<meta name="robots" content="noindex,nofollow,noarchive" />',
+  )
+  if (!/<meta\s+name=["']robots["']/i.test(rewritten)) {
+    rewritten = rewritten.replace(
+      /<head([^>]*)>/i,
+      '<head$1>\n  <meta name="robots" content="noindex,nofollow,noarchive" />',
     )
-    .replace(
+  }
+  if (/<meta\s+name=["']googlebot["']/i.test(rewritten)) {
+    rewritten = rewritten.replace(
       /<meta\s+name=["']googlebot["'][^>]*>/i,
       '<meta name="googlebot" content="noindex,nofollow,noarchive" />',
     )
+  } else {
+    rewritten = rewritten.replace(
+      /<meta\s+name=["']robots["'][^>]*>/i,
+      '$&\n  <meta name="googlebot" content="noindex,nofollow,noarchive" />',
+    )
+  }
   const headers = new Headers(upstream.headers)
   headers.set('x-robots-tag', 'noindex, nofollow, noarchive')
   headers.delete('content-length')
@@ -219,7 +251,10 @@ export default function middleware(request) {
   if (articleSlug) {
     const ssr = new URL('/api/blog-ssr', url.origin)
     ssr.searchParams.set('slug', articleSlug)
-    const ssrRes = fetch(ssr)
+    // identity encoding — edge re-compression of br/gzip bodies breaks Chrome (ERR_CONTENT_DECODING_FAILED).
+    const ssrRes = fetch(ssr, { headers: { 'accept-encoding': 'identity' } }).then(
+      unwrapEncodedHtml,
+    )
     if (previewHost) return ssrRes.then(withPreviewNoindex)
     return ssrRes
   }

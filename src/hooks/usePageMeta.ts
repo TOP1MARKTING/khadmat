@@ -54,6 +54,12 @@ function toAbsoluteImage(src?: string) {
   return absoluteUrl(path.startsWith('/') ? path : `/${path}`)
 }
 
+function isPreviewHost() {
+  if (typeof window === 'undefined') return false
+  const host = window.location.hostname.toLowerCase()
+  return host === 'saedniksa.vercel.app' || host.endsWith('.vercel.app')
+}
+
 export function usePageMeta({
   titleAr,
   titleEn,
@@ -70,10 +76,17 @@ export function usePageMeta({
     const title = lang === 'ar' ? titleAr : titleEn
     const description = lang === 'ar' ? descriptionAr : descriptionEn
     const imageUrl = toAbsoluteImage(image)
+    // Never let client hydration undo edge noindex on *.vercel.app.
+    const effectiveRobots = isPreviewHost()
+      ? 'noindex,nofollow,noarchive'
+      : robots
 
     document.title = title
     upsertMeta('name', 'description', description)
-    upsertMeta('name', 'robots', robots)
+    upsertMeta('name', 'robots', effectiveRobots)
+    if (isPreviewHost()) {
+      upsertMeta('name', 'googlebot', 'noindex,nofollow,noarchive')
+    }
 
     upsertMeta('property', 'og:title', title)
     upsertMeta('property', 'og:description', description)

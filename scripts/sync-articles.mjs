@@ -83,6 +83,34 @@ function sanitizeArticle(a) {
   }
 }
 
+function toLiteArticle(a) {
+  return {
+    id: a.id || `art_${a.slug}`,
+    slug: a.slug,
+    serviceSlug: a.serviceSlug || '',
+    citySlug: a.citySlug || '',
+    titleAr: a.titleAr || '',
+    titleEn: a.titleEn || a.titleAr || '',
+    excerptAr: a.excerptAr || '',
+    excerptEn: a.excerptEn || a.excerptAr || '',
+    publishedAt: a.publishedAt || '',
+    updatedAt: a.updatedAt || a.publishedAt || '',
+    readMinutes: a.readMinutes || 5,
+    image: a.image || '',
+    imageAltAr: a.imageAltAr || a.titleAr || '',
+    imageAltEn: a.imageAltEn || a.titleEn || a.titleAr || '',
+    status: 'published',
+    featured: Boolean(a.featured),
+    metaTitleAr: a.metaTitleAr || '',
+    metaDescriptionAr: a.metaDescriptionAr || '',
+    // Bodies stay empty in the lite chunk — home/blog shells never ship full HTML.
+    contentHtmlAr: '',
+    contentHtmlEn: '',
+    contentAr: [],
+    contentEn: [],
+  }
+}
+
 function writeArticles(articles, source) {
   mkdirSync(outDir, { recursive: true })
   const cleaned = articles.map(sanitizeArticle)
@@ -93,6 +121,17 @@ function writeArticles(articles, source) {
     articles: cleaned,
   }
   writeFileSync(outFile, `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
+  const litePayload = {
+    syncedAt: payload.syncedAt,
+    source,
+    count: cleaned.length,
+    articles: cleaned.map(toLiteArticle),
+  }
+  writeFileSync(
+    join(outDir, 'articles-lite.json'),
+    `${JSON.stringify(litePayload)}\n`,
+    'utf8',
+  )
   // Copy for API/sitemap consumers
   mkdirSync(join(root, 'api'), { recursive: true })
   writeFileSync(
