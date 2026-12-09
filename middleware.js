@@ -133,9 +133,30 @@ function isPreviewHost(hostname) {
 
 async function withPreviewNoindex(response) {
   const upstream = await response
-  const res = new Response(upstream.body, upstream)
-  res.headers.set('x-robots-tag', 'noindex, nofollow, noarchive')
-  return res
+  const type = String(upstream.headers.get('content-type') || '')
+  if (!type.includes('text/html')) {
+    const res = new Response(upstream.body, upstream)
+    res.headers.set('x-robots-tag', 'noindex, nofollow, noarchive')
+    return res
+  }
+  const html = await upstream.text()
+  const rewritten = html
+    .replace(
+      /<meta\s+name=["']robots["'][^>]*>/i,
+      '<meta name="robots" content="noindex,nofollow,noarchive" />',
+    )
+    .replace(
+      /<meta\s+name=["']googlebot["'][^>]*>/i,
+      '<meta name="googlebot" content="noindex,nofollow,noarchive" />',
+    )
+  const headers = new Headers(upstream.headers)
+  headers.set('x-robots-tag', 'noindex, nofollow, noarchive')
+  headers.delete('content-length')
+  return new Response(rewritten, {
+    status: upstream.status,
+    statusText: upstream.statusText,
+    headers,
+  })
 }
 
 export default function middleware(request) {
@@ -188,11 +209,9 @@ export default function middleware(request) {
   const isServicesFilter =
     pathname === '/services' && url.searchParams.has('category')
   if (isBlogFilter || isServicesFilter) {
+    if (previewHost) return withPreviewNoindex(next())
     const res = next()
-    res.headers.set(
-      'x-robots-tag',
-      previewHost ? 'noindex, nofollow, noarchive' : 'noindex, follow',
-    )
+    res.headers.set('x-robots-tag', 'noindex, follow')
     return res
   }
 
@@ -230,9 +249,6 @@ export default function middleware(request) {
     return shareRes
   }
 
-  const res = next()
-  if (previewHost) {
-    res.headers.set('x-robots-tag', 'noindex, nofollow, noarchive')
-  }
-  return res
+  if (previewHost) return withPreviewNoindex(next())
+  return next()
 }
