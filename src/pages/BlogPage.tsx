@@ -118,71 +118,127 @@ export function BlogPage() {
           )}
         />
 
-        <div className="mt-6 max-w-3xl space-y-3 text-sm leading-relaxed text-muted sm:text-base">
+        <div className="mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-muted sm:text-base">
           <p>
             {t(
               'ابدأ من موضوعات التشطيب والمقاولات إذا كنت تجهّز شقة، أو من الصيانة والنظافة إذا كنت تدير منزلاً قائماً. بعد قراءة المقال، انتقل إلى دليل المهنة المرتبط أو صفحة مدينتك لمزيد من السياق المحلي.',
               'Start with finishing and contracting topics when preparing an apartment, or maintenance and cleaning for an existing home. Then open the linked trade guide or your city page for local context.',
             )}
           </p>
-          <p className="flex flex-wrap gap-x-3 gap-y-1">
-            <Link className="text-brand hover:underline" to="/services">
-              {t('دليل المهن', 'Trade guides')}
-            </Link>
-            <Link className="text-brand hover:underline" to="/locations">
-              {t('صفحات المدن', 'City pages')}
-            </Link>
-            <Link className="text-brand hover:underline" to="/services/apartment-finishing">
-              {t('تشطيب الشقق', 'Apartment finishing')}
-            </Link>
-            <Link className="text-brand hover:underline" to="/services/painting">
-              {t('الدهانات', 'Painting')}
-            </Link>
-          </p>
+          <nav
+            aria-label={t('روابط سريعة', 'Quick links')}
+            className="flex flex-wrap items-center gap-x-1 gap-y-2 text-sm font-bold text-ink"
+          >
+            {[
+              { to: '/services', label: t('دليل المهن', 'Trade guides') },
+              { to: '/locations', label: t('صفحات المدن', 'City pages') },
+              {
+                to: '/services/apartment-finishing',
+                label: t('تشطيب الشقق', 'Apartment finishing'),
+              },
+              { to: '/services/painting', label: t('الدهانات', 'Painting') },
+            ].map((item, i) => (
+              <span key={item.to} className="inline-flex items-center gap-x-1">
+                {i > 0 ? (
+                  <span className="mx-1.5 text-line" aria-hidden>
+                    ·
+                  </span>
+                ) : null}
+                <Link
+                  to={item.to}
+                  className="border-b border-accent/40 pb-0.5 text-brand transition-colors hover:border-accent hover:text-brand-dark"
+                >
+                  {item.label}
+                </Link>
+              </span>
+            ))}
+          </nav>
         </div>
 
         {articles.length > 0 ? (
-          <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex gap-2 overflow-x-auto pb-1">
+          <div className="mt-10 border-y border-line/80 py-5">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div className="min-w-0">
+                <p className="text-xs font-bold tracking-wide text-accent uppercase">
+                  {t('تصفية المقالات', 'Filter articles')}
+                </p>
+                <p className="mt-1 text-sm text-muted">
+                  {serviceFilter === 'all'
+                    ? t(
+                        `${filtered.length} مقالًا · كل المهن`,
+                        `${filtered.length} articles · all trades`,
+                      )
+                    : t(
+                        `${filtered.length} مقالًا في التصنيف الحالي`,
+                        `${filtered.length} articles in this filter`,
+                      )}
+                </p>
+              </div>
+              <div className="flex w-full flex-col gap-2 sm:max-w-sm sm:flex-row sm:items-center">
+                <div className="min-w-0 flex-1">
+                  <ModernSelect
+                    value={serviceFilter}
+                    onChange={(value) =>
+                      setParams(value === 'all' ? {} : { service: value })
+                    }
+                    options={selectOptions}
+                    placeholder={t('كل المهن', 'All trades')}
+                    searchPlaceholder={t('ابحث عن مهنة...', 'Search a trade...')}
+                    ariaLabel={t('تصفية حسب المهنة', 'Filter by trade')}
+                    triggerClassName="h-12 rounded-lg border-line bg-surface"
+                  />
+                </div>
+                {serviceFilter !== 'all' ? (
+                  <button
+                    type="button"
+                    onClick={() => setParams({})}
+                    className="h-12 shrink-0 px-1 text-sm font-bold text-accent underline-offset-4 hover:underline sm:px-2"
+                  >
+                    {t('مسح الفلتر', 'Clear filter')}
+                  </button>
+                ) : null}
+              </div>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label={t('مهن شائعة في المدونة', 'Popular trades on the blog')}
+              className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-line/60 pt-4"
+            >
               <button
                 type="button"
+                role="tab"
+                aria-selected={serviceFilter === 'all'}
                 onClick={() => setParams({})}
                 className={cn(
-                  'whitespace-nowrap rounded-xl border px-3.5 py-2 text-sm font-bold transition-colors',
+                  'relative pb-1 text-sm font-bold transition-colors',
                   serviceFilter === 'all'
-                    ? 'border-brand bg-brand text-white shadow-soft'
-                    : 'border-line bg-surface text-muted hover:border-brand/35 hover:text-brand',
+                    ? 'text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-brand'
+                    : 'text-muted hover:text-ink',
                 )}
               >
                 {t('الكل', 'All')}
               </button>
-              {serviceOptions.slice(0, 8).map((s) => (
-                <button
-                  key={s.slug}
-                  type="button"
-                  onClick={() => setParams({ service: s.slug })}
-                  className={cn(
-                    'whitespace-nowrap rounded-xl border px-3.5 py-2 text-sm font-bold transition-colors',
-                    serviceFilter === s.slug
-                      ? 'border-brand bg-brand text-white shadow-soft'
-                      : 'border-line bg-surface text-muted hover:border-brand/35 hover:text-brand',
-                  )}
-                >
-                  {lang === 'ar' ? s.nameAr : s.nameEn}
-                </button>
-              ))}
-            </div>
-
-            <div className="w-full lg:max-w-xs">
-              <ModernSelect
-                value={serviceFilter}
-                onChange={(value) => setParams(value === 'all' ? {} : { service: value })}
-                options={selectOptions}
-                placeholder={t('كل المهن', 'All trades')}
-                searchPlaceholder={t('ابحث عن مهنة...', 'Search a trade...')}
-                ariaLabel={t('تصفية حسب المهنة', 'Filter by trade')}
-                triggerClassName="h-11 rounded-xl border-line bg-cream/50"
-              />
+              {serviceOptions.slice(0, 8).map((s) => {
+                const active = serviceFilter === s.slug
+                return (
+                  <button
+                    key={s.slug}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setParams({ service: s.slug })}
+                    className={cn(
+                      'relative max-w-[14rem] truncate pb-1 text-sm font-bold transition-colors',
+                      active
+                        ? 'text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-brand'
+                        : 'text-muted hover:text-ink',
+                    )}
+                  >
+                    {lang === 'ar' ? s.nameAr : s.nameEn}
+                  </button>
+                )
+              })}
             </div>
           </div>
         ) : null}
