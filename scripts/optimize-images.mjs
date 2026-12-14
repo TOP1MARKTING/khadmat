@@ -122,6 +122,7 @@ function listAllFiles(dir) {
 
 const hash = createHash('sha256')
 for (const file of listAllFiles(join(pub, 'images')).sort()) {
+  if (!/\.(jpe?g|png|webp|avif)$/i.test(file)) continue
   hash.update(relative(pub, file).replace(/\\/g, '/'))
   hash.update(readFileSync(file))
 }
