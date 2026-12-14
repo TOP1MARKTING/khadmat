@@ -5,7 +5,7 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import { getCity, cities } from '@/data/cities'
 import { getCategory, getRelatedServices, getService } from '@/data/services'
 import { getSaUniqueContent, isSaIndexable } from '@/data/saUniqueContent'
-import { localServiceHref } from '@/lib/saLinks'
+import { localServiceHref, saCanonicalPath } from '@/lib/saLinks'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/siteConfig'
 import { Badge } from '@/components/ui/Badge'
@@ -27,7 +27,7 @@ function locationIntro(
 }
 
 export function ServiceLocationPage() {
-  const { regionSlug, citySlug, serviceSlug } = useParams()
+  const { citySlug, serviceSlug } = useParams()
   const { t, lang, isAr } = useLanguage()
   const { publishedArticles } = useCms()
   const city = getCity(citySlug || '')
@@ -35,8 +35,8 @@ export function ServiceLocationPage() {
   const category = service ? getCategory(service.categorySlug) : undefined
   const related = service ? getRelatedServices(service.slug, 3) : []
   const unique =
-    regionSlug && citySlug && serviceSlug
-      ? getSaUniqueContent(regionSlug, citySlug, serviceSlug)
+    city && serviceSlug
+      ? getSaUniqueContent(city.regionSlug, city.slug, serviceSlug)
       : undefined
 
   const articles =
@@ -50,10 +50,10 @@ export function ServiceLocationPage() {
           .slice(0, 4)
       : []
 
-  const valid = city && service && city.regionSlug === regionSlug
+  const valid = Boolean(city && service)
   const indexable =
-    Boolean(valid && regionSlug && citySlug && serviceSlug) &&
-    isSaIndexable(regionSlug!, citySlug!, serviceSlug!)
+    Boolean(valid && city && serviceSlug) &&
+    isSaIndexable(city!.regionSlug, city!.slug, serviceSlug!)
 
   usePageMeta({
     titleAr:
@@ -75,8 +75,8 @@ export function ServiceLocationPage() {
           `${service.nameEn} guide in ${city.nameEn}, ${city.regionEn}. Learn the trade scope and local context before work starts.`
         : '',
     canonicalPath:
-      indexable && regionSlug && citySlug && serviceSlug
-        ? `/sa/${regionSlug}/${citySlug}/${serviceSlug}`
+      indexable && city && service
+        ? saCanonicalPath(city.slug, service.slug)
         : undefined,
     robots: indexable ? 'index,follow' : 'noindex,follow',
   })
@@ -128,7 +128,7 @@ export function ServiceLocationPage() {
                   '@type': 'ListItem',
                   position: 3,
                   name: `${service.nameAr} في ${city.nameAr}`,
-                  item: absoluteUrl(`/sa/${city.regionSlug}/${city.slug}/${service.slug}`),
+                  item: absoluteUrl(saCanonicalPath(city.slug, service.slug)),
                 },
               ],
             }}

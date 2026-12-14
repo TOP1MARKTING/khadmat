@@ -1,4 +1,5 @@
 import { cn } from '@/lib/cn'
+import { imageDims, srcSetFor, variantPath } from '@/lib/responsiveImage'
 
 /** Single LCP hero — WebP preferred, JPG fallback. No slider. */
 export const HERO_IMAGE = {
@@ -9,19 +10,28 @@ export const HERO_IMAGE = {
 } as const
 
 const desktopOverlay =
-  'bg-[linear-gradient(180deg,rgba(23,25,22,0.45)_0%,rgba(23,25,22,0.2)_35%,rgba(23,25,22,0.55)_70%,rgba(23,25,22,0.88)_100%)]'
+  'bg-[linear-gradient(180deg,rgba(12,14,12,0.55)_0%,rgba(12,14,12,0.42)_38%,rgba(12,14,12,0.72)_72%,rgba(12,14,12,0.92)_100%)]'
 
 /** Full-bleed laptop hero background — one image only */
 export function HeroBackground() {
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden>
       <picture>
-        <source srcSet={HERO_IMAGE.webp} type="image/webp" />
+        <source
+          srcSet={srcSetFor(HERO_IMAGE.webp, 'avif') || variantPath(HERO_IMAGE.webp, 'avif') || ''}
+          sizes="100vw"
+          type="image/avif"
+        />
+        <source
+          srcSet={srcSetFor(HERO_IMAGE.webp, 'webp') || HERO_IMAGE.webp}
+          sizes="100vw"
+          type="image/webp"
+        />
         <img
           src={HERO_IMAGE.jpg}
           alt=""
-          width={1600}
-          height={900}
+          width={imageDims(HERO_IMAGE.jpg, { width: 1600, height: 900 }).width}
+          height={imageDims(HERO_IMAGE.jpg, { width: 1600, height: 900 }).height}
           fetchPriority="high"
           decoding="async"
           className="absolute inset-0 size-full object-cover object-center"
@@ -45,12 +55,21 @@ export function MobileWideHero({
       className={cn('relative w-full overflow-hidden bg-ink aspect-[16/10]', className)}
     >
       <picture>
-        <source srcSet={HERO_IMAGE.webp} type="image/webp" />
+        <source
+          srcSet={srcSetFor(HERO_IMAGE.webp, 'avif') || variantPath(HERO_IMAGE.webp, 'avif') || ''}
+          sizes="100vw"
+          type="image/avif"
+        />
+        <source
+          srcSet={srcSetFor(HERO_IMAGE.webp, 'webp') || HERO_IMAGE.webp}
+          sizes="100vw"
+          type="image/webp"
+        />
         <img
           src={HERO_IMAGE.jpg}
           alt={alt}
-          width={1200}
-          height={750}
+          width={imageDims(HERO_IMAGE.webp, { width: 1200, height: 750 }).width}
+          height={imageDims(HERO_IMAGE.webp, { width: 1200, height: 750 }).height}
           fetchPriority="high"
           decoding="async"
           className="size-full object-cover object-center"

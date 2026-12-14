@@ -60,10 +60,10 @@ const cities = extractCities(citiesSrc).filter((c) => c.regionSlug)
 const saUnique = extractSaUnique(saSrc)
 const priceGuides = extractPriceGuides(priceSrc)
 const indexableKeys = new Set(
-  saUnique.map((p) => `${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`),
+  saUnique.map((p) => `${p.citySlug}/${p.serviceSlug}`),
 )
 const saByKey = new Map(
-  saUnique.map((p) => [`${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`, p]),
+  saUnique.map((p) => [`${p.citySlug}/${p.serviceSlug}`, p]),
 )
 const cityBySlug = new Map(cities.map((c) => [c.slug, c]))
 const serviceBySlug = new Map(services.map((s) => [s.slug, s]))
@@ -424,7 +424,7 @@ for (const unique of saUnique) {
   const city = cityBySlug.get(unique.citySlug)
   const service = serviceBySlug.get(unique.serviceSlug)
   if (!city || !service) continue
-  const path = `/sa/${unique.regionSlug}/${unique.citySlug}/${unique.serviceSlug}`
+  const path = `/sa/${unique.citySlug}/${unique.serviceSlug}`
   const relatedInCity = saUnique
     .filter(
       (p) =>

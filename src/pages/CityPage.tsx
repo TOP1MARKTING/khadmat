@@ -9,6 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/siteConfig'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { NotFoundPage } from './NotFoundPage'
+import { ResponsivePicture } from '@/components/media/ResponsivePicture'
 
 export function CityPage() {
   const { citySlug } = useParams()
@@ -56,14 +57,15 @@ export function CityPage() {
         }}
       />
       <section className="relative overflow-hidden border-b border-line">
-        <img
+        <ResponsivePicture
           src={city.image}
           alt={lang === 'ar' ? city.nameAr : city.nameEn}
           width={1400}
           height={900}
           fetchPriority="high"
-          decoding="async"
+          loading="eager"
           className="absolute inset-0 size-full object-cover"
+          sizes="100vw"
         />
         <div className="absolute inset-0 bg-ink/70" />
         <div className="container-page relative py-16 text-white sm:py-20">

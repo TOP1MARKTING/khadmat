@@ -91,7 +91,7 @@ export default async function handler(req, res) {
     }
 
     for (const p of saPages) {
-      const path = `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`
+      const path = `/sa/${p.citySlug}/${p.serviceSlug}`
       add(path, p.updatedAt)
     }
 

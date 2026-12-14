@@ -12,6 +12,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { BrandLogo } from '@/components/BrandLogo'
 import { Button } from '@/components/ui/Button'
+import { ResponsivePicture } from '@/components/media/ResponsivePicture'
 
 const aboutServiceShots = [
   { src: '/images/services/plumbing.jpg', titleAr: 'السباكة', to: '/services/plumbing' },
@@ -106,19 +107,22 @@ export function AboutPage() {
     <>
       {/* Hero */}
       <section className="relative isolate min-h-[340px] overflow-hidden border-b border-line sm:min-h-[440px]">
-        <img
+        <ResponsivePicture
           src="/images/team/team-trades-group.jpg"
           alt={t('صورة توضيحية للمهن', 'An illustrative image of the trades')}
           className="absolute inset-0 size-full object-cover object-[center_35%]"
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,25,22,0.4)_0%,rgba(23,25,22,0.55)_40%,rgba(23,25,22,0.9)_100%)]" />
         <div className="relative container-page flex min-h-[340px] flex-col justify-end pb-10 pt-24 sm:min-h-[440px] sm:pb-14 sm:pt-28">
           <div className="max-w-3xl text-white">
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold tracking-wide text-accent-soft backdrop-blur-md">
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold tracking-normal text-accent-soft backdrop-blur-md">
               <Sparkles className="size-3.5" />
               {t('عن المنصة', 'About the platform')}
             </p>
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            <h1 className="text-3xl font-extrabold leading-tight tracking-normal sm:text-4xl lg:text-5xl">
               {t('عن ساعدني', 'About Saedni')}
             </h1>
             <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-white/85 sm:text-base">
@@ -255,11 +259,11 @@ export function AboutPage() {
           </p>
 
           <figure className="group relative mt-8 overflow-hidden rounded-2xl border border-line shadow-[var(--shadow-soft)] sm:mt-10">
-            <img
+            <ResponsivePicture
               src="/images/team/team-trades-group.jpg"
               alt={t('صورة توضيحية للمهن', 'An illustrative image of the trades')}
               className="aspect-[21/9] w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02] sm:aspect-[24/9]"
-              loading="lazy"
+              sizes="100vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent" />
             <figcaption className="absolute inset-x-0 bottom-0 p-4 text-sm font-bold text-white sm:p-5 sm:text-base">
@@ -276,11 +280,11 @@ export function AboutPage() {
                 key={shot.src}
                 className="group relative overflow-hidden rounded-2xl border border-line shadow-[var(--shadow-soft)]"
               >
-                <img
+                <ResponsivePicture
                   src={shot.src}
                   alt={isAr ? shot.titleAr : shot.titleEn}
                   className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  loading="lazy"
+                  sizes="(max-width: 640px) 100vw, 360px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/10 to-transparent" />
                 <figcaption className="absolute inset-x-0 bottom-0 p-3.5 text-sm font-bold text-white sm:p-4 sm:text-base">
@@ -313,11 +317,11 @@ export function AboutPage() {
                 to={shot.to}
                 className="group relative overflow-hidden rounded-2xl border border-line shadow-[var(--shadow-soft)]"
               >
-                <img
+                <ResponsivePicture
                   src={shot.src}
                   alt={shot.titleAr}
                   className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  loading="lazy"
+                  sizes="(max-width: 640px) 100vw, 360px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
@@ -343,7 +347,7 @@ export function AboutPage() {
         <div className="container-page section-pad max-w-3xl">
           <div className="mb-3 flex items-center gap-2 text-brand">
             <BookOpen className="size-5" />
-            <p className="text-xs font-bold tracking-wide uppercase">
+            <p className="text-xs font-bold tracking-normal uppercase">
               {t('المحتوى أولًا', 'Content first')}
             </p>
           </div>

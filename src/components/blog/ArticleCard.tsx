@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCms } from '@/context/CmsContext'
 import { getCity } from '@/data/cities'
+import { ResponsivePicture } from '@/components/media/ResponsivePicture'
 
 type ArticleCardData = {
   slug: string
@@ -24,15 +25,15 @@ export function ArticleCard({ article }: { article: ArticleCardData }) {
   return (
     <article className="card-work group">
       <Link to={`/blog/${article.slug}`} className="block overflow-hidden border-b-2 border-accent/40">
-        <img
+        <ResponsivePicture
           src={article.image || '/images/hero/hero-01-plumbing.jpg'}
           alt={article.titleAr}
           className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          loading="lazy"
+          sizes="(max-width: 640px) 100vw, 360px"
         />
       </Link>
       <div className="p-4 sm:p-5">
-        <p className="text-[11px] font-bold tracking-wide text-accent">
+        <p className="text-[11px] font-bold tracking-normal text-accent">
           {[
             service?.nameAr,
             city?.nameAr,

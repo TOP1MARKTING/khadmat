@@ -95,7 +95,7 @@ export function AdminLoginPage() {
         </div>
 
         <div className="relative px-10 pb-12">
-          <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-[0.18em] text-sand">
+          <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-normal text-sand">
             <Sparkles className="size-3.5" />
             ADMIN BOARD
           </p>
@@ -132,7 +132,7 @@ export function AdminLoginPage() {
               <ArrowLeft className="size-3.5 rotate-180" />
               الموقع
             </Link>
-            <span className="text-[10px] font-extrabold tracking-[0.16em] text-sand">
+            <span className="text-[10px] font-extrabold tracking-normal text-sand">
               ADMIN
             </span>
           </div>
@@ -163,7 +163,7 @@ export function AdminLoginPage() {
                   <Lock className="size-3.5" />
                   دخول محمي
                 </div>
-                <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-ink">
+                <h2 className="mt-4 text-2xl font-extrabold tracking-normal text-ink">
                   تسجيل دخول الأدمن
                 </h2>
                 <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-muted">

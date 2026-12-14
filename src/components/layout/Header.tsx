@@ -70,7 +70,7 @@ export function Header() {
             />
           </span>
           <span className="min-w-0 leading-tight">
-            <span className="block truncate text-sm font-extrabold tracking-tight text-ink sm:text-base">
+            <span className="block truncate text-sm font-extrabold tracking-normal text-ink sm:text-base">
               {t('ساعدني', 'Saedni')}
             </span>
             <span className="hidden truncate text-[10px] font-bold text-muted sm:block">

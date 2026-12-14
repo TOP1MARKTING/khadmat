@@ -21,6 +21,7 @@ import { RelatedArticles } from '@/components/blog/RelatedArticles'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/siteConfig'
 import { ServiceHeroPicture } from '@/components/services/ServiceHeroPicture'
+import { ResponsivePicture } from '@/components/media/ResponsivePicture'
 import { NotFoundPage } from './NotFoundPage'
 
 export function ServiceDetailPage() {
@@ -180,12 +181,12 @@ export function ServiceDetailPage() {
         <div className="relative container-page flex min-h-[320px] flex-col justify-end pb-10 pt-24 sm:min-h-[420px] sm:pb-14 sm:pt-28">
           <div className="max-w-3xl text-white">
             {category ? (
-              <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold tracking-wide text-accent-soft backdrop-blur-md">
+              <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold tracking-normal text-accent-soft backdrop-blur-md">
                 <Icon className="size-3.5" />
                 {lang === 'ar' ? category.nameAr : category.nameEn}
               </p>
             ) : null}
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            <h1 className="text-3xl font-extrabold leading-tight tracking-normal sm:text-4xl lg:text-5xl">
               {name}
             </h1>
             <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-white/85 sm:text-base">
@@ -241,14 +242,13 @@ export function ServiceDetailPage() {
                         key={src}
                         className="overflow-hidden rounded-2xl border border-line bg-cream shadow-[var(--shadow-soft)]"
                       >
-                        <img
+                        <ResponsivePicture
                           src={src}
                           alt={`${name} — صورة توضيحية`}
                           width={800}
                           height={600}
                           className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-                          loading="lazy"
-                          decoding="async"
+                          sizes="(max-width: 640px) 100vw, 480px"
                         />
                       </div>
                     ))}
@@ -478,14 +478,13 @@ export function ServiceDetailPage() {
                       className="group overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-soft)] transition-all hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[var(--shadow-lift)]"
                     >
                       <div className="aspect-[16/10] overflow-hidden bg-cream">
-                        <img
+                        <ResponsivePicture
                           src={item.image}
                           alt={lang === 'ar' ? item.nameAr : item.nameEn}
                           width={640}
                           height={400}
                           className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          loading="lazy"
-                          decoding="async"
+                          sizes="(max-width: 640px) 100vw, 320px"
                         />
                       </div>
                       <div className="p-4">

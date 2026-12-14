@@ -2,8 +2,9 @@
  * Edge middleware:
  * - /index.html → 301 /
  * - Trailing slash → 308
+ * - Legacy /sa/{region}/{city}/{service} → 301 /sa/{city}/{service} (or /services/:slug)
  * - Invalid /sa/* → 404; valid but non-indexable /sa → 301 /services/:slug
- * - Indexable /sa → /api/sa-ssr
+ * - Indexable /sa/{city}/{service} → /api/sa-ssr
  * - Filter query URLs → X-Robots-Tag noindex
  * - Unknown paths → real HTTP 404
  * - /admin → X-Robots-Tag noindex
@@ -14,7 +15,8 @@ import {
   ALLOW_EXACT,
   ALLOW_PREFIXES,
   SA_INDEXABLE,
-  SA_CITY_KEYS,
+  SA_CITY_SLUGS,
+  SA_CITY_REGIONS,
   SERVICE_SLUGS,
 } from './path-allowlist.js'
 
@@ -91,40 +93,61 @@ function blogSlugFromPath(pathname) {
   return rest
 }
 
-/** /sa matrix: only published unique pages SSR; known city×service → service guide; else 404 */
+function redirect301(url, destPath) {
+  const dest = new URL(destPath, url.origin)
+  dest.search = url.search
+  return Response.redirect(dest, 301)
+}
+
+function serveSaSsr(url, city, service) {
+  const region =
+    (SA_CITY_REGIONS && SA_CITY_REGIONS[city]) || city
+  const ssr = new URL('/api/sa-ssr', url.origin)
+  ssr.searchParams.set('region', region)
+  ssr.searchParams.set('city', city)
+  ssr.searchParams.set('service', service)
+  return fetch(ssr, { headers: { 'accept-encoding': 'identity' } }).then(
+    unwrapEncodedHtml,
+  )
+}
+
+/** /sa matrix: canonical 2-seg pages SSR; legacy 3-seg 301; known city×service → service guide */
 function handleSaPath(pathname, url) {
   const path = decodePath(pathname)
   if (path !== '/sa' && !path.startsWith('/sa/')) return null
 
-  const parts = path.match(/^\/sa\/([^/]+)\/([^/]+)\/([^/]+)\/?$/)
-  if (parts) {
-    const region = parts[1]
-    const city = parts[2]
-    const service = parts[3]
-    const key = `${region}/${city}/${service}`
+  const knownCity = (slug) =>
+    Boolean(SA_CITY_SLUGS && SA_CITY_SLUGS.has(slug))
+  const knownService = (slug) =>
+    Boolean(SERVICE_SLUGS && SERVICE_SLUGS.has(slug))
 
-    if (SA_INDEXABLE.has(key)) {
-      const ssr = new URL('/api/sa-ssr', url.origin)
-      ssr.searchParams.set('region', region)
-      ssr.searchParams.set('city', city)
-      ssr.searchParams.set('service', service)
-      return fetch(ssr, { headers: { 'accept-encoding': 'identity' } }).then(
-        unwrapEncodedHtml,
-      )
+  const legacy = path.match(/^\/sa\/([^/]+)\/([^/]+)\/([^/]+)\/?$/)
+  if (legacy) {
+    const city = legacy[2]
+    const service = legacy[3]
+    if (knownCity(city) && SA_INDEXABLE.has(`${city}/${service}`)) {
+      return redirect301(url, `/sa/${city}/${service}`)
     }
-
-    const cityKey = `${region}/${city}`
-    const knownCity = SA_CITY_KEYS && SA_CITY_KEYS.has(cityKey)
-    const knownService = SERVICE_SLUGS && SERVICE_SLUGS.has(service)
-    if (knownCity && knownService) {
-      const dest = new URL(`/services/${service}`, url.origin)
-      return Response.redirect(dest, 301)
+    if (knownCity(city) && knownService(service)) {
+      return redirect301(url, `/services/${service}`)
     }
-
     return notFound()
   }
 
-  // Incomplete or malformed /sa paths (e.g. /sa, /sa/riyadh, /sa/riyadh/plumbing)
+  const clean = path.match(/^\/sa\/([^/]+)\/([^/]+)\/?$/)
+  if (clean) {
+    const city = clean[1]
+    const service = clean[2]
+    if (SA_INDEXABLE.has(`${city}/${service}`)) {
+      return serveSaSsr(url, city, service)
+    }
+    if (knownCity(city) && knownService(service)) {
+      return redirect301(url, `/services/${service}`)
+    }
+    return notFound()
+  }
+
+  // Incomplete or malformed /sa paths (e.g. /sa, /sa/riyadh)
   return notFound()
 }
 

@@ -18,6 +18,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/siteConfig'
 import { Input } from '@/components/ui/Input'
 import { cn } from '@/lib/cn'
+import { ResponsivePicture } from '@/components/media/ResponsivePicture'
 
 const categoryIcons: Record<string, typeof Hammer> = {
   'construction-finishing': Hammer,
@@ -142,17 +143,19 @@ export function ServicesPage() {
       ) : null}
       {/* Full-bleed visual intro */}
       <section className="relative isolate overflow-hidden border-b border-line">
-        <img
+        <ResponsivePicture
           src={HERO_IMAGE}
           alt=""
           className="absolute inset-0 h-full w-full object-cover hero-shift"
-          aria-hidden
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-brand-dark/88 via-brand-dark/78 to-brand-dark/92" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgb(166_123_75_/_0.18),_transparent_55%)]" />
 
         <div className="container-page relative pt-28 pb-24 sm:pt-32 sm:pb-28">
-          <p className="reveal text-[11px] font-bold tracking-[0.22em] text-sand uppercase">
+          <p className="reveal text-[11px] font-bold tracking-normal text-sand uppercase">
             {t('دليل المهن', 'Trades directory')}
           </p>
           <h1 className="reveal reveal-delay-1 mt-3 max-w-2xl text-[2rem] font-extrabold leading-[1.15] text-white sm:text-5xl">
@@ -233,10 +236,13 @@ export function ServicesPage() {
                                   onMouseEnter={() => setActiveSuggest(i)}
                                   onClick={() => pickSuggestion(s.slug, s.nameAr)}
                                 >
-                                  <img
+                                  <ResponsivePicture
                                     src={s.image}
                                     alt=""
+                                    width={36}
+                                    height={36}
                                     className="size-9 shrink-0 rounded-lg object-cover"
+                                    sizes="36px"
                                   />
                                   <span className="min-w-0 flex-1">
                                     <span className="block truncate text-sm font-extrabold text-ink">
@@ -262,7 +268,7 @@ export function ServicesPage() {
             </div>
 
             <div className="relative p-3 sm:p-4">
-              <p className="mb-2.5 text-[11px] font-extrabold tracking-[0.14em] text-muted">
+              <p className="mb-2.5 text-[11px] font-extrabold tracking-normal text-muted">
                 {t('التصنيفات', 'Categories')}
               </p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
@@ -387,11 +393,11 @@ export function ServicesPage() {
                       to={`/services/${service.slug}`}
                       className="relative block overflow-hidden"
                     >
-                      <img
+                      <ResponsivePicture
                         src={service.image}
                         alt={service.nameAr}
                         className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                        loading="lazy"
+                        sizes="(max-width: 768px) 100vw, 360px"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
 

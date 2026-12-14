@@ -885,12 +885,19 @@ const byKey = new Map(
   saUniquePages.map((p) => [key(p.regionSlug, p.citySlug, p.serviceSlug), p]),
 )
 
+const byCityService = new Map(
+  saUniquePages.map((p) => [`${p.citySlug}/${p.serviceSlug}`, p]),
+)
+
 export function getSaUniqueContent(
   regionSlug: string,
   citySlug: string,
   serviceSlug: string,
 ): SaUniquePage | undefined {
-  return byKey.get(key(regionSlug, citySlug, serviceSlug))
+  return (
+    byKey.get(key(regionSlug, citySlug, serviceSlug)) ||
+    byCityService.get(`${citySlug}/${serviceSlug}`)
+  )
 }
 
 export function isSaIndexable(

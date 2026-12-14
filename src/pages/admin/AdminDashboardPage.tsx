@@ -94,7 +94,7 @@ export function AdminDashboardPage() {
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-line bg-gradient-to-l from-brand to-brand-dark p-5 text-white shadow-[var(--shadow-soft)] sm:p-6">
-        <p className="text-[11px] font-bold tracking-wide text-sand uppercase">بيانات الموقع</p>
+        <p className="text-[11px] font-bold tracking-normal text-sand">بيانات الموقع</p>
         <h2 className="mt-1 text-lg font-extrabold">{settings.siteNameAr}</h2>
         <p className="mt-1 max-w-lg text-sm text-white/75">{settings.taglineAr}</p>
         <div className="mt-3 flex flex-wrap gap-3 text-xs font-bold text-sand">

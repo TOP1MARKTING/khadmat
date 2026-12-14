@@ -58,7 +58,7 @@ export default function handler(req, res) {
   const saUnique = loadSaUnique()
   const uniqueKeys = new Set(
     (saUnique.pages || []).map(
-      (p) => `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`,
+      (p) => `/sa/${p.citySlug}/${p.serviceSlug}`,
     ),
   )
   const isLocalMatrix = path === '/sa' || path.startsWith('/sa/')

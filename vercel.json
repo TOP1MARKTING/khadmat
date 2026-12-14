@@ -34,6 +34,24 @@
           "value": "noindex, nofollow, noarchive"
         }
       ]
+    },
+    {
+      "source": "/assets/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -90,6 +108,14 @@
       "destination": "/blog/تخزين-الأثاث-في-السعودية-متى-وكيف-تختار-المكان/index.html"
     },
     {
+      "source": "/blog/تركيب-بلاط-وسيراميك-في-بريدة",
+      "destination": "/blog/تركيب-بلاط-وسيراميك-في-بريدة/index.html"
+    },
+    {
+      "source": "/blog/تسريب-المياه-في-المنزل-كيف-تكشفه-في-السعودية",
+      "destination": "/blog/تسريب-المياه-في-المنزل-كيف-تكشفه-في-السعودية/index.html"
+    },
+    {
       "source": "/blog/تسليك-مجاري-وسباكة-في-بريدة",
       "destination": "/blog/تسليك-مجاري-وسباكة-في-بريدة/index.html"
     },
@@ -102,12 +128,24 @@
       "destination": "/blog/تكلفة-تشطيب-الشقة-في-السعودية/index.html"
     },
     {
+      "source": "/blog/تكييف-وتبريد-في-بريدة",
+      "destination": "/blog/تكييف-وتبريد-في-بريدة/index.html"
+    },
+    {
       "source": "/blog/تنظيف-المكيفات-قبل-الصيف-في-السعودية",
       "destination": "/blog/تنظيف-المكيفات-قبل-الصيف-في-السعودية/index.html"
     },
     {
+      "source": "/blog/تنظيف-خزانات-المياه-في-بريدة",
+      "destination": "/blog/تنظيف-خزانات-المياه-في-بريدة/index.html"
+    },
+    {
       "source": "/blog/دهانات-وديكورات-في-بريدة",
       "destination": "/blog/دهانات-وديكورات-في-بريدة/index.html"
+    },
+    {
+      "source": "/blog/عزل-أسطح-في-بريدة",
+      "destination": "/blog/عزل-أسطح-في-بريدة/index.html"
     },
     {
       "source": "/blog/عزل-الأسطح-المائي-والحراري-في-السعودية",
@@ -116,6 +154,10 @@
     {
       "source": "/blog/عوامل-تكلفة-نقل-الأثاث-في-السعودية",
       "destination": "/blog/عوامل-تكلفة-نقل-الأثاث-في-السعودية/index.html"
+    },
+    {
+      "source": "/blog/فك-وتركيب-أثاث-في-بريدة",
+      "destination": "/blog/فك-وتركيب-أثاث-في-بريدة/index.html"
     },
     {
       "source": "/blog/كل-كم-شهر-تنظف-خزانات-المياه-في-السعودية",

@@ -324,7 +324,7 @@ export function ModernSelect({
                 groups.map(([group, items]) => (
                   <div key={group || 'all'} className="mb-1.5 last:mb-0">
                     {group ? (
-                      <p className="sticky top-0 z-10 mx-1 mb-1 rounded-md bg-surface/95 px-2.5 py-1.5 text-[11px] font-extrabold tracking-wide text-accent backdrop-blur-sm">
+                      <p className="sticky top-0 z-10 mx-1 mb-1 rounded-md bg-surface/95 px-2.5 py-1.5 text-[11px] font-extrabold tracking-normal text-accent backdrop-blur-sm">
                         {group}
                       </p>
                     ) : null}

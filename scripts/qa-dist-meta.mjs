@@ -13,7 +13,7 @@ const routes = [
   '/services/plumbing',
   '/services/general-contracting',
   '/services/office-cleaning',
-  '/sa/riyadh/riyadh/plumbing',
+  '/sa/riyadh/plumbing',
 ]
 
 function fileFor(route) {

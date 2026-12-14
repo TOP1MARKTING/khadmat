@@ -20,7 +20,12 @@ assert.equal(services.length, 27, 'expected 27 services')
 assert.equal((sitemap.match(/\/services\//g) || []).length, 27, 'sitemap services')
 assert.equal((sitemap.match(/\/locations\//g) || []).length, 24, 'sitemap cities')
 assert.ok(sitemap.includes('<lastmod>'), 'sitemap lastmod')
-assert.ok(!sitemap.includes('/sa/'), 'sitemap must not list /sa')
+assert.equal((sitemap.match(/\/sa\//g) || []).length, 43, 'sitemap /sa urls')
+assert.ok(
+  !/\/sa\/[^/<]+\/[^/<]+\/[^/<]+/.test(sitemap),
+  'sitemap must not list legacy 3-segment /sa URLs',
+)
+assert.ok(sitemap.includes('/sa/riyadh/painting'), 'sitemap canonical /sa/riyadh/painting')
 
 function pick(html, re) {
   return html.match(re)?.[1]?.trim() || null
@@ -61,8 +66,12 @@ assert.equal(home.h1Count, 1, `home h1 ${home.h1Count}`)
 const riyadh = inspect('locations/riyadh/index.html')
 assert.ok(riyadh.bytes > 3000, `riyadh bytes ${riyadh.bytes}`)
 
-const sa = inspect('sa/riyadh/riyadh/painting/index.html')
-assert.equal(sa.robots, 'noindex,follow')
+const sa = inspect('sa/riyadh/painting/index.html')
+assert.equal(sa.robots, 'index,follow')
+assert.ok(
+  (sa.canonical || '').includes('/sa/riyadh/painting'),
+  `sa canonical ${sa.canonical}`,
+)
 
 const blog = inspect('blog/index.html')
 assert.equal(blog.robots, 'index,follow')

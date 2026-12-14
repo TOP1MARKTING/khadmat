@@ -2,11 +2,11 @@
   "urls": [
     {
       "path": "/",
-      "lastmod": "2026-12-09"
+      "lastmod": "2026-12-12"
     },
     {
       "path": "/services",
-      "lastmod": "2026-12-09"
+      "lastmod": "2026-12-07"
     },
     {
       "path": "/locations",
@@ -22,7 +22,7 @@
     },
     {
       "path": "/blog",
-      "lastmod": "2026-12-08"
+      "lastmod": "2026-12-12"
     },
     {
       "path": "/privacy",
@@ -237,6 +237,30 @@
       "lastmod": "2026-12-07"
     },
     {
+      "path": "/blog/تركيب-بلاط-وسيراميك-في-بريدة",
+      "lastmod": "2026-12-12"
+    },
+    {
+      "path": "/blog/فك-وتركيب-أثاث-في-بريدة",
+      "lastmod": "2026-12-12"
+    },
+    {
+      "path": "/blog/تنظيف-خزانات-المياه-في-بريدة",
+      "lastmod": "2026-12-12"
+    },
+    {
+      "path": "/blog/تسريب-المياه-في-المنزل-كيف-تكشفه-في-السعودية",
+      "lastmod": "2026-12-09"
+    },
+    {
+      "path": "/blog/عزل-أسطح-في-بريدة",
+      "lastmod": "2026-12-09"
+    },
+    {
+      "path": "/blog/تكييف-وتبريد-في-بريدة",
+      "lastmod": "2026-12-09"
+    },
+    {
       "path": "/blog/مكافحة-حشرات-في-بريدة",
       "lastmod": "2026-12-08"
     },
@@ -333,176 +357,176 @@
       "lastmod": "2026-12-01"
     },
     {
-      "path": "/sa/riyadh/riyadh/plumbing",
-      "lastmod": "2026-12-06"
+      "path": "/sa/riyadh/plumbing",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/riyadh/riyadh/painting",
-      "lastmod": "2026-12-07"
+      "path": "/sa/riyadh/painting",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/riyadh/riyadh/air-conditioning",
-      "lastmod": "2026-12-07"
+      "path": "/sa/riyadh/air-conditioning",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/riyadh/riyadh/home-cleaning",
-      "lastmod": "2026-12-07"
+      "path": "/sa/riyadh/home-cleaning",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/riyadh/riyadh/furniture-moving",
-      "lastmod": "2026-12-07"
+      "path": "/sa/riyadh/furniture-moving",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/riyadh/riyadh/apartment-finishing",
-      "lastmod": "2026-12-07"
+      "path": "/sa/riyadh/apartment-finishing",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/riyadh/riyadh/general-contracting",
-      "lastmod": "2026-12-07"
+      "path": "/sa/riyadh/general-contracting",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/riyadh/riyadh/pest-control",
-      "lastmod": "2026-12-07"
+      "path": "/sa/riyadh/pest-control",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/jeddah/plumbing",
-      "lastmod": "2026-12-07"
+      "path": "/sa/jeddah/plumbing",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/jeddah/painting",
-      "lastmod": "2026-12-07"
+      "path": "/sa/jeddah/painting",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/jeddah/air-conditioning",
-      "lastmod": "2026-12-07"
+      "path": "/sa/jeddah/air-conditioning",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/jeddah/home-cleaning",
-      "lastmod": "2026-12-07"
+      "path": "/sa/jeddah/home-cleaning",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/jeddah/furniture-moving",
-      "lastmod": "2026-12-07"
+      "path": "/sa/jeddah/furniture-moving",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/jeddah/apartment-finishing",
-      "lastmod": "2026-12-07"
+      "path": "/sa/jeddah/apartment-finishing",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/jeddah/general-contracting",
-      "lastmod": "2026-12-07"
+      "path": "/sa/jeddah/general-contracting",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/jeddah/pest-control",
-      "lastmod": "2026-12-07"
+      "path": "/sa/jeddah/pest-control",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/makkah/plumbing",
-      "lastmod": "2026-12-07"
+      "path": "/sa/makkah/plumbing",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/makkah/painting",
-      "lastmod": "2026-12-07"
+      "path": "/sa/makkah/painting",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/makkah/air-conditioning",
-      "lastmod": "2026-12-07"
+      "path": "/sa/makkah/air-conditioning",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/makkah/home-cleaning",
-      "lastmod": "2026-12-07"
+      "path": "/sa/makkah/home-cleaning",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/makkah/furniture-moving",
-      "lastmod": "2026-12-07"
+      "path": "/sa/makkah/furniture-moving",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/makkah/apartment-finishing",
-      "lastmod": "2026-12-07"
+      "path": "/sa/makkah/apartment-finishing",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/makkah/general-contracting",
-      "lastmod": "2026-12-07"
+      "path": "/sa/makkah/general-contracting",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/makkah/pest-control",
-      "lastmod": "2026-12-07"
+      "path": "/sa/makkah/pest-control",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/madinah/madinah/plumbing",
-      "lastmod": "2026-12-07"
+      "path": "/sa/madinah/plumbing",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/madinah/madinah/painting",
-      "lastmod": "2026-12-07"
+      "path": "/sa/madinah/painting",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/madinah/madinah/air-conditioning",
-      "lastmod": "2026-12-07"
+      "path": "/sa/madinah/air-conditioning",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/madinah/madinah/home-cleaning",
-      "lastmod": "2026-12-07"
+      "path": "/sa/madinah/home-cleaning",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/madinah/madinah/furniture-moving",
-      "lastmod": "2026-12-07"
+      "path": "/sa/madinah/furniture-moving",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/madinah/madinah/apartment-finishing",
-      "lastmod": "2026-12-07"
+      "path": "/sa/madinah/apartment-finishing",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/madinah/madinah/general-contracting",
-      "lastmod": "2026-12-07"
+      "path": "/sa/madinah/general-contracting",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/madinah/madinah/pest-control",
-      "lastmod": "2026-12-07"
+      "path": "/sa/madinah/pest-control",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/eastern/dammam/plumbing",
-      "lastmod": "2026-12-07"
+      "path": "/sa/dammam/plumbing",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/eastern/dammam/painting",
-      "lastmod": "2026-12-07"
+      "path": "/sa/dammam/painting",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/eastern/dammam/air-conditioning",
-      "lastmod": "2026-12-06"
+      "path": "/sa/dammam/air-conditioning",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/eastern/dammam/home-cleaning",
-      "lastmod": "2026-12-07"
+      "path": "/sa/dammam/home-cleaning",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/eastern/dammam/furniture-moving",
-      "lastmod": "2026-12-07"
+      "path": "/sa/dammam/furniture-moving",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/eastern/dammam/apartment-finishing",
-      "lastmod": "2026-12-07"
+      "path": "/sa/dammam/apartment-finishing",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/eastern/dammam/general-contracting",
-      "lastmod": "2026-12-07"
+      "path": "/sa/dammam/general-contracting",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/eastern/dammam/pest-control",
-      "lastmod": "2026-12-07"
+      "path": "/sa/dammam/pest-control",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/eastern/dhahran/water-tank-cleaning",
-      "lastmod": "2026-12-06"
+      "path": "/sa/dhahran/water-tank-cleaning",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/al-baha/al-baha/pest-control",
-      "lastmod": "2026-12-06"
+      "path": "/sa/al-baha/pest-control",
+      "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/jeddah/water-tank-cleaning",
-      "lastmod": "2026-12-06"
+      "path": "/sa/jeddah/water-tank-cleaning",
+      "lastmod": "2026-12-08"
     }
   ]
 }

@@ -25,7 +25,7 @@ export function CompanySpotlight({
 
   return (
     <aside className="mt-10 overflow-hidden rounded-2xl border border-line bg-cream/70 p-5 sm:p-6">
-      <p className="text-[11px] font-bold tracking-wide text-brand uppercase">
+      <p className="text-[11px] font-bold tracking-normal text-brand uppercase">
         {t('شركة مذكورة في المقال', 'Featured company')}
       </p>
       <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start">
@@ -34,6 +34,8 @@ export function CompanySpotlight({
             <img
               src={companyLogo}
               alt={companyName}
+              width={64}
+              height={64}
               className="size-full object-contain p-2"
             />
           ) : (

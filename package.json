@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/sync-articles.mjs && node scripts/generate-sitemap.mjs && node scripts/qa-seo-catalog-coverage.mjs && tsc --noEmit && vite build && node scripts/prerender-meta.mjs",
+    "build": "node scripts/optimize-images.mjs && node scripts/sync-articles.mjs && node scripts/generate-sitemap.mjs && node scripts/qa-seo-catalog-coverage.mjs && tsc --noEmit && vite build && node scripts/prerender-meta.mjs",
     "sitemap": "node scripts/sync-articles.mjs && node scripts/generate-sitemap.mjs",
     "sync:articles": "node scripts/sync-articles.mjs",
     "audit:sitemap": "node scripts/audit-sitemap-services.mjs",
@@ -32,6 +32,7 @@
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.2",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.1.18",
     "typescript": "~5.9.3",
     "vite": "^7.3.0"

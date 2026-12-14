@@ -8,9 +8,15 @@ export { SITE, DEFAULT_IMAGE }
 
 export function absoluteUrl(path = '/') {
   if (!path) return `${SITE}/`
-  if (/^https?:\/\//i.test(path)) return path
+  if (/^https?:\/\//i.test(path)) {
+    try {
+      return sitemapLoc(new URL(path).pathname)
+    } catch {
+      return path
+    }
+  }
   const normalized = path.startsWith('/') ? path : `/${path}`
-  return `${SITE}${normalized === '/' ? '/' : normalized}`
+  return sitemapLoc(normalized)
 }
 
 export function absoluteImage(src) {
@@ -193,13 +199,21 @@ export function extractSaUnique(src) {
   return out
 }
 
-/** Percent-encode path for sitemap loc (Arabic-safe). */
+function decodeSeg(seg) {
+  try {
+    return decodeURIComponent(seg)
+  } catch {
+    return seg
+  }
+}
+
+/** Percent-encode path for sitemap loc (Arabic-safe). Same form as canonicals. */
 export function sitemapLoc(path) {
   if (!path || path === '/') return `${SITE}/`
   const normalized = path.startsWith('/') ? path : `/${path}`
   const encoded = normalized
     .split('/')
-    .map((seg, i) => (i === 0 ? '' : encodeURIComponent(seg)))
+    .map((seg, i) => (i === 0 ? '' : encodeURIComponent(decodeSeg(seg))))
     .join('/')
   return `${SITE}${encoded}`
 }
@@ -362,7 +376,7 @@ export function buildSeoCatalog({ services, cities, articles, saPages = [] }) {
 
   for (const p of saPages) {
     if (!p?.regionSlug || !p?.citySlug || !p?.serviceSlug) continue
-    const path = `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`
+    const path = `/sa/${p.citySlug}/${p.serviceSlug}`
     pages[path] = {
       path,
       title: saSeoTitle(p),

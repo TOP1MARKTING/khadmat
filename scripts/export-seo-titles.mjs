@@ -26,7 +26,7 @@ if (existsSync(saPath)) {
   saPages = JSON.parse(readFileSync(saPath, 'utf8')).pages || []
 }
 const saByPath = new Map(
-  saPages.map((p) => [`/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`, p]),
+  saPages.map((p) => [`/sa/${p.citySlug}/${p.serviceSlug}`, p]),
 )
 
 const rows = []

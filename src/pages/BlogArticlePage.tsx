@@ -9,6 +9,7 @@ import { CompanySpotlight } from '@/components/blog/CompanySpotlight'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/siteConfig'
 import { NotFoundPage } from './NotFoundPage'
+import { ResponsivePicture } from '@/components/media/ResponsivePicture'
 
 function stripBrand(title: string) {
   return title
@@ -130,14 +131,15 @@ export function BlogArticlePage() {
 
         {coverIsHosted ? (
           <div className="mt-8 overflow-hidden rounded-md border border-line">
-            <img
+            <ResponsivePicture
               src={article.image}
               alt={article.imageAltAr || article.titleAr}
               width={1200}
               height={675}
               fetchPriority="high"
-              decoding="async"
+              loading="eager"
               className="aspect-[16/9] w-full object-cover"
+              sizes="100vw"
             />
           </div>
         ) : null}

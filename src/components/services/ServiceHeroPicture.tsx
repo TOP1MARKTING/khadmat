@@ -1,4 +1,5 @@
-import { getServiceHeroLcpSources } from '@/lib/serviceHeroLcp'
+import { imageDims } from '@/lib/responsiveImage'
+import { ResponsivePicture } from '@/components/media/ResponsivePicture'
 
 type Props = {
   src: string
@@ -17,31 +18,17 @@ export function ServiceHeroPicture({
   className,
   fetchPriority = 'high',
 }: Props) {
-  const lcp = getServiceHeroLcpSources(src)
-  const isAbsoluteCover = Boolean(className?.includes('absolute'))
-  const imgClassName = isAbsoluteCover ? 'size-full object-cover' : className
-
-  const img = (
-    <img
-      src={lcp?.jpg ?? src}
-      alt={alt}
-      width={width}
-      height={height}
-      fetchPriority={fetchPriority}
-      decoding="async"
-      className={imgClassName}
-    />
-  )
-
-  if (!lcp) return img
-
+  const dims = imageDims(src, { width, height })
   return (
-    <picture
-      className={isAbsoluteCover ? 'absolute inset-0 size-full' : className}
-    >
-      <source srcSet={lcp.avif} type="image/avif" />
-      <source srcSet={lcp.webp} type="image/webp" />
-      {img}
-    </picture>
+    <ResponsivePicture
+      src={src}
+      alt={alt}
+      width={dims.width || width}
+      height={dims.height || height}
+      className={className}
+      sizes="(max-width: 768px) 100vw, 960px"
+      loading="eager"
+      fetchPriority={fetchPriority}
+    />
   )
 }

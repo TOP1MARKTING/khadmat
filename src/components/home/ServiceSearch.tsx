@@ -68,7 +68,7 @@ export function ServiceSearch({
         className="rounded-[1.35rem] border border-line/90 bg-gradient-to-b from-cream to-surface p-3 shadow-[var(--shadow-soft)]"
       >
         <div className="mb-2.5 flex flex-col items-center gap-1.5 text-center">
-          <p className="text-[11px] font-extrabold tracking-wide text-accent">
+          <p className="text-[11px] font-extrabold tracking-normal text-accent">
             {t('اختَر المهنة', 'Choose a trade')}
           </p>
           <span className="rounded-full bg-brand/8 px-2.5 py-0.5 text-[10px] font-bold text-brand">
@@ -122,8 +122,8 @@ export function ServiceSearch({
       <p
         className={
           isHero
-            ? 'mb-1.5 text-[10px] font-bold tracking-wide text-accent-soft sm:mb-3 sm:text-xs sm:text-accent'
-            : 'mb-2.5 text-xs font-bold tracking-wide text-accent sm:mb-3'
+            ? 'mb-1.5 text-[10px] font-bold tracking-normal text-accent-soft sm:mb-3 sm:text-xs sm:text-accent'
+            : 'mb-2.5 text-xs font-bold tracking-normal text-accent sm:mb-3'
         }
       >
         {t('دور على الشغل اللي محتاجه', 'Find the trade you need')}

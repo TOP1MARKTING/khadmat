@@ -5,6 +5,7 @@ import { AdminAuthProvider } from '@/context/AdminAuthContext'
 import { SiteSettingsProvider } from '@/context/SiteSettingsContext'
 import { CmsProvider } from '@/context/CmsContext'
 import { Layout } from '@/components/layout/Layout'
+import { AnalyticsTracker } from '@/components/seo/AnalyticsTracker'
 import { AdminLayout } from '@/components/admin/AdminLayout'
 import { RequireAdmin } from '@/components/admin/RequireAdmin'
 const HomePage = lazy(() =>
@@ -18,6 +19,9 @@ const ServiceDetailPage = lazy(() =>
 )
 const ServiceLocationPage = lazy(() =>
   import('@/pages/ServiceLocationPage').then((m) => ({ default: m.ServiceLocationPage })),
+)
+const SaLegacyRedirect = lazy(() =>
+  import('@/pages/SaLegacyRedirect').then((m) => ({ default: m.SaLegacyRedirect })),
 )
 const CityPage = lazy(() =>
   import('@/pages/CityPage').then((m) => ({ default: m.CityPage })),
@@ -93,6 +97,7 @@ export default function App() {
   return (
     <LanguageProvider>
       <BrowserRouter>
+        <AnalyticsTracker />
         <SiteSettingsProvider>
           <CmsProvider>
             <AdminAuthProvider>
@@ -130,6 +135,10 @@ export default function App() {
                     <Route path="services/:serviceSlug" element={<ServiceDetailPage />} />
                     <Route
                       path="sa/:regionSlug/:citySlug/:serviceSlug"
+                      element={<SaLegacyRedirect />}
+                    />
+                    <Route
+                      path="sa/:citySlug/:serviceSlug"
                       element={<ServiceLocationPage />}
                     />
                     <Route path="locations" element={<LocationsPage />} />

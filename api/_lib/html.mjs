@@ -6,11 +6,36 @@ export { escapeText, articleBodyHtml }
 export const SITE = 'https://www.saedniksa.com'
 export const DEFAULT_IMAGE = `${SITE}/images/hero/hero-11-contracting-desktop.jpg`
 
+function decodeSeg(seg) {
+  try {
+    return decodeURIComponent(seg)
+  } catch {
+    return seg
+  }
+}
+
+/** Percent-encoded absolute URL — same form as sitemap <loc>. */
 export function absoluteUrl(path = '/') {
   if (!path) return `${SITE}/`
-  if (/^https?:\/\//i.test(path)) return path
+  if (/^https?:\/\//i.test(path)) {
+    try {
+      const u = new URL(path)
+      const encoded = u.pathname
+        .split('/')
+        .map((seg, i) => (i === 0 ? '' : encodeURIComponent(decodeSeg(seg))))
+        .join('/')
+      return `${u.origin}${encoded || '/'}${u.search}${u.hash}`
+    } catch {
+      return path
+    }
+  }
   const normalized = path.startsWith('/') ? path : `/${path}`
-  return `${SITE}${normalized === '/' ? '/' : normalized}`
+  if (normalized === '/') return `${SITE}/`
+  const encoded = normalized
+    .split('/')
+    .map((seg, i) => (i === 0 ? '' : encodeURIComponent(decodeSeg(seg))))
+    .join('/')
+  return `${SITE}${encoded}`
 }
 
 /** Preview / alternate hosts must not compete with www in Google. */

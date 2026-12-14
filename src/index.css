@@ -13,15 +13,95 @@
   --color-line: #ddd7cb;
   --color-muted: #5a5e59;
   --color-muted-soft: #858985;
-  --font-sans: "Tajawal", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-  --font-display: "Tajawal", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Tajawal", "Segoe UI", Tahoma, sans-serif;
   --shadow-soft: 0 1px 0 rgb(23 25 22 / 0.04), 0 10px 28px rgb(23 25 22 / 0.06);
   --shadow-lift: 0 14px 36px rgb(23 25 22 / 0.12);
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/tajawal-400-arabic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/tajawal-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/tajawal-500-arabic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/tajawal-500-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/tajawal-700-arabic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/tajawal-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/tajawal-800-arabic.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+  font-family: "Tajawal";
+  src: url("/fonts/tajawal-800-latin.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Arabic joining breaks with any non-zero letter-spacing. */
+  html[dir='rtl'],
+  html[dir='rtl'] *,
+  html[lang='ar'],
+  html[lang='ar'] * {
+    letter-spacing: 0 !important;
   }
 
   body {
@@ -57,17 +137,33 @@
   }
 
   .eyebrow {
-    @apply text-[11px] font-bold tracking-[0.2em] text-accent uppercase;
+    @apply text-[11px] font-bold tracking-normal text-accent;
   }
 
   .heading-display {
     font-family: var(--font-display);
-    @apply text-4xl font-extrabold leading-[1.12] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem];
+    @apply text-4xl font-extrabold leading-[1.12] tracking-normal text-ink sm:text-5xl lg:text-[3.4rem];
   }
 
   .heading-section {
     font-family: var(--font-display);
-    @apply text-[1.35rem] font-extrabold leading-snug tracking-tight text-ink sm:text-[1.85rem];
+    @apply text-[1.35rem] font-extrabold leading-snug tracking-normal text-ink sm:text-[1.85rem];
+  }
+
+  .hero-copy-scrim {
+    background: linear-gradient(
+      to left,
+      rgba(8, 10, 8, 0.92) 0%,
+      rgba(8, 10, 8, 0.84) 48%,
+      rgba(8, 10, 8, 0.62) 78%,
+      rgba(8, 10, 8, 0.28) 100%
+    );
+  }
+
+  .hero-h1 {
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.85),
+      0 8px 28px rgba(0, 0, 0, 0.65);
   }
 
   .body-lead {

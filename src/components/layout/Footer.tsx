@@ -30,7 +30,7 @@ export function Footer() {
             size="lg"
             className="size-20 rounded-full bg-brand object-cover ring-2 ring-white/20 sm:size-24"
           />
-          <span className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
+          <span className="text-lg font-extrabold tracking-normal text-white sm:text-xl">
             {lang === 'ar' ? settings.siteNameAr : settings.siteNameEn}
           </span>
         </Link>
@@ -96,7 +96,7 @@ export function Footer() {
             <span className="text-[11px] font-bold text-[#5b6b82]">
               {t('تنفيذ', 'Built by')}
             </span>
-            <span className="text-[12px] font-extrabold tracking-tight text-[#0b1f3a]">
+            <span className="text-[12px] font-extrabold tracking-normal text-[#0b1f3a]">
               Top<span className="text-[#f0a11a]">1</span>Markting
             </span>
             <ExternalLink className="size-3.5 shrink-0 text-[#94a3b8]" aria-hidden />

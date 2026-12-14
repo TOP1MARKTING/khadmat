@@ -12,6 +12,7 @@ import { ArticleCard } from '@/components/blog/ArticleCard'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/siteConfig'
 import { cn } from '@/lib/cn'
+import { ResponsivePicture } from '@/components/media/ResponsivePicture'
 
 export function BlogPage() {
   const { t, lang, isAr } = useLanguage()
@@ -257,11 +258,11 @@ export function BlogPage() {
                         className="group overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-soft)] transition-transform hover:-translate-y-0.5"
                       >
                         <div className="relative aspect-[16/10] overflow-hidden">
-                          <img
+                          <ResponsivePicture
                             src={service.image}
                             alt={lang === 'ar' ? service.nameAr : service.nameEn}
                             className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                            loading="lazy"
+                            sizes="(max-width: 640px) 100vw, 320px"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-transparent" />
                           <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 p-3.5 text-white">

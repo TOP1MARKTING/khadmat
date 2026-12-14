@@ -1,0 +1,610 @@
+{
+  "/images/services/air-conditioning.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/services/apartment-finishing.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/services/appliance-repair.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/services/commercial-maintenance.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/electrical.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/facility-management.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/furniture-assembly.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/furniture-moving.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/general-contracting-01-planning.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/services/general-contracting-02-coordination.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/services/general-contracting-03-handover.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/services/general-contracting.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/services/gypsum-board.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/home-cleaning.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/services/landscaping.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/leak-detection.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/services/office-cleaning.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/office-relocation.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/packing.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/painting.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/services/pest-control.jpg": {
+    "width": 1024,
+    "height": 614
+  },
+  "/images/services/plumbing.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/post-construction-cleaning.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/renovation.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/services/storage.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/upholstery-cleaning.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/services/water-tank-cleaning.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/services/waterproofing.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/hero/hero-01-plumbing-desktop.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/hero/hero-01-plumbing.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/hero/hero-02-finishing-desktop.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-02-finishing.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-02-painting.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-03-tiling-desktop.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-03-tiling.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-04-waterproofing-desktop.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-04-waterproofing.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-05-electrical-desktop.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-05-electrical.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-05-gypsum.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-06-ac-desktop.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/hero/hero-06-ac.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/hero/hero-06-marble.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-07-painting-desktop.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-07-painting.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-07-renovation.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/hero/hero-08-finishing.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-08-moving-desktop.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-08-moving.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-09-cleaning-desktop.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/hero/hero-09-cleaning.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/hero/hero-10-appliance.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-10-gypsum-desktop.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-10-gypsum.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-11-contracting-desktop.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/hero/hero-11-contracting.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/hero/hero-11-facility.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-12-electrical.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-12-marble-desktop.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-12-marble.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-13-landscaping-desktop.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-13-landscaping.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-14-leak-desktop.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/hero/hero-14-leak.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/hero/hero-14-storage.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-15-office-move.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-15-renovation-desktop.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/hero/hero-15-renovation.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/hero/hero-16-assembly.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-17-packing.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-18-moving.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-19-maintenance.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-20-window-clean.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-21-upholstery.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-22-office-clean.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/hero/hero-23-ac.jpg": {
+    "width": 1024,
+    "height": 575
+  },
+  "/images/hero/hero-home.webp": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/cities/abha.jpg": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/cities/buraydah.jpg": {
+    "width": 1920,
+    "height": 2827
+  },
+  "/images/cities/dammam.jpg": {
+    "width": 1920,
+    "height": 1440
+  },
+  "/images/cities/jeddah.jpg": {
+    "width": 1920,
+    "height": 1284
+  },
+  "/images/cities/khamis-mushait.jpg": {
+    "width": 1024,
+    "height": 768
+  },
+  "/images/cities/madinah.jpg": {
+    "width": 1920,
+    "height": 2885
+  },
+  "/images/cities/makkah.jpg": {
+    "width": 1920,
+    "height": 2478
+  },
+  "/images/cities/riyadh.jpg": {
+    "width": 1600,
+    "height": 1063
+  },
+  "/images/team/team-01-villas.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/team/team-02-apartment.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/team/team-03-truck.jpg": {
+    "width": 1024,
+    "height": 578
+  },
+  "/images/team/team-04-riyadh.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/team/team-05-corniche.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/team/team-06-electrical.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/team/team-07-balad.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/team/team-08-makkah.jpg": {
+    "width": 1024,
+    "height": 682
+  },
+  "/images/team/team-09-technician.jpg": {
+    "width": 1024,
+    "height": 578
+  },
+  "/images/team/team-trades-group.jpg": {
+    "width": 1024,
+    "height": 576
+  },
+  "/images/blog/أنواع-الجبس-بورد-والأسقف-المعلقة-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/أنواع-الجبس-بورد-والأسقف-المعلقة-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/أنواع-الجبس-بورد-والأسقف-المعلقة-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/اختيار-قدرة-المكيف-المناسبة-للغرفة-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/اختيار-قدرة-المكيف-المناسبة-للغرفة-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/اختيار-قدرة-المكيف-المناسبة-للغرفة-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/الرخام-أم-البورسلان-للمطبخ-والحمام-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/الرخام-أم-البورسلان-للمطبخ-والحمام-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/الرخام-أم-البورسلان-للمطبخ-والحمام-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/المكيف-لا-يبرد-اشهر-الاعطال-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/المكيف-لا-يبرد-اشهر-الاعطال-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/المكيف-لا-يبرد-اشهر-الاعطال-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/انواع-الحشرات-المنزلية-وطريقة-مكافحة-كل-نوع-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/انواع-الحشرات-المنزلية-وطريقة-مكافحة-كل-نوع-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/انواع-الحشرات-المنزلية-وطريقة-مكافحة-كل-نوع-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/تخزين-الأثاث-في-السعودية-متى-وكيف-تختار-المكان/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/تخزين-الأثاث-في-السعودية-متى-وكيف-تختار-المكان/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/تخزين-الأثاث-في-السعودية-متى-وكيف-تختار-المكان/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/تسليك-مجاري-وسباكة-في-بريدة/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/تسليك-مجاري-وسباكة-في-بريدة/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/تسليك-مجاري-وسباكة-في-بريدة/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/تغليف-الأثاث-والأجهزة-والأواني-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/تغليف-الأثاث-والأجهزة-والأواني-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/تغليف-الأثاث-والأجهزة-والأواني-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/تنظيف-المكيفات-قبل-الصيف-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/تنظيف-المكيفات-قبل-الصيف-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/تنظيف-المكيفات-قبل-الصيف-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/دهانات-وديكورات-في-بريدة/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/دهانات-وديكورات-في-بريدة/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/دهانات-وديكورات-في-بريدة/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/عزل-الأسطح-المائي-والحراري-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/عزل-الأسطح-المائي-والحراري-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/عزل-الأسطح-المائي-والحراري-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/عوامل-تكلفة-نقل-الأثاث-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/عوامل-تكلفة-نقل-الأثاث-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/عوامل-تكلفة-نقل-الأثاث-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/كل-كم-شهر-تنظف-خزانات-المياه-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/كل-كم-شهر-تنظف-خزانات-المياه-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/كل-كم-شهر-تنظف-خزانات-المياه-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/مكافحة-النمل-الابيض-العلامات-والمراحل-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/مكافحة-النمل-الابيض-العلامات-والمراحل-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/مكافحة-النمل-الابيض-العلامات-والمراحل-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/مكافحة-حشرات-في-بريدة/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/مكافحة-حشرات-في-بريدة/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/مكافحة-حشرات-في-بريدة/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/نظافة-ما-بعد-التشطيب-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/نظافة-ما-بعد-التشطيب-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/نظافة-ما-بعد-التشطيب-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/نقل-العفش-بدون-كسر-خطوات-النقل-في-السعودية/cover.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/نقل-العفش-بدون-كسر-خطوات-النقل-في-السعودية/inline-1.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/images/blog/نقل-العفش-بدون-كسر-خطوات-النقل-في-السعودية/inline-2.jpg": {
+    "width": 900,
+    "height": 600
+  },
+  "/logo-header.png": {
+    "width": 512,
+    "height": 512
+  },
+  "/logo-light.png": {
+    "width": 512,
+    "height": 512
+  },
+  "/logo-lockup-dark.png": {
+    "width": 632,
+    "height": 1362
+  },
+  "/logo-lockup-light.png": {
+    "width": 644,
+    "height": 1362
+  },
+  "/logo-lockup.png": {
+    "width": 154,
+    "height": 215
+  },
+  "/logo.png": {
+    "width": 512,
+    "height": 512
+  }
+}

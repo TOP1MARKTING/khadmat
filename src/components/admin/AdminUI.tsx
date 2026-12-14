@@ -29,7 +29,7 @@ export function AdminPageHeader({
       ) : null}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-[1.75rem]">{title}</h1>
+          <h1 className="text-2xl font-extrabold tracking-normal text-ink sm:text-[1.75rem]">{title}</h1>
           {description ? <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">{description}</p> : null}
         </div>
         {action ? <div className="shrink-0">{action}</div> : null}
@@ -102,8 +102,8 @@ export function AdminStatCard({
       >
         <Icon className="size-5" />
       </div>
-      <p className="text-[11px] font-bold tracking-wide text-muted uppercase">{label}</p>
-      <p className="mt-1 text-2xl font-extrabold tracking-tight text-ink">{value}</p>
+      <p className="text-[11px] font-bold tracking-normal text-muted">{label}</p>
+      <p className="mt-1 text-2xl font-extrabold tracking-normal text-ink">{value}</p>
       {hint ? <p className="mt-1 text-xs text-muted">{hint}</p> : null}
     </div>
   )

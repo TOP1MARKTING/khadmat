@@ -1,19 +1,42 @@
-/** Keep in sync with src/lib/serviceHeroLcp.ts */
-const LCP_VARIANT_PATHS = new Set(['/images/services/painting.jpg'])
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const HERO_INTRINSIC = {
-  '/images/services/painting.jpg': { width: 1024, height: 682 },
+/** Keep in sync with src/lib/serviceHeroLcp.ts */
+const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
+let DIMS = {}
+try {
+  const dimsPath = join(root, 'src/lib/generated/image-dims.json')
+  if (existsSync(dimsPath)) DIMS = JSON.parse(readFileSync(dimsPath, 'utf8'))
+} catch {
+  DIMS = {}
+}
+
+function rasterBase(imagePath) {
+  const path = String(imagePath || '').split('?')[0]
+  if (!/\.(jpe?g|png|webp)$/i.test(path)) return null
+  return { path, base: path.replace(/\.(jpe?g|png|webp)$/i, '') }
 }
 
 export function getServiceHeroLcpSources(imagePath) {
-  const path = String(imagePath || '').split('?')[0]
-  if (!LCP_VARIANT_PATHS.has(path)) return null
-  const base = path.replace(/\.jpg$/i, '')
-  const dims = HERO_INTRINSIC[path] ?? { width: 1200, height: 675 }
+  const parsed = rasterBase(imagePath)
+  if (!parsed) return null
+  const dims = DIMS[parsed.path] || { width: 1200, height: 675 }
+  const widths = [480, 768, 1200].filter((w) => w < dims.width)
+  const avifSet = [
+    ...widths.map((w) => `${parsed.base}-${w}.avif ${w}w`),
+    `${parsed.base}.avif ${dims.width}w`,
+  ].join(', ')
+  const webpSet = [
+    ...widths.map((w) => `${parsed.base}-${w}.webp ${w}w`),
+    `${parsed.base}.webp ${dims.width}w`,
+  ].join(', ')
   return {
-    jpg: path,
-    webp: `${base}.webp`,
-    avif: `${base}.avif`,
+    jpg: parsed.path,
+    webp: `${parsed.base}.webp`,
+    avif: `${parsed.base}.avif`,
+    avifSet,
+    webpSet,
     ...dims,
   }
 }
@@ -37,8 +60,8 @@ export function serviceHeroPictureHtml(
     return `<img src="${src}" alt="${alt}" width="${w}" height="${h}" fetchpriority="high" decoding="async"${imgClass} />`
   }
   return `<picture>
-  <source srcset="${esc(absoluteImage(v.avif))}" type="image/avif" />
-  <source srcset="${esc(absoluteImage(v.webp))}" type="image/webp" />
-  <img src="${esc(absoluteImage(v.jpg))}" alt="${alt}" width="${w}" height="${h}" fetchpriority="high" decoding="async" class="${className}" />
+  <source srcset="${esc(v.avifSet)}" type="image/avif" sizes="(max-width: 768px) 100vw, 960px" />
+  <source srcset="${esc(v.webpSet)}" type="image/webp" sizes="(max-width: 768px) 100vw, 960px" />
+  <img src="${esc(absoluteImage(v.jpg))}" alt="${alt}" width="${v.width || w}" height="${v.height || h}" fetchpriority="high" decoding="async" class="${className}" />
 </picture>`
 }

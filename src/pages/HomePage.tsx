@@ -33,6 +33,7 @@ import {
 } from '@/components/home/HeroBackground'
 import { ServiceSearch } from '@/components/home/ServiceSearch'
 import { ArticleCard } from '@/components/blog/ArticleCard'
+import { ResponsivePicture } from '@/components/media/ResponsivePicture'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { getServiceIcon } from '@/lib/serviceIcons'
 
@@ -98,7 +99,7 @@ export function HomePage() {
     const city = getCity(p.citySlug)
     return {
       ...p,
-      href: `/sa/${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`,
+      href: `/sa/${p.citySlug}/${p.serviceSlug}`,
       labelAr: `${service?.nameAr || p.serviceSlug} في ${city?.nameAr || p.citySlug}`,
       labelEn: `${service?.nameEn || p.serviceSlug} in ${city?.nameEn || p.citySlug}`,
     }
@@ -143,7 +144,7 @@ export function HomePage() {
       />
       {/* ===== Mobile first fold: photo + overlapping modern sheet ===== */}
       {!isDesktop ? (
-      <section className="flex h-svh flex-col overflow-hidden border-b border-line">
+      <section className="flex flex-col border-b border-line">
         <div className="relative shrink-0">
           <MobileWideHero
             className="aspect-[5/3] w-full"
@@ -152,12 +153,12 @@ export function HomePage() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface to-transparent" />
         </div>
 
-        <div className="relative z-10 -mt-5 flex min-h-0 flex-1 flex-col rounded-t-[1.75rem] bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-5 shadow-[0_-12px_40px_rgba(23,25,22,0.12)]">
-          <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center text-center">
-            <p className="text-[11px] font-extrabold tracking-[0.18em] text-accent">
+        <div className="relative z-10 -mt-5 flex flex-col rounded-t-[1.75rem] bg-surface px-4 pb-5 pt-5 shadow-[0_-12px_40px_rgba(23,25,22,0.12)]">
+          <div className="mx-auto flex w-full max-w-md flex-col items-center text-center">
+            <p className="text-[11px] font-extrabold tracking-normal text-accent">
               {t('ساعدني', 'SAEDNI')}
             </p>
-            <h1 className="mt-1.5 text-[1.45rem] font-extrabold leading-[1.25] tracking-tight text-ink">
+            <h1 className="mt-1.5 text-[1.45rem] font-extrabold leading-[1.25] tracking-normal text-ink">
               {t(
                 'تحتاج خدمة لمنزلك؟ ابدأ بفهمها قبل التنفيذ.',
                 'Need a home service? Understand it before you start.',
@@ -193,8 +194,8 @@ export function HomePage() {
         </div>
         <div className="relative flex h-full min-h-[560px] items-end lg:min-h-[640px]">
           <div className="container-page w-full pb-14 pt-10 lg:pb-16 lg:pt-14">
-            <div className="max-w-3xl text-white">
-              <p className="reveal mb-4 inline-flex max-w-full items-center gap-2 border border-accent/50 bg-accent/15 px-3 py-1.5 text-[11px] font-bold tracking-[0.14em] text-accent-soft uppercase">
+            <div className="hero-copy-scrim max-w-3xl rounded-lg p-5 text-white sm:p-6">
+              <p className="reveal mb-4 inline-flex max-w-full items-center gap-2 border border-accent/50 bg-accent/20 px-3 py-1.5 text-[11px] font-bold tracking-normal text-accent-soft">
                 <HardHat className="size-3.5 shrink-0" />
                 <span className="leading-snug">
                   {t(
@@ -203,7 +204,7 @@ export function HomePage() {
                   )}
                 </span>
               </p>
-              <h1 className="reveal reveal-delay-1 text-4xl font-extrabold leading-[1.12] drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)] lg:text-5xl">
+              <h1 className="hero-h1 reveal reveal-delay-1 text-4xl font-extrabold leading-[1.12] lg:text-5xl">
                 {t(
                   'تحتاج خدمة لمنزلك؟ ابدأ بفهمها قبل التنفيذ.',
                   'Need a home service? Understand it before you start.',
@@ -287,11 +288,11 @@ export function HomePage() {
                   className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[var(--shadow-lift)]"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-cream">
-                    <img
+                    <ResponsivePicture
                       src={cat.image}
                       alt={lang === 'ar' ? cat.nameAr : cat.nameEn}
                       className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                      loading="lazy"
+                      sizes="(max-width: 640px) 50vw, 280px"
                     />
                     <span className="absolute start-3 top-3 inline-flex size-10 items-center justify-center rounded-xl bg-white/95 text-brand shadow-soft backdrop-blur-sm">
                       <Icon className="size-4" />
@@ -338,7 +339,7 @@ export function HomePage() {
         <div className="container-page relative">
           <div className="mb-3 flex items-center gap-2 text-accent">
             <Wrench className="size-5" />
-            <p className="text-xs font-extrabold tracking-[0.16em]">
+            <p className="text-xs font-extrabold tracking-normal">
               {t('أدلة مختارة', 'Selected guides')}
             </p>
           </div>
@@ -363,17 +364,17 @@ export function HomePage() {
                   className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-cream/60 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-cream hover:shadow-[0_16px_40px_rgba(23,25,22,0.08)]"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden">
-                    <img
+                    <ResponsivePicture
                       src={service.image}
                       alt={lang === 'ar' ? service.nameAr : service.nameEn}
                       className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      loading="lazy"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/10 to-transparent" />
                     <span className="absolute start-3 top-3 inline-flex size-9 items-center justify-center rounded-xl bg-white/95 text-brand shadow-sm ring-1 ring-black/5">
                       <Icon className="size-5" />
                     </span>
-                    <span className="absolute end-3 top-3 rounded-lg bg-ink/70 px-2 py-1 text-[10px] font-extrabold tracking-wide text-white backdrop-blur-sm">
+                    <span className="absolute end-3 top-3 rounded-lg bg-ink/70 px-2 py-1 text-[10px] font-extrabold tracking-normal text-white backdrop-blur-sm">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                   </div>
@@ -461,7 +462,7 @@ export function HomePage() {
                 to={`/locations/${city.slug}`}
                 className="group relative overflow-hidden rounded-xl border-2 border-line"
               >
-                <img
+                <ResponsivePicture
                   src={city.image}
                   alt={lang === 'ar' ? city.nameAr : city.nameEn}
                   className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] sm:aspect-[5/6]"
@@ -498,7 +499,7 @@ export function HomePage() {
           <div>
             <div className="mb-3 flex items-center gap-2 text-brand">
               <Users className="size-5" />
-              <p className="text-xs font-bold tracking-wide uppercase">
+              <p className="text-xs font-bold tracking-normal uppercase">
                 {t('قبل التنفيذ', 'Before execution')}
               </p>
             </div>
@@ -525,7 +526,7 @@ export function HomePage() {
             </ul>
           </div>
           <div className="rounded-xl border-2 border-accent bg-accent-soft/45 p-5 sm:p-7">
-            <p className="text-xs font-bold tracking-wide text-brand uppercase">
+            <p className="text-xs font-bold tracking-normal text-brand">
               {t('ابدأ من هنا', 'Start here')}
             </p>
             <p className="mt-3 text-xl font-extrabold leading-snug text-ink">
@@ -560,7 +561,7 @@ export function HomePage() {
               <div className="min-w-0">
                 <div className="mb-3 flex items-center gap-2 text-accent">
                   <BookOpen className="size-5 shrink-0" />
-                  <p className="text-xs font-bold tracking-wide uppercase">
+                  <p className="text-xs font-bold tracking-normal">
                     {t('مقالات', 'Articles')}
                   </p>
                 </div>

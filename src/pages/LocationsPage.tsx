@@ -4,6 +4,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { cities } from '@/data/cities'
 import { SectionHeading } from '@/components/ui/SectionHeading'
+import { ResponsivePicture } from '@/components/media/ResponsivePicture'
 
 export function LocationsPage() {
   const { t, lang } = useLanguage()
@@ -58,11 +59,11 @@ export function LocationsPage() {
               to={`/locations/${city.slug}`}
               className="group relative overflow-hidden rounded-xl border-2 border-line"
             >
-              <img
+              <ResponsivePicture
                 src={city.image}
                 alt={lang === 'ar' ? city.nameAr : city.nameEn}
                 className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                loading="lazy"
+                sizes="(max-width: 640px) 50vw, 280px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 border-t-2 border-accent p-2.5 text-white sm:p-3.5">

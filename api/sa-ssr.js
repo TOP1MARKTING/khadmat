@@ -1,5 +1,5 @@
 /**
- * Request-time SSR for indexable /sa/{region}/{city}/{service} pages.
+ * Request-time SSR for indexable /sa/{city}/{service} pages.
  * Unique editorial copy + same-city /sa links + self-canonical + index,follow.
  * Price tables stay on /services/:slug only (avoid identical city×service tables).
  */
@@ -46,6 +46,7 @@ function loadSaUniqueMap(pages) {
   const map = new Map()
   for (const p of pages) {
     map.set(`${p.regionSlug}/${p.citySlug}/${p.serviceSlug}`, p)
+    map.set(`${p.citySlug}/${p.serviceSlug}`, p)
   }
   return map
 }
@@ -88,7 +89,7 @@ function renderSaRoot(page, relatedInCity) {
       : ''
   const relatedHtml = (relatedInCity || [])
     .map((p) => {
-      const href = `/sa/${escapeText(p.regionSlug)}/${escapeText(p.citySlug)}/${escapeText(p.serviceSlug)}`
+      const href = `/sa/${escapeText(p.citySlug)}/${escapeText(p.serviceSlug)}`
       const label = escapeText(p.serviceNameAr || p.serviceSlug)
       return `<li><a href="${href}">${label} في ${city}</a></li>`
     })
@@ -128,11 +129,11 @@ export default async function handler(req, res) {
     const regionSlug = String(url.searchParams.get('region') || '').trim()
     const citySlug = String(url.searchParams.get('city') || '').trim()
     const serviceSlug = String(url.searchParams.get('service') || '').trim()
-    const key = `${regionSlug}/${citySlug}/${serviceSlug}`
-
     const allPages = loadSaUniquePages()
     const map = loadSaUniqueMap(allPages)
-    const page = map.get(key)
+    const page =
+      map.get(`${citySlug}/${serviceSlug}`) ||
+      map.get(`${regionSlug}/${citySlug}/${serviceSlug}`)
     if (!page) {
       res.statusCode = 404
       res.setHeader('Content-Type', 'text/html; charset=utf-8')
@@ -142,7 +143,7 @@ export default async function handler(req, res) {
     }
 
     const relatedInCity = sameCityLinks(allPages, page, 8)
-    const path = `/sa/${regionSlug}/${citySlug}/${serviceSlug}`
+    const path = `/sa/${page.citySlug}/${page.serviceSlug}`
     const title = `دليل ${page.serviceNameAr || serviceSlug} في ${page.cityNameAr || citySlug} | ساعدني`
     const description = String(page.introAr || '').replace(/\s+/g, ' ').trim().slice(0, 155)
     const preview = isVercelPreviewHost(req)

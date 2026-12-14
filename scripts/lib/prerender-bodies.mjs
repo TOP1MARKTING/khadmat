@@ -88,9 +88,9 @@ export function siteChrome(inner, { path = '/' } = {}) {
 }
 
 function saHref(city, serviceSlug, indexableKeys) {
-  const key = `${city.regionSlug}/${city.slug}/${serviceSlug}`
+  const key = `${city.slug}/${serviceSlug}`
   if (indexableKeys && indexableKeys.has(key)) {
-    return `/sa/${city.regionSlug}/${city.slug}/${serviceSlug}`
+    return `/sa/${city.slug}/${serviceSlug}`
   }
   return `/services/${serviceSlug}`
 }
@@ -121,7 +121,7 @@ export function homeBody({ services, cities, articles, saLinks = [] }) {
     .slice(0, 8)
     .map(
       (p) =>
-        `<li><a href="/sa/${esc(p.regionSlug)}/${esc(p.citySlug)}/${esc(p.serviceSlug)}">${esc(p.serviceNameAr || p.serviceSlug)} في ${esc(p.cityNameAr || p.citySlug)}</a></li>`,
+        `<li><a href="/sa/${esc(p.citySlug)}/${esc(p.serviceSlug)}">${esc(p.serviceNameAr || p.serviceSlug)} في ${esc(p.cityNameAr || p.citySlug)}</a></li>`,
     )
     .join('')
   const articleLinks = articles
@@ -439,7 +439,7 @@ export function saLocationBody({ city, service, unique, relatedInCity = [] }) {
   const relatedHtml = (relatedInCity || [])
     .slice(0, 8)
     .map((p) => {
-      const href = `/sa/${esc(p.regionSlug)}/${esc(p.citySlug)}/${esc(p.serviceSlug)}`
+      const href = `/sa/${esc(p.citySlug)}/${esc(p.serviceSlug)}`
       const label = esc(p.serviceNameAr || p.serviceSlug)
       return `<li><a href="${href}">${label} في ${esc(city.nameAr)}</a></li>`
     })
@@ -470,7 +470,7 @@ export function saLocationBody({ city, service, unique, relatedInCity = [] }) {
   }
   <p class="mt-4"><a href="/services/${esc(service.slug)}">دليل ${esc(service.nameAr)} الكامل</a> · <a href="/locations/${esc(city.slug)}">خدمات في ${esc(city.nameAr)}</a> · <a href="/blog">المدونة</a></p>
 </div>`,
-    { path: `/sa/${city.regionSlug}/${city.slug}/${service.slug}` },
+    { path: `/sa/${city.slug}/${service.slug}` },
   )
 }
 
