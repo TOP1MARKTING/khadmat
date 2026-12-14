@@ -347,6 +347,8 @@ const rewriteExact = [...allowExact].filter(
   (p) => p !== '/' && p !== '/home' && !p.startsWith('/admin'),
 )
 const spaRewrites = [
+  // Hashed image URLs keep original files on disk: /images/<hash>/... → /images/...
+  { source: '/images/:hash([a-f0-9]{16})/:path*', destination: '/images/:path*' },
   { source: '/', destination: '/index.html' },
   ...rewriteExact
     .sort()
@@ -398,6 +400,16 @@ const vercelJson = {
     },
     {
       source: '/fonts/:path*',
+      headers: [
+        {
+          key: 'Cache-Control',
+          value: 'public, max-age=31536000, immutable',
+        },
+      ],
+    },
+    // Only hashed /images/<16-hex>/... URLs. Unhashed /images/hero|services|... stay revalidated.
+    {
+      source: '/images/:hash([a-f0-9]{16})/:path*',
       headers: [
         {
           key: 'Cache-Control',

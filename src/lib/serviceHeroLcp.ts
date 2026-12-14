@@ -1,4 +1,4 @@
-import { imageDims, variantPath } from '@/lib/responsiveImage'
+import { canonicalImagePath, imageDims, variantPath, versionImageUrl } from '@/lib/responsiveImage'
 
 export type ServiceHeroLcpSources = {
   jpg: string
@@ -11,13 +11,13 @@ export type ServiceHeroLcpSources = {
 export function getServiceHeroLcpSources(
   imagePath: string,
 ): ServiceHeroLcpSources | null {
-  const path = imagePath.split('?')[0]
+  const path = canonicalImagePath(imagePath)
   const webp = variantPath(path, 'webp')
   const avif = variantPath(path, 'avif')
   if (!webp || !avif) return null
   const dims = imageDims(path, { width: 1200, height: 675 })
   return {
-    jpg: path,
+    jpg: versionImageUrl(path),
     webp,
     avif,
     ...dims,

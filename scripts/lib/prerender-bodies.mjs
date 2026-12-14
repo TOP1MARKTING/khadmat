@@ -11,6 +11,7 @@ import {
 import {
   serviceHeroPictureHtml,
 } from './service-hero-lcp.mjs'
+import { versionImageUrl } from './image-hash.mjs'
 
 function esc(s) {
   return String(s || '')
@@ -132,8 +133,8 @@ export function homeBody({ services, cities, articles, saLinks = [] }) {
     )
     .join('')
 
-  const hero = absoluteImage('/images/hero/hero-home.webp')
-  const heroJpg = absoluteImage('/images/hero/hero-11-contracting-desktop.jpg')
+  const hero = absoluteImage(versionImageUrl('/images/hero/hero-home.webp'))
+  const heroJpg = absoluteImage(versionImageUrl('/images/hero/hero-11-contracting-desktop.jpg'))
 
   return siteChrome(
     `<section class="border-b border-line bg-surface">

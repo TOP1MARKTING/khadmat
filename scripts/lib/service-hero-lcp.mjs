@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { canonicalImagePath, versionImageUrl } from './image-hash.mjs'
 
 /** Keep in sync with src/lib/serviceHeroLcp.ts */
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -13,7 +14,7 @@ try {
 }
 
 function rasterBase(imagePath) {
-  const path = String(imagePath || '').split('?')[0]
+  const path = canonicalImagePath(imagePath)
   if (!/\.(jpe?g|png|webp)$/i.test(path)) return null
   return { path, base: path.replace(/\.(jpe?g|png|webp)$/i, '') }
 }
@@ -24,17 +25,17 @@ export function getServiceHeroLcpSources(imagePath) {
   const dims = DIMS[parsed.path] || { width: 1200, height: 675 }
   const widths = [480, 768, 1200].filter((w) => w < dims.width)
   const avifSet = [
-    ...widths.map((w) => `${parsed.base}-${w}.avif ${w}w`),
-    `${parsed.base}.avif ${dims.width}w`,
+    ...widths.map((w) => `${versionImageUrl(`${parsed.base}-${w}.avif`)} ${w}w`),
+    `${versionImageUrl(`${parsed.base}.avif`)} ${dims.width}w`,
   ].join(', ')
   const webpSet = [
-    ...widths.map((w) => `${parsed.base}-${w}.webp ${w}w`),
-    `${parsed.base}.webp ${dims.width}w`,
+    ...widths.map((w) => `${versionImageUrl(`${parsed.base}-${w}.webp`)} ${w}w`),
+    `${versionImageUrl(`${parsed.base}.webp`)} ${dims.width}w`,
   ].join(', ')
   return {
-    jpg: parsed.path,
-    webp: `${parsed.base}.webp`,
-    avif: `${parsed.base}.avif`,
+    jpg: versionImageUrl(parsed.path),
+    webp: versionImageUrl(`${parsed.base}.webp`),
+    avif: versionImageUrl(`${parsed.base}.avif`),
     avifSet,
     webpSet,
     ...dims,

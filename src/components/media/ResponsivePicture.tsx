@@ -1,5 +1,5 @@
 import { cn } from '@/lib/cn'
-import { imageDims, srcSetFor, variantPath } from '@/lib/responsiveImage'
+import { imageDims, srcSetFor, variantPath, versionImageUrl } from '@/lib/responsiveImage'
 
 type Props = {
   src: string
@@ -35,7 +35,7 @@ export function ResponsivePicture({
 
   const img = (
     <img
-      src={src}
+      src={versionImageUrl(src)}
       alt={alt}
       width={width || dims.width}
       height={height || dims.height}

@@ -2,7 +2,8 @@
  * Generate WebP/AVIF + width srcset variants for public raster images.
  * Skips a dest if it is newer than the source.
  */
-import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -106,4 +107,26 @@ for (const file of logos) await processLogo(file)
 const json = `${JSON.stringify(dims, null, 2)}\n`
 writeFileSync(join(root, 'src/lib/generated/image-dims.json'), json, 'utf8')
 writeFileSync(join(pub, 'image-dims.json'), json, 'utf8')
-console.log(`optimize-images → ${files.length} rasters + ${logos.length} logos`)
+
+function listAllFiles(dir) {
+  if (!existsSync(dir)) return []
+  const out = []
+  for (const name of readdirSync(dir)) {
+    const file = join(dir, name)
+    const st = statSync(file)
+    if (st.isDirectory()) out.push(...listAllFiles(file))
+    else if (st.isFile()) out.push(file)
+  }
+  return out
+}
+
+const hash = createHash('sha256')
+for (const file of listAllFiles(join(pub, 'images')).sort()) {
+  hash.update(relative(pub, file).replace(/\\/g, '/'))
+  hash.update(readFileSync(file))
+}
+const imageHash = hash.digest('hex').slice(0, 16)
+const hashJson = `${JSON.stringify({ hash: imageHash }, null, 2)}\n`
+mkdirSync(join(root, 'src/lib/generated'), { recursive: true })
+writeFileSync(join(root, 'src/lib/generated/image-hash.json'), hashJson, 'utf8')
+console.log(`optimize-images → ${files.length} rasters + ${logos.length} logos; hash ${imageHash}`)

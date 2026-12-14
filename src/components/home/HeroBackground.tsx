@@ -1,5 +1,5 @@
 import { cn } from '@/lib/cn'
-import { imageDims, srcSetFor, variantPath } from '@/lib/responsiveImage'
+import { imageDims, srcSetFor, variantPath, versionImageUrl } from '@/lib/responsiveImage'
 
 /** Single LCP hero — WebP preferred, JPG fallback. No slider. */
 export const HERO_IMAGE = {
@@ -23,12 +23,12 @@ export function HeroBackground() {
           type="image/avif"
         />
         <source
-          srcSet={srcSetFor(HERO_IMAGE.webp, 'webp') || HERO_IMAGE.webp}
+          srcSet={srcSetFor(HERO_IMAGE.webp, 'webp') || versionImageUrl(HERO_IMAGE.webp)}
           sizes="100vw"
           type="image/webp"
         />
         <img
-          src={HERO_IMAGE.jpg}
+          src={versionImageUrl(HERO_IMAGE.jpg)}
           alt=""
           width={imageDims(HERO_IMAGE.jpg, { width: 1600, height: 900 }).width}
           height={imageDims(HERO_IMAGE.jpg, { width: 1600, height: 900 }).height}
@@ -61,12 +61,12 @@ export function MobileWideHero({
           type="image/avif"
         />
         <source
-          srcSet={srcSetFor(HERO_IMAGE.webp, 'webp') || HERO_IMAGE.webp}
+          srcSet={srcSetFor(HERO_IMAGE.webp, 'webp') || versionImageUrl(HERO_IMAGE.webp)}
           sizes="100vw"
           type="image/webp"
         />
         <img
-          src={HERO_IMAGE.jpg}
+          src={versionImageUrl(HERO_IMAGE.jpg)}
           alt={alt}
           width={imageDims(HERO_IMAGE.webp, { width: 1200, height: 750 }).width}
           height={imageDims(HERO_IMAGE.webp, { width: 1200, height: 750 }).height}

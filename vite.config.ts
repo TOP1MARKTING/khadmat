@@ -1,10 +1,32 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'node:url'
 
+function imageHashRewrite(): Plugin {
+  const rewrite = (req: { url?: string }) => {
+    if (!req.url) return
+    req.url = req.url.replace(/^\/images\/[a-f0-9]{16}\//, '/images/')
+  }
+  return {
+    name: 'image-hash-rewrite',
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        rewrite(req)
+        next()
+      })
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        rewrite(req)
+        next()
+      })
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), imageHashRewrite()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

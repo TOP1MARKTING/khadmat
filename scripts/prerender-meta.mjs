@@ -38,6 +38,7 @@ import {
   itemListJsonLd,
 } from './lib/prerender-bodies.mjs'
 import { serviceHeroPreloadTags } from './lib/service-hero-lcp.mjs'
+import { versionImageUrl } from './lib/image-hash.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -144,7 +145,7 @@ const featuredCities = ['riyadh', 'jeddah', 'dammam', 'makkah', 'madinah', 'bura
   .filter(Boolean)
 const cityPool = featuredCities.length ? featuredCities : cities.slice(0, 8)
 
-const heroPreload = `<link rel="preload" as="image" href="/images/hero/hero-home.webp" type="image/webp" fetchpriority="high" />`
+const heroPreload = `<link rel="preload" as="image" href="${versionImageUrl('/images/hero/hero-home.webp')}" type="image/webp" fetchpriority="high" />`
 
 /** Clean Vite SPA shell (no homepage body) — used by request-time SSR + admin lock. */
 function buildBareSpaShell() {
