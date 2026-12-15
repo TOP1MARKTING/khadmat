@@ -19,34 +19,54 @@ export function parseTime(value) {
   return Number.isFinite(ms) ? ms : 0
 }
 
-export async function latestDeployStatus() {
-  const commitRes = await fetch(
-    `https://api.github.com/repos/${REPO}/commits/${BRANCH}`,
-    { headers: { accept: 'application/vnd.github+json', 'user-agent': 'saedni-publish-status' } },
-  )
-  if (!commitRes.ok) {
-    throw new Error(`GitHub commit lookup failed (${commitRes.status})`)
-  }
-  const commit = await commitRes.json()
-  const sha = commit?.sha
-  if (!sha) throw new Error('GitHub commit lookup returned no sha')
-
-  const statusRes = await fetch(
-    `https://api.github.com/repos/${REPO}/commits/${sha}/status`,
-    { headers: { accept: 'application/vnd.github+json', 'user-agent': 'saedni-publish-status' } },
-  )
-  if (!statusRes.ok) {
-    throw new Error(`GitHub status lookup failed (${statusRes.status})`)
-  }
-  const status = await statusRes.json()
-  const statuses = Array.isArray(status.statuses) ? status.statuses : []
-  const vercel = statuses.find((item) => /vercel/i.test(String(item.context || ''))) || statuses[0]
+async function productionDeployStatus() {
+  const res = await fetch(`https://www.saedniksa.com/?publish-check=${Date.now()}`, {
+    method: 'HEAD',
+    cache: 'no-store',
+  })
+  const stamp = res.headers.get('last-modified') || ''
+  const updatedAt = stamp ? new Date(stamp).toISOString() : ''
   return {
-    sha,
-    state: vercel?.state || status.state || 'pending',
-    description: vercel?.description || '',
-    updatedAt: vercel?.updated_at || status.updated_at || '',
-    targetUrl: vercel?.target_url || '',
+    sha: '',
+    state: res.ok && updatedAt ? 'success' : 'pending',
+    description: res.ok ? 'Production timestamp checked' : `Production check failed (${res.status})`,
+    updatedAt,
+    targetUrl: 'https://www.saedniksa.com/',
+  }
+}
+
+export async function latestDeployStatus() {
+  try {
+    const commitRes = await fetch(
+      `https://api.github.com/repos/${REPO}/commits/${BRANCH}`,
+      { headers: { accept: 'application/vnd.github+json', 'user-agent': 'saedni-publish-status' } },
+    )
+    if (!commitRes.ok) {
+      throw new Error(`GitHub commit lookup failed (${commitRes.status})`)
+    }
+    const commit = await commitRes.json()
+    const sha = commit?.sha
+    if (!sha) throw new Error('GitHub commit lookup returned no sha')
+
+    const statusRes = await fetch(
+      `https://api.github.com/repos/${REPO}/commits/${sha}/status`,
+      { headers: { accept: 'application/vnd.github+json', 'user-agent': 'saedni-publish-status' } },
+    )
+    if (!statusRes.ok) {
+      throw new Error(`GitHub status lookup failed (${statusRes.status})`)
+    }
+    const status = await statusRes.json()
+    const statuses = Array.isArray(status.statuses) ? status.statuses : []
+    const vercel = statuses.find((item) => /vercel/i.test(String(item.context || ''))) || statuses[0]
+    return {
+      sha,
+      state: vercel?.state || status.state || 'pending',
+      description: vercel?.description || '',
+      updatedAt: vercel?.updated_at || status.updated_at || '',
+      targetUrl: vercel?.target_url || '',
+    }
+  } catch {
+    return productionDeployStatus()
   }
 }
 
@@ -145,18 +165,7 @@ export async function advancePublishQueue(idToken) {
 
   let deploy = null
   if (lastHookAt && meta.lastHookOk !== false) {
-    try {
-      deploy = await latestDeployStatus()
-    } catch (err) {
-      return {
-        ok: false,
-        status: 200,
-        state: 'failed',
-        message: `تعذر التحقق من نتيجة البناء: ${err?.message || err}`,
-        lastEditAt: lastEditIso,
-        lastHookAt: lastHookIso,
-      }
-    }
+    deploy = await latestDeployStatus()
   }
 
   const settled = !lastHookAt || meta.lastHookOk === false || deploySettled(deploy, lastHookAt)
