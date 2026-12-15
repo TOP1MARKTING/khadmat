@@ -234,13 +234,11 @@ const saEnriched = saUnique.map((p, i) => {
   const city = cityBySlug.get(p.citySlug)
   const service = serviceBySlug.get(p.serviceSlug)
   const cms = pageById.get(saPageId(p.citySlug, p.serviceSlug))
-  const cmsBody = String(cms?.body || '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
+  // Keep CMS body intact (paragraph breaks) — same source the client PageBody reads.
+  const cmsBody = String(cms?.body || '').trim()
   return {
     ...p,
-    // Admin CMS body wins at build time so /api/sa-ssr serves published copy.
+    body: cmsBody || p.introAr,
     introAr: cmsBody || p.introAr,
     title: cms?.title || '',
     metaTitle: cms?.metaTitle || '',
@@ -352,13 +350,16 @@ const routeUrls = [
   ...services.map((s) => `/services/${s.slug}`),
   ...cities.map((c) => `/locations/${c.slug}`),
   ...articles.map((a) => `/blog/${a.slug}`),
+  // Indexable /sa shells are prerendered after sync-cms; serve those HTML files to crawlers.
+  ...saEnriched.map((p) => `/sa/${p.citySlug}/${p.serviceSlug}`),
 ]
 
 const allowExact = new Set([...routeUrls, '/home', '/admin', '/admin/login'])
 /**
  * Keep /blog/ prefix: Arabic CMS slugs are unreliable as exact static allowlist
  * matches on the edge (encoding). Unknown slugs still 404 via /api/blog-ssr.
- * /sa is NOT a blanket prefix — middleware handles SSR / 301 / 404 explicitly.
+ * Indexable /sa paths are exact rewrites to prerendered shells; middleware still
+ * 301/404s non-indexable /sa and falls back to /api/sa-ssr if a shell is missing.
  */
 const allowPrefixes = ['/admin/', '/assets/', '/blog/', '/images/', '/fonts/']
 const saIndexableKeys = saEnriched.map((p) => `${p.citySlug}/${p.serviceSlug}`)

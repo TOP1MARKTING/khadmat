@@ -279,12 +279,18 @@ const remotePages = pageSnap.docs.map(mapPage).filter((page) => page.id)
 const pages = mergePages(buildDefaultPages(root, services), remotePages).filter(
   (page) => page.status !== 'draft',
 )
-writeJson(join(outDir, 'pages.json'), {
+const pagesPayload = {
   syncedAt,
   source: remotePages.length ? 'firestore' : 'defaults',
   count: pages.length,
   pages,
-})
+}
+writeJson(join(outDir, 'pages.json'), pagesPayload)
+// Same snapshot the public SA SSR/prerender path can read (mirrors articles-snapshot).
+const pagesCompact = `${JSON.stringify(pagesPayload, null, 2)}\n`
+mkdirSync(join(root, 'api'), { recursive: true })
+writeFileSync(join(root, 'api/pages-snapshot.json'), pagesCompact, 'utf8')
+writeFileSync(join(root, 'public/pages-snapshot.json'), pagesCompact, 'utf8')
 
 console.log(
   `sync-cms → professions ${services.length}, articles ${articles.length}, media ${media.length}, pages ${pages.length}; extracted ${extracted.filesWritten} article image files`,

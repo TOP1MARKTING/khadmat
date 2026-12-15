@@ -438,11 +438,16 @@ for (const unique of saUnique) {
   if (!city || !service) continue
   const path = `/sa/${unique.citySlug}/${unique.serviceSlug}`
   const page = pageById.get(saPageId(unique.citySlug, unique.serviceSlug))
+  const cmsBody = String(page?.body || '').trim()
+  if (!cmsBody && !String(unique.introAr || '').trim()) {
+    console.warn(`prerender-meta: missing body for ${path}`)
+  }
   const uniqueView = {
     ...unique,
     title: page?.title,
-    body: page?.body || unique.introAr,
-    introAr: page?.body || unique.introAr,
+    // Same Firestore pages.body the client PageBody reads after sync-cms.
+    body: cmsBody || unique.introAr,
+    introAr: cmsBody || unique.introAr,
   }
   const relatedInCity = saUnique
     .filter(
@@ -462,7 +467,7 @@ for (const unique of saUnique) {
       title: page?.metaTitle || `دليل ${service.nameAr} في ${city.nameAr} | ساعدني`,
       description: String(page?.metaDescription || '').trim()
         ? String(page.metaDescription).trim()
-        : clampDesc(unique.introAr),
+        : clampDesc(uniqueView.introAr),
       robots: 'index,follow',
       type: 'website',
       image: page?.image || service.image,

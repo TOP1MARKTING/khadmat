@@ -4,7 +4,7 @@
  * - Trailing slash → 308
  * - Legacy /sa/{region}/{city}/{service} → 301 /sa/{city}/{service} (or /services/:slug)
  * - Invalid /sa/* → 404; valid but non-indexable /sa → 301 /services/:slug
- * - Indexable /sa/{city}/{service} → /api/sa-ssr
+ * - Indexable /sa/{city}/{service} → prerendered static HTML (Firestore body at build)
  * - Filter query URLs → X-Robots-Tag noindex
  * - Unknown paths → real HTTP 404
  * - /admin → X-Robots-Tag noindex
@@ -26,7 +26,7 @@ const SHARE_BOTS =
 
 export const config = {
   matcher: [
-    '/((?!_next/|api/|favicon\\.ico|favicon\\.png|favicon-\\d+\\.png|apple-touch-icon\\.png|logo\\.png|robots\\.txt|sitemap\\.xml|google[^/]+\\.html|seo-catalog\\.json|sa-unique\\.json|sitemap-static\\.json|articles-snapshot\\.json).*)',
+    '/((?!_next/|api/|favicon\\.ico|favicon\\.png|favicon-\\d+\\.png|apple-touch-icon\\.png|logo\\.png|robots\\.txt|sitemap\\.xml|google[^/]+\\.html|seo-catalog\\.json|sa-unique\\.json|pages-snapshot\\.json|sitemap-static\\.json|articles-snapshot\\.json).*)',
   ],
 }
 
@@ -145,7 +145,9 @@ function handleSaPath(pathname, url) {
     const city = clean[1]
     const service = clean[2]
     if (SA_INDEXABLE.has(`${city}/${service}`)) {
-      return serveSaSsr(url, city, service)
+      // Serve prerendered dist/sa/{city}/{service}/index.html (Firestore body at build).
+      // vercel.json rewrites these exact paths after sync-cms → prerender-meta.
+      return next()
     }
     if (knownCity(city) && knownService(service)) {
       return redirect301(url, `/services/${service}`)

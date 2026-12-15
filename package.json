@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node scripts/sync-cms.mjs",
     "dev": "vite",
-    "build": "node scripts/optimize-images.mjs && node scripts/sync-cms.mjs && node scripts/generate-sitemap.mjs && node scripts/qa-sitemap-published.mjs && node scripts/qa-seo-catalog-coverage.mjs && tsc --noEmit && vite build && node scripts/prerender-meta.mjs && node scripts/generate-sitemap.mjs && node scripts/qa-sitemap-published.mjs && node scripts/qa-seo-catalog-coverage.mjs && node scripts/copy-sitemap-dist.mjs",
+    "build": "node scripts/optimize-images.mjs && node scripts/sync-cms.mjs && node scripts/generate-sitemap.mjs && node scripts/qa-sitemap-published.mjs && node scripts/qa-seo-catalog-coverage.mjs && tsc --noEmit && vite build && node scripts/prerender-meta.mjs && node scripts/generate-sitemap.mjs && node scripts/qa-sitemap-published.mjs && node scripts/qa-seo-catalog-coverage.mjs && node scripts/qa-sa-shells.mjs && node scripts/copy-sitemap-dist.mjs",
     "sitemap": "node scripts/sync-cms.mjs && node scripts/generate-sitemap.mjs",
     "sync:articles": "node scripts/sync-cms.mjs",
     "sync:cms": "node scripts/sync-cms.mjs",

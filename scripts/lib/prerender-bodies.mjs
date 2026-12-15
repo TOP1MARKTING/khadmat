@@ -27,7 +27,8 @@ function clamp(s, n) {
   return `${t.slice(0, n - 1).trim()}…`
 }
 
-function renderPageCopy(text, className = 'mt-4 text-base leading-relaxed text-muted') {
+/** Same shape as client PageBody — HTML passthrough or paragraph-split plain text. */
+export function renderPageCopy(text, className = 'mt-4 text-base leading-relaxed text-muted') {
   const value = String(text || '').trim()
   if (!value) return ''
   if (/<[a-z][\s\S]*>/i.test(value)) {

@@ -1,6 +1,7 @@
 /**
  * Request-time SSR for indexable /sa/{city}/{service} pages.
- * Unique editorial copy + same-city /sa links + self-canonical + index,follow.
+ * Reads the same build-time CMS snapshot the client/prerender use (pages body +
+ * sa-unique enrichment) so crawlers/no-JS get the published Firestore copy.
  * Price tables stay on /services/:slug only (avoid identical city×service tables).
  */
 import { readFileSync, existsSync } from 'node:fs'
@@ -14,6 +15,8 @@ import {
   escapeText,
   isVercelPreviewHost,
 } from './_lib/html.mjs'
+import { renderPageCopy } from '../scripts/lib/prerender-bodies.mjs'
+import { saPageId } from '../scripts/lib/page-defaults.mjs'
 
 function loadJson(rel) {
   const candidates = [
@@ -32,13 +35,20 @@ function loadJson(rel) {
   return null
 }
 
+function loadPagesById() {
+  const data = loadJson('api/pages-snapshot.json') || loadJson('public/pages-snapshot.json')
+  const pages = Array.isArray(data?.pages) ? data.pages : []
+  return new Map(pages.filter((p) => p?.id).map((p) => [p.id, p]))
+}
+
 function loadSaUniquePages() {
   const data = loadJson('api/sa-unique.json') || loadJson('public/sa-unique.json')
   const pages = Array.isArray(data?.pages) ? data.pages : []
   return pages.filter((p) => {
     if (!p?.regionSlug || !p?.citySlug || !p?.serviceSlug) return false
     if (p.indexable === false) return false
-    return String(p.introAr || '').trim().length >= 120
+    const copy = String(p.body || p.introAr || '').trim()
+    return copy.length >= 120
   })
 }
 
@@ -49,6 +59,22 @@ function loadSaUniqueMap(pages) {
     map.set(`${p.citySlug}/${p.serviceSlug}`, p)
   }
   return map
+}
+
+/** Merge Firestore page snapshot onto the unique editorial row (client parity). */
+function withCmsPage(page, pagesById) {
+  const cms = pagesById.get(saPageId(page.citySlug, page.serviceSlug))
+  if (!cms) return page
+  const body = String(cms.body || '').trim()
+  return {
+    ...page,
+    title: cms.title || page.title || '',
+    metaTitle: cms.metaTitle || page.metaTitle || '',
+    metaDescription: cms.metaDescription || page.metaDescription || '',
+    body: body || page.body || page.introAr || '',
+    introAr: body || page.introAr || '',
+    image: cms.image || page.image,
+  }
 }
 
 /** Other indexable /sa pages in the same city (5–8), excluding current. */
@@ -77,15 +103,18 @@ function notFound() {
 function renderSaRoot(page, relatedInCity) {
   const city = escapeText(page.cityNameAr || page.citySlug)
   const service = escapeText(page.serviceNameAr || page.serviceSlug)
-  const intro = escapeText(page.introAr || '')
+  const heading = escapeText(
+    page.title || `دليل ${page.serviceNameAr || page.serviceSlug} في ${page.cityNameAr || page.citySlug}`,
+  )
+  const bodyHtml = renderPageCopy(page.body || page.introAr || '', 'body-lead mt-4')
   const points = Array.isArray(page.pointsAr) ? page.pointsAr : []
   const pointsHtml = points.map((p) => `<li>${escapeText(p)}</li>`).join('')
   const cityDesc = escapeText(page.cityDescriptionAr || '')
   const serviceIntro = escapeText(page.serviceIntroAr || page.serviceShortAr || '')
   const cityBody = page.cityBodyAr
-    ? `<div class="ssr-city-body">${String(page.cityBodyAr)}</div>`
+    ? `<div class="ssr-city-body mt-6">${String(page.cityBodyAr)}</div>`
     : cityDesc
-      ? `<p>${cityDesc}</p>`
+      ? `<p class="mt-6">${cityDesc}</p>`
       : ''
   const relatedHtml = (relatedInCity || [])
     .map((p) => {
@@ -100,8 +129,8 @@ function renderSaRoot(page, relatedInCity) {
     <p><a href="/">الرئيسية</a> / <a href="/locations/${escapeText(page.citySlug)}">${city}</a> / <span>${service}</span></p>
   </header>
   <img src="${escapeText(img)}" alt="${service} في ${city}" width="960" height="540" fetchpriority="high" decoding="async" />
-  <h1>دليل ${service} في ${city}</h1>
-  <p class="ssr-lead">${intro}</p>
+  <h1>${heading}</h1>
+  ${bodyHtml}
   ${
     pointsHtml
       ? `<h2>ما يهم في ${city} قبل التنفيذ</h2><ul>${pointsHtml}</ul>`
@@ -129,7 +158,8 @@ export default async function handler(req, res) {
     const regionSlug = String(url.searchParams.get('region') || '').trim()
     const citySlug = String(url.searchParams.get('city') || '').trim()
     const serviceSlug = String(url.searchParams.get('service') || '').trim()
-    const allPages = loadSaUniquePages()
+    const pagesById = loadPagesById()
+    const allPages = loadSaUniquePages().map((p) => withCmsPage(p, pagesById))
     const map = loadSaUniqueMap(allPages)
     const page =
       map.get(`${citySlug}/${serviceSlug}`) ||
@@ -149,8 +179,9 @@ export default async function handler(req, res) {
       `دليل ${page.serviceNameAr || serviceSlug} في ${page.cityNameAr || citySlug} | ساعدني`
     const description = (
       String(page.metaDescription || '').trim() ||
-      String(page.introAr || '')
+      String(page.body || page.introAr || '')
     )
+      .replace(/<[^>]+>/g, ' ')
       .replace(/\s+/g, ' ')
       .trim()
       .slice(0, 155)
@@ -191,7 +222,7 @@ export default async function handler(req, res) {
 
     res.statusCode = 200
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
-    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400')
+    res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=86400')
     res.setHeader('x-saedni-ssr', 'sa')
     res.setHeader(
       'x-robots-tag',

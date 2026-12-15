@@ -6,7 +6,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { extractCities, extractSaUnique } from './lib/seo-catalog.mjs'
-import { loadGeneratedServices } from './lib/cms-snapshot.mjs'
+import { loadGeneratedPages, loadGeneratedServices } from './lib/cms-snapshot.mjs'
+import { saPageId } from './lib/page-defaults.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -74,6 +75,16 @@ assert.equal(sa.robots, 'index,follow')
 assert.ok(
   (sa.canonical || '').includes('/sa/riyadh/painting'),
   `sa canonical ${sa.canonical}`,
+)
+
+const pages = loadGeneratedPages(root)
+const plumbingPage = pages.find((p) => p.id === saPageId('riyadh', 'plumbing'))
+const plumbingHtml = readFileSync(join(dist, 'sa/riyadh/plumbing/index.html'), 'utf8')
+assert.ok(plumbingPage?.body, 'expected Firestore sa-riyadh-plumbing body in pages snapshot')
+const plumbingNeedle = String(plumbingPage.body).replace(/\s+/g, ' ').trim().slice(0, 48)
+assert.ok(
+  plumbingHtml.includes(plumbingNeedle),
+  `prerendered /sa/riyadh/plumbing must include CMS body starting: ${plumbingNeedle}`,
 )
 
 const blog = inspect('blog/index.html')
