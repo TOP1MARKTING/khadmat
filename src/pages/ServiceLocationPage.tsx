@@ -74,7 +74,7 @@ export function ServiceLocationPage() {
         : 'Page not found | Saedni',
     descriptionAr:
       valid && city && service
-        ? page?.metaDescription ||
+        ? String(page?.metaDescription || '').trim() ||
           (unique?.introAr || '').slice(0, 155) ||
           `دليل ${service.nameAr} في ${city.nameAr}، ${city.regionAr}. تعرّف على نطاق المهنة والسياق المحلي قبل التنفيذ.`
         : '',

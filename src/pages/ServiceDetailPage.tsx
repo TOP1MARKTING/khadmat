@@ -45,12 +45,12 @@ export function ServiceDetailPage() {
     : []
   const cityArticles = articles.filter((a) => a.citySlug)
 
+  const savedTitleAr = isPublic ? String(service!.metaTitleAr || '').trim() : ''
+  const savedDescAr = isPublic ? String(service!.metaDescriptionAr || '').trim() : ''
   const titleAr = isPublic
-    ? `${service!.nameAr} في السعودية: الأنواع قبل التنفيذ | ساعدني`.slice(0, 60)
+    ? savedTitleAr || `${service!.nameAr} في السعودية: الأنواع قبل التنفيذ | ساعدني`
     : 'خدمة غير موجودة | ساعدني'
-  const descAr = isPublic
-    ? (service!.metaDescriptionAr || service!.shortAr || '').slice(0, 155)
-    : ''
+  const descAr = isPublic ? savedDescAr || service!.shortAr || '' : ''
 
   usePageMeta({
     titleAr,

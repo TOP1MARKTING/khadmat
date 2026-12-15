@@ -39,16 +39,20 @@ function renderPageCopy(text, className = 'mt-4 text-base leading-relaxed text-m
     .join('')
 }
 
-export function serviceTitle(nameAr) {
-  const base = `${nameAr} في السعودية: الأنواع قبل التنفيذ | ساعدني`
+export function serviceTitle(serviceOrName) {
+  const service = typeof serviceOrName === 'string' ? { nameAr: serviceOrName } : serviceOrName || {}
+  const saved = String(service.metaTitleAr || '').trim()
+  if (saved) return saved
+  const base = `${service.nameAr || ''} في السعودية: الأنواع قبل التنفيذ | ساعدني`
   return clamp(base, 60)
 }
 
 export function serviceDescription(service) {
+  const saved = String(service?.metaDescriptionAr || '').trim()
+  if (saved) return saved
   const raw =
-    service.metaDescriptionAr ||
-    service.shortAr ||
-    `دليل ${service.nameAr}: الأنواع ونطاق الشغل وعلامات الجودة قبل الاتفاق في السعودية.`
+    service?.shortAr ||
+    `دليل ${service?.nameAr || ''}: الأنواع ونطاق الشغل وعلامات الجودة قبل الاتفاق في السعودية.`
   return clamp(raw, 155)
 }
 

@@ -80,6 +80,15 @@ export async function refreshPublishStatus() {
       checkedAt: new Date().toISOString(),
     }
     emit(status)
+    if (status.state === 'waiting' || status.state === 'building') {
+      const waitMs =
+        typeof data.waitMs === 'number' && data.waitMs > 0
+          ? data.waitMs
+          : status.state === 'building'
+            ? 8000
+            : DEBOUNCE_MS
+      scheduleFlush(waitMs)
+    }
     return status
   } catch (err) {
     const status: PublishBuildStatus = {
@@ -109,6 +118,18 @@ async function flushPublish() {
     const { res, data } = await postJson('/api/publish', {
       lastEditAt: new Date(lastEdit).toISOString(),
     })
+    if (data.state === 'building' || data.queued === true) {
+      emit({
+        state: 'building',
+        message: String(
+          data.message ||
+            'التعديل محفوظ. بعد انتهاء البناء الحالي هيبدأ بناء يشمل آخر حفظ.',
+        ),
+        lastEditAt: new Date(lastEdit).toISOString(),
+      })
+      scheduleFlush(typeof data.waitMs === 'number' && data.waitMs > 0 ? data.waitMs : 8000)
+      return
+    }
     if (typeof data.waitMs === 'number' && data.waitMs > 0) {
       emit({
         state: 'waiting',

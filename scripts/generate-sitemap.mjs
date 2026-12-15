@@ -289,7 +289,7 @@ catalog['/blog'].robots = 'index,follow'
 for (const s of services) {
   const path = `/services/${s.slug}`
   if (catalog[path]) {
-    catalog[path].title = serviceTitle(s.nameAr)
+    catalog[path].title = serviceTitle(s)
     catalog[path].description = serviceDescription(s)
   }
 }

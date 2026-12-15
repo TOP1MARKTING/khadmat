@@ -115,14 +115,14 @@ export function ServiceSearch({
       onSubmit={onSubmit}
       className={
         isHero
-          ? 'rounded-2xl border border-white/18 bg-ink/45 p-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.3)] backdrop-blur-xl sm:rounded-2xl sm:border-accent/20 sm:bg-surface/95 sm:p-5 sm:shadow-[var(--shadow-lift)] sm:backdrop-blur-md'
+          ? 'rounded-2xl border border-white/18 bg-ink/45 p-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.3)] backdrop-blur-xl sm:rounded-2xl sm:border-accent/20 sm:bg-surface/95 sm:p-3.5 sm:shadow-[var(--shadow-lift)] sm:backdrop-blur-md'
           : 'rounded-2xl border border-accent/20 bg-surface p-3.5 shadow-[var(--shadow-lift)] sm:p-5'
       }
     >
       <p
         className={
           isHero
-            ? 'mb-1.5 text-[10px] font-bold tracking-normal text-accent-soft sm:mb-3 sm:text-xs sm:text-accent'
+            ? 'mb-1.5 text-[10px] font-bold tracking-normal text-accent-soft sm:mb-2 sm:text-xs sm:text-accent'
             : 'mb-2.5 text-xs font-bold tracking-normal text-accent sm:mb-3'
         }
       >
@@ -152,7 +152,7 @@ export function ServiceSearch({
             searchPlaceholder={t('ابحث عن سباكة، بلاط، نقل...', 'Search plumbing, tiling, moving...')}
             ariaLabel={t('اختر المهنة', 'Select trade')}
             triggerClassName={
-              isHero ? 'h-10 text-[13px] sm:h-12 sm:text-sm' : undefined
+              isHero ? 'h-10 text-[13px] sm:h-11 sm:text-sm' : undefined
             }
           />
         </div>
@@ -163,7 +163,7 @@ export function ServiceSearch({
             size="lg"
             className={
               isHero
-                ? 'h-10 w-full rounded-full bg-gradient-to-l from-accent to-[#c4925a] text-sm shadow-[0_8px_22px_rgba(166,123,75,0.4)] sm:h-12 sm:rounded-xl sm:bg-none sm:text-base sm:shadow-none lg:min-w-40'
+                ? 'h-10 w-full rounded-full bg-gradient-to-l from-accent to-[#c4925a] text-sm shadow-[0_8px_22px_rgba(166,123,75,0.4)] sm:h-11 sm:rounded-xl sm:bg-none sm:text-base sm:shadow-none lg:min-w-40'
                 : 'h-12 w-full rounded-xl lg:min-w-40'
             }
           >

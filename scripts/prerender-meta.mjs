@@ -323,7 +323,7 @@ for (const service of services) {
   writeShell(
     path,
     {
-      title: serviceTitle(service.nameAr),
+      title: serviceTitle(service),
       description: serviceDescription(service),
       robots: 'index,follow',
       type: 'website',
@@ -370,11 +370,12 @@ for (const city of cities) {
     path,
     {
       title: page?.metaTitle || cityTitle(city.nameAr),
-      description: clampDesc(
-        page?.metaDescription ||
-          city.descriptionAr ||
-          `أدلة المهن والخدمات في ${city.nameAr}: تشطيب وصيانة ونظافة ونقل.`,
-      ),
+      description: String(page?.metaDescription || '').trim()
+        ? String(page.metaDescription).trim()
+        : clampDesc(
+            city.descriptionAr ||
+              `أدلة المهن والخدمات في ${city.nameAr}: تشطيب وصيانة ونظافة ونقل.`,
+          ),
       robots: 'index,follow',
       type: 'website',
       image: cityView.image,
@@ -459,7 +460,9 @@ for (const unique of saUnique) {
     path,
     {
       title: page?.metaTitle || `دليل ${service.nameAr} في ${city.nameAr} | ساعدني`,
-      description: clampDesc(page?.metaDescription || unique.introAr),
+      description: String(page?.metaDescription || '').trim()
+        ? String(page.metaDescription).trim()
+        : clampDesc(unique.introAr),
       robots: 'index,follow',
       type: 'website',
       image: page?.image || service.image,

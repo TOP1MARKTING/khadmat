@@ -200,14 +200,14 @@ export function HomePage() {
       </section>
       ) : (
       /* ===== Laptop: full-bleed photo hero ===== */
-      <section className="relative isolate min-h-[560px] overflow-x-hidden border-b-4 border-accent lg:min-h-[640px]">
+      <section className="home-hero relative isolate overflow-x-hidden border-b-4 border-accent">
         <div className="absolute inset-0">
           <HeroBackground />
         </div>
-        <div className="relative flex h-full min-h-[560px] items-end lg:min-h-[640px]">
-          <div className="container-page w-full pb-14 pt-10 lg:pb-16 lg:pt-14">
-            <div className="hero-copy-scrim max-w-3xl rounded-lg p-5 text-white sm:p-6">
-              <p className="reveal mb-4 inline-flex max-w-full items-center gap-2 border border-accent/50 bg-accent/20 px-3 py-1.5 text-[11px] font-bold tracking-normal text-accent-soft">
+        <div className="home-hero-inner relative flex items-end">
+          <div className="container-page w-full pb-4 pt-5 lg:pb-5 lg:pt-6">
+            <div className="hero-copy-scrim max-w-3xl rounded-lg p-4 text-white sm:p-5">
+              <p className="reveal mb-2 inline-flex max-w-full items-center gap-2 border border-accent/50 bg-accent/20 px-3 py-1 text-[11px] font-bold tracking-normal text-accent-soft">
                 <HardHat className="size-3.5 shrink-0" />
                 <span className="leading-snug">
                   {t(
@@ -216,27 +216,27 @@ export function HomePage() {
                   )}
                 </span>
               </p>
-              <h1 className="hero-h1 reveal reveal-delay-1 text-4xl font-extrabold leading-[1.12] lg:text-5xl">
+              <h1 className="hero-h1 reveal reveal-delay-1 text-3xl font-extrabold leading-[1.15] lg:text-4xl">
                 {t(homeTitle, homePage?.titleEn || 'Home services in Saudi Arabia')}
               </h1>
-              <p className="reveal reveal-delay-2 mt-5 max-w-2xl text-lg font-semibold leading-relaxed text-white/92 lg:text-xl">
+              <p className="home-hero-lead reveal reveal-delay-2 mt-3 max-w-2xl text-base font-semibold leading-relaxed text-white/92 lg:text-lg">
                 {t(
                   homeLead ||
                     'أدلة خدمات المنزل في السعودية: الدهانات، التشطيب، كشف التسرب، النظافة، وتجميع الأثاث. افهم نطاق الشغل قبل الاتفاق.',
                   'Home service guides in Saudi Arabia for painting, finishing, leak detection, cleaning, and furniture assembly.',
                 )}
               </p>
-              <div className="reveal reveal-delay-3 mt-7 flex flex-wrap gap-3">
+              <div className="reveal reveal-delay-3 mt-4 flex flex-wrap gap-3">
                 <Link
                   to="/services"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-extrabold text-white hover:brightness-95"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-extrabold text-white hover:brightness-95"
                 >
                   <Compass className="size-4" />
                   {t('استكشف الخدمات', 'Explore services')}
                 </Link>
               </div>
             </div>
-            <div className="reveal reveal-delay-3 mt-9 max-w-3xl">
+            <div className="reveal reveal-delay-3 mt-3 max-w-3xl">
               <ServiceSearch variant="hero" />
             </div>
           </div>

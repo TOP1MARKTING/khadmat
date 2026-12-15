@@ -29,13 +29,13 @@ export function CityPage() {
 
   usePageMeta({
     titleAr: city
-      ? page?.metaTitle || `خدمات ${city.nameAr}: أدلة المهن المحلية | ساعدني`
+      ? String(page?.metaTitle || '').trim() || `خدمات ${city.nameAr}: أدلة المهن المحلية | ساعدني`
       : 'مدينة غير موجودة | ساعدني',
     titleEn: city
       ? page?.metaTitleEn || `Services in ${city.nameEn}: local trade guides | Saedni`
       : 'City not found | Saedni',
     descriptionAr: city
-      ? page?.metaDescription || (city.descriptionAr || '').slice(0, 155)
+      ? String(page?.metaDescription || '').trim() || (city.descriptionAr || '').slice(0, 155)
       : '',
     descriptionEn: city
       ? page?.metaDescriptionEn || (city.descriptionEn || '').slice(0, 155)

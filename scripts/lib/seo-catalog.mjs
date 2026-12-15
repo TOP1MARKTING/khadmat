@@ -354,8 +354,8 @@ export function buildSeoCatalog({ services, cities, articles, saPages = [] }) {
     const path = `/services/${s.slug}`
     pages[path] = {
       path,
-      title: `${s.metaTitleAr || s.nameAr} | دليل العميل | ساعدني`,
-      description: s.metaDescriptionAr || s.shortAr || s.nameAr,
+      title: String(s.metaTitleAr || '').trim() || `${s.nameAr} | دليل العميل | ساعدني`,
+      description: String(s.metaDescriptionAr || '').trim() || s.shortAr || s.nameAr,
       image: absoluteImage(s.image),
       robots: 'index,follow',
       type: 'website',
