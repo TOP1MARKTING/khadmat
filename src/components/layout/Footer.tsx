@@ -3,6 +3,7 @@ import { ExternalLink } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { useSiteSettings } from '@/context/SiteSettingsContext'
 import { BrandLogo } from '@/components/BrandLogo'
+import { SocialLinks } from '@/components/layout/SocialLinks'
 
 export function Footer() {
   const { t, lang } = useLanguage()
@@ -38,6 +39,8 @@ export function Footer() {
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/65">
           {lang === 'ar' ? settings.taglineAr : settings.taglineEn}
         </p>
+
+        <SocialLinks className="mt-5" />
 
         <nav className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           {links.map((item) => (

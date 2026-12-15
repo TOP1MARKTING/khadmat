@@ -5,6 +5,7 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import { ContactForm } from '@/components/forms/ContactForm'
 import { Button } from '@/components/ui/Button'
 import { PageBody } from '@/components/pages/PageBody'
+import { SocialLinks } from '@/components/layout/SocialLinks'
 import { getSitePage } from '@/lib/pageRecords'
 import { openWhatsApp } from '@/lib/whatsapp'
 
@@ -136,6 +137,19 @@ export function ContactPage() {
                 <MessageCircle className="size-4" />
                 {t('فتح واتساب الدعم', 'Open support WhatsApp')}
               </Button>
+            </div>
+
+            <div className="mt-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+              <p className="text-sm font-extrabold text-ink">
+                {t('حسابات ساعدني', 'Saedni accounts')}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-muted">
+                {t(
+                  'تابع قناة ساعدني على يوتيوب وحساب إنستغرام.',
+                  'Follow the Saedni YouTube channel and Instagram account.',
+                )}
+              </p>
+              <SocialLinks tone="light" className="mt-3 justify-start" />
             </div>
           </div>
 

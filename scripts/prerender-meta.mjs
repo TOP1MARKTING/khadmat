@@ -252,8 +252,10 @@ const staticPages = [
         { href: '/', label: 'الرئيسية' },
         { href: '/about', label: 'عن ساعدني' },
       ],
-      contactPage?.body ||
-        '<p>هذه صفحة التواصل الرسمية لمنصة ساعدني لأسئلة أدلة الخدمات المنزلية.</p>',
+      `${
+        contactPage?.body ||
+        '<p>هذه صفحة التواصل الرسمية لمنصة ساعدني لأسئلة أدلة الخدمات المنزلية.</p>'
+      }<p>حسابات ساعدني: <a href="https://www.instagram.com/saedniksa/" rel="noopener noreferrer" target="_blank">إنستغرام ساعدني</a> · <a href="https://www.youtube.com/@saedni" rel="noopener noreferrer" target="_blank">قناة ساعدني على يوتيوب</a></p>`,
     ),
   },
   {

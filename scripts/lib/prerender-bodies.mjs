@@ -87,6 +87,10 @@ export function siteChrome(inner, { path = '/' } = {}) {
   <footer class="border-t border-line bg-ink text-white mt-10">
     <div class="container-page py-8 text-sm">
       <p class="font-extrabold">ساعدني</p>
+      <nav class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-white/75" aria-label="حسابات ساعدني">
+        <a href="https://www.instagram.com/saedniksa/" rel="noopener noreferrer" target="_blank">إنستغرام ساعدني</a>
+        <a href="https://www.youtube.com/@saedni" rel="noopener noreferrer" target="_blank">قناة ساعدني على يوتيوب</a>
+      </nav>
       <nav class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-white/75">
         <a href="/services">المهن</a>
         <a href="/blog">المدونة</a>
@@ -543,7 +547,10 @@ export function organizationJsonLd() {
     name: 'ساعدني',
     url: SITE,
     logo: `${SITE}/logo.png`,
-    sameAs: ['https://www.instagram.com/saedniksa/'],
+    sameAs: [
+      'https://www.instagram.com/saedniksa/',
+      'https://www.youtube.com/@saedni',
+    ],
   }
 }
 

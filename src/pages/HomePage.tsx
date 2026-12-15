@@ -22,6 +22,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/siteConfig'
+import { SOCIAL_SAME_AS } from '@/lib/socialLinks'
 import { getCity, getFeaturedCities } from '@/data/cities'
 import { categories } from '@/data/serviceCategories'
 import { saUniquePages } from '@/data/saUniqueContent'
@@ -139,7 +140,7 @@ export function HomePage() {
           name: 'ساعدني',
           url: absoluteUrl('/'),
           logo: absoluteUrl('/logo.png'),
-          sameAs: ['https://www.instagram.com/saedniksa/'],
+          sameAs: [...SOCIAL_SAME_AS],
         }}
       />
       <JsonLd
