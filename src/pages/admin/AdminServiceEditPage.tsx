@@ -1,9 +1,15 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { Eye, History, Save, Trash2 } from 'lucide-react'
 import { useCms } from '@/context/CmsContext'
 import { categories } from '@/data/services'
-import { fileToDataUrl, slugify, type CmsService, type PublishStatus } from '@/lib/cms'
+import {
+  fileToDataUrl,
+  normalizeService,
+  slugify,
+  type CmsService,
+  type PublishStatus,
+} from '@/lib/cms'
 import { listRevisions, type ContentRevision } from '@/lib/revisions'
 import { Button } from '@/components/ui/Button'
 import { FormSuccess, Input, Label, Textarea } from '@/components/ui/Input'
@@ -15,6 +21,34 @@ function linesToList(text: string) {
     .split('\n')
     .map((x) => x.trim())
     .filter(Boolean)
+}
+
+function listToText(list: string[] | undefined) {
+  return (Array.isArray(list) ? list : []).join('\n')
+}
+
+function hasLongCopy(service: Pick<CmsService, 'bodyAr' | 'benefitsAr' | 'stepsAr'>) {
+  return Boolean(
+    String(service.bodyAr || '').trim() ||
+      (service.benefitsAr || []).length ||
+      (service.stepsAr || []).length,
+  )
+}
+
+function applyServiceToForm(
+  service: CmsService,
+  setters: {
+    setForm: (s: CmsService) => void
+    setTypesText: (s: string) => void
+    setBenefitsText: (s: string) => void
+    setStepsText: (s: string) => void
+  },
+) {
+  const next = normalizeService(service)
+  setters.setForm(next)
+  setters.setTypesText(listToText(next.typesAr))
+  setters.setBenefitsText(listToText(next.benefitsAr))
+  setters.setStepsText(listToText(next.stepsAr))
 }
 
 export function AdminServiceEditPage() {
@@ -29,13 +63,54 @@ export function AdminServiceEditPage() {
     [isNew, serviceId, services],
   )
 
-  const [form, setForm] = useState<CmsService>(() => existing || createBlankService())
-  const [typesText, setTypesText] = useState(() => (existing?.typesAr || []).join('\n'))
-  const [benefitsText, setBenefitsText] = useState(() => (existing?.benefitsAr || []).join('\n'))
-  const [stepsText, setStepsText] = useState(() => (existing?.stepsAr || []).join('\n'))
+  const [form, setForm] = useState<CmsService>(() =>
+    existing ? normalizeService(existing) : createBlankService(),
+  )
+  const [typesText, setTypesText] = useState(() => listToText(existing?.typesAr))
+  const [benefitsText, setBenefitsText] = useState(() => listToText(existing?.benefitsAr))
+  const [stepsText, setStepsText] = useState(() => listToText(existing?.stepsAr))
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState('')
   const [revisions, setRevisions] = useState<ContentRevision[]>([])
+  const dirtyRef = useRef(false)
+  const hydratedKeyRef = useRef('')
+
+  // Lite seed boots with empty body/benefits/steps; rehydrate when Firestore/full snapshot arrives.
+  useEffect(() => {
+    if (isNew || !existing) return
+    const key = `${existing.id}:${existing.updatedAt || ''}:${String(existing.bodyAr || '').length}:${(existing.benefitsAr || []).length}:${(existing.stepsAr || []).length}`
+    if (hydratedKeyRef.current === key) return
+
+    const formLacksCopy = !hasLongCopy({
+      bodyAr: form.bodyAr,
+      benefitsAr: linesToList(benefitsText),
+      stepsAr: linesToList(stepsText),
+    })
+    const existingHasCopy = hasLongCopy(existing)
+    const switchedService = existing.id !== form.id
+
+    // Never clobber in-progress edits; only fill empty editor from richer cloud/snapshot data.
+    if (dirtyRef.current && !switchedService) return
+    if (!switchedService && !existingHasCopy && !formLacksCopy) {
+      hydratedKeyRef.current = key
+      return
+    }
+    if (!switchedService && !existingHasCopy && formLacksCopy) {
+      hydratedKeyRef.current = key
+      return
+    }
+    if (!switchedService && existingHasCopy && !formLacksCopy && hydratedKeyRef.current.startsWith(`${existing.id}:`)) {
+      hydratedKeyRef.current = key
+      return
+    }
+
+    applyServiceToForm(existing, { setForm, setTypesText, setBenefitsText, setStepsText })
+    hydratedKeyRef.current = key
+    dirtyRef.current = false
+    setSaved(false)
+    // intentionally omit form field deps — hydrate from `existing` only
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [existing, isNew, serviceId])
 
   useEffect(() => {
     if (!form.id || isNew) return
@@ -44,8 +119,13 @@ export function AdminServiceEditPage() {
 
   if (!isNew && !existing) return <Navigate to="/admin/services" replace />
 
-  const set = <K extends keyof CmsService>(key: K, value: CmsService[K]) => {
+  const markDirty = () => {
+    dirtyRef.current = true
     setSaved(false)
+  }
+
+  const set = <K extends keyof CmsService>(key: K, value: CmsService[K]) => {
+    markDirty()
     setForm((prev) => ({ ...prev, [key]: value }))
   }
 
@@ -67,6 +147,23 @@ export function AdminServiceEditPage() {
     const typesAr = linesToList(typesText)
     const benefitsAr = linesToList(benefitsText)
     const stepsAr = linesToList(stepsText)
+    const bodyAr = String(form.bodyAr || '').trim()
+
+    const prev = existing
+    if (prev) {
+      const wiping: string[] = []
+      if (String(prev.bodyAr || '').trim() && !bodyAr) wiping.push('الشرح الوافي (bodyAr)')
+      if ((prev.benefitsAr || []).length && benefitsAr.length === 0) {
+        wiping.push('المميزات (benefitsAr)')
+      }
+      if ((prev.stepsAr || []).length && stepsAr.length === 0) wiping.push('المراحل (stepsAr)')
+      if (wiping.length) {
+        const ok = window.confirm(
+          `تحذير: الحقول التالية كانت محفوظة وستُمسح عند الحفظ:\n- ${wiping.join('\n- ')}\n\nهل تريد المتابعة؟`,
+        )
+        if (!ok) return
+      }
+    }
 
     const payload: CmsService = {
       ...form,
@@ -75,7 +172,8 @@ export function AdminServiceEditPage() {
       nameEn: form.nameEn || form.nameAr,
       shortEn: form.shortEn || form.shortAr,
       introEn: form.introEn || form.introAr,
-      bodyEn: form.bodyEn || form.bodyAr,
+      bodyAr,
+      bodyEn: form.bodyEn || bodyAr,
       typesAr,
       typesEn: typesAr,
       benefitsAr,
@@ -87,7 +185,9 @@ export function AdminServiceEditPage() {
     }
 
     await upsertService(payload)
-    setForm(payload)
+    applyServiceToForm(payload, { setForm, setTypesText, setBenefitsText, setStepsText })
+    dirtyRef.current = false
+    hydratedKeyRef.current = `${payload.id}:${payload.updatedAt || ''}:${bodyAr.length}:${benefitsAr.length}:${stepsAr.length}`
     setSaved(true)
     if (isNew) navigate(`/admin/services/${payload.id}`, { replace: true })
   }
@@ -221,7 +321,7 @@ export function AdminServiceEditPage() {
               className="mt-1.5 rounded-xl"
               value={typesText}
               onChange={(e) => {
-                setSaved(false)
+                markDirty()
                 setTypesText(e.target.value)
               }}
             />
@@ -233,7 +333,7 @@ export function AdminServiceEditPage() {
               className="mt-1.5 rounded-xl"
               value={benefitsText}
               onChange={(e) => {
-                setSaved(false)
+                markDirty()
                 setBenefitsText(e.target.value)
               }}
             />
@@ -245,7 +345,7 @@ export function AdminServiceEditPage() {
               className="mt-1.5 rounded-xl"
               value={stepsText}
               onChange={(e) => {
-                setSaved(false)
+                markDirty()
                 setStepsText(e.target.value)
               }}
             />
@@ -395,10 +495,11 @@ export function AdminServiceEditPage() {
                     onClick={() => {
                       const snap = r.snapshot as unknown as CmsService
                       if (!snap?.id) return
-                      setForm({ ...snap, id: form.id })
-                      setTypesText((snap.typesAr || []).join('\n'))
-                      setBenefitsText((snap.benefitsAr || []).join('\n'))
-                      setStepsText((snap.stepsAr || []).join('\n'))
+                      applyServiceToForm(
+                        { ...snap, id: form.id },
+                        { setForm, setTypesText, setBenefitsText, setStepsText },
+                      )
+                      dirtyRef.current = true
                       setSaved(false)
                     }}
                   >

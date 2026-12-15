@@ -19,6 +19,7 @@ import {
   loadBuildArticlesSnapshot,
   loadCmsArticles,
   dedupeBySlug,
+  normalizeService,
   saveCmsArticles,
   saveCmsServices,
   type CmsArticle,
@@ -60,12 +61,12 @@ type QueryDoc = { id: string; data: () => Record<string, unknown> }
 function mapServices(docs: QueryDoc[]): CmsService[] {
   return docs.map((d) => {
     const data = d.data() as unknown as CmsService
-    return {
+    return normalizeService({
       ...data,
       id: data.id || d.id,
       // Only explicit draft stays draft — missing/legacy status must remain public.
       status: data.status === 'draft' ? 'draft' : 'published',
-    }
+    })
   })
 }
 
@@ -258,13 +259,39 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       }
     }
 
+    // Admin editor needs full bodies (not services-lite) before/while Firestore loads.
+    let cancelled = false
+    void (async () => {
+      try {
+        const full = await loadFullSeedCmsServices()
+        if (cancelled || !full.length) return
+        setServices((prev) => {
+          // Prefer cloud rows already in state; fill empty long-copy from build snapshot.
+          const byId = new Map(full.map((s) => [s.id, s]))
+          if (!prev.length) return full
+          return prev.map((s) => {
+            const snap = byId.get(s.id)
+            if (!snap) return s
+            const lacksCopy =
+              !String(s.bodyAr || '').trim() &&
+              !(s.benefitsAr || []).length &&
+              !(s.stepsAr || []).length
+            return lacksCopy ? normalizeService({ ...s, ...snap, id: s.id }) : s
+          })
+        })
+      } catch (err) {
+        console.warn(err)
+      }
+    })()
+
     if (!isFirebaseConfigured()) {
       setServicesReady(true)
       setArticlesReady(true)
-      return
+      return () => {
+        cancelled = true
+      }
     }
 
-    let cancelled = false
     let unsubAuth: (() => void) | undefined
 
     void (async () => {

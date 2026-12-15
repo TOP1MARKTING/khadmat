@@ -68,7 +68,7 @@ function uid(prefix: string) {
   return `${prefix}_${Math.random().toString(36).slice(2, 10)}`
 }
 
-function normalizeService(s: CmsService): CmsService {
+export function normalizeService(s: CmsService): CmsService {
   return {
     ...s,
     status: s.status === 'draft' ? 'draft' : 'published',
