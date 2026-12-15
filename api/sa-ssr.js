@@ -144,8 +144,16 @@ export default async function handler(req, res) {
 
     const relatedInCity = sameCityLinks(allPages, page, 8)
     const path = `/sa/${page.citySlug}/${page.serviceSlug}`
-    const title = `دليل ${page.serviceNameAr || serviceSlug} في ${page.cityNameAr || citySlug} | ساعدني`
-    const description = String(page.introAr || '').replace(/\s+/g, ' ').trim().slice(0, 155)
+    const title =
+      String(page.metaTitle || '').trim() ||
+      `دليل ${page.serviceNameAr || serviceSlug} في ${page.cityNameAr || citySlug} | ساعدني`
+    const description = (
+      String(page.metaDescription || '').trim() ||
+      String(page.introAr || '')
+    )
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 155)
     const preview = isVercelPreviewHost(req)
     const robots = preview ? 'noindex,nofollow' : 'index,follow'
 

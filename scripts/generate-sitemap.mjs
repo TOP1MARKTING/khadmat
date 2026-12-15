@@ -97,14 +97,17 @@ function cityLastmod(slug) {
 }
 
 function saLastmod(page) {
+  const cms = pageById.get(saPageId(page.citySlug, page.serviceSlug))
+  const fromCms = isoDay(cms?.updatedAt || '', '')
   const fromData = isoDay(page.updatedAt || '', '')
-  const introNeedle = String(page.introAr || '')
+  const introNeedle = String(cms?.body || page.introAr || '')
+    .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 56)
   const fromIntro =
     introNeedle.length >= 24 ? gitPickaxeDay(root, saFile, introNeedle) : ''
-  return maxDay(fromData, fromIntro) || FALLBACK_DAY
+  return maxDay(fromCms, fromData, fromIntro) || FALLBACK_DAY
 }
 
 function articleLastmod(article) {
@@ -230,15 +233,25 @@ const serviceBySlug = new Map(services.map((s) => [s.slug, s]))
 const saEnriched = saUnique.map((p, i) => {
   const city = cityBySlug.get(p.citySlug)
   const service = serviceBySlug.get(p.serviceSlug)
+  const cms = pageById.get(saPageId(p.citySlug, p.serviceSlug))
+  const cmsBody = String(cms?.body || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
   return {
     ...p,
+    // Admin CMS body wins at build time so /api/sa-ssr serves published copy.
+    introAr: cmsBody || p.introAr,
+    title: cms?.title || '',
+    metaTitle: cms?.metaTitle || '',
+    metaDescription: cms?.metaDescription || '',
     cityNameAr: city?.nameAr || p.citySlug,
     cityDescriptionAr: city?.descriptionAr || '',
     cityBodyAr: city?.bodyAr || '',
     serviceNameAr: service?.nameAr || p.serviceSlug,
     serviceIntroAr: service?.introAr || service?.shortAr || '',
     serviceShortAr: service?.shortAr || '',
-    image: service?.image || '/images/hero/hero-11-contracting-desktop.jpg',
+    image: cms?.image || service?.image || '/images/hero/hero-11-contracting-desktop.jpg',
     updatedAt: saDays[i] || FALLBACK_DAY,
   }
 })
