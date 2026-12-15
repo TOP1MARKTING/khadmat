@@ -153,7 +153,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
             saveCmsServices(next)
             setCmsSource(list.length ? 'hybrid' : 'local')
           } else if (list.length === 0) {
-            setServices([])
+            // Do not wipe the editor catalog on an empty/late snapshot — keep seed/full bodies.
             setCmsSource('firebase')
           } else {
             setServices(list)
