@@ -46,8 +46,8 @@ export function LocationsPage() {
             <Link className="text-brand hover:underline" to="/blog">
               {t('المدونة', 'Blog')}
             </Link>
-            <Link className="text-brand hover:underline" to="/services/general-contracting">
-              {t('المقاولات العامة', 'General contracting')}
+            <Link className="text-brand hover:underline" to="/services/apartment-finishing">
+              {t('تشطيب الشقق', 'Apartment finishing')}
             </Link>
           </p>
         </div>

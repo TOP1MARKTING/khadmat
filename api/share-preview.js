@@ -54,6 +54,13 @@ export default function handler(req, res) {
   const incoming = typeof req.url === 'string' ? req.url : '/'
   const url = new URL(incoming, 'https://www.saedniksa.com')
   const path = normalizePath(url.searchParams.get('path') || '/')
+  if (/\.[a-zA-Z0-9]{1,8}$/.test(path)) {
+    res.statusCode = 404
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+    res.setHeader('Cache-Control', 'public, max-age=60')
+    res.end('not found')
+    return
+  }
   const catalog = loadCatalog()
   const saUnique = loadSaUnique()
   const uniqueKeys = new Set(

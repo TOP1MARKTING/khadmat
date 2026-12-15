@@ -5,22 +5,25 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { extractCities, extractServices } from './lib/seo-catalog.mjs'
+import { extractCities, extractSaUnique } from './lib/seo-catalog.mjs'
+import { loadGeneratedServices } from './lib/cms-snapshot.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
-const servicesSrc = readFileSync(join(root, 'src/data/services.ts'), 'utf8')
 const citiesSrc = readFileSync(join(root, 'src/data/cities.ts'), 'utf8')
+const saSrc = readFileSync(join(root, 'src/data/saUniqueContent.ts'), 'utf8')
 const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8')
 
-const services = extractServices(servicesSrc, { minBody: 0 })
+const services = loadGeneratedServices(root)
+const publishedSlugs = new Set(services.map((service) => service.slug))
 const cities = extractCities(citiesSrc).filter((c) => c.regionSlug)
+const saCount = extractSaUnique(saSrc).filter((page) => publishedSlugs.has(page.serviceSlug)).length
 
-assert.equal(services.length, 27, 'expected 27 services')
-assert.equal((sitemap.match(/\/services\//g) || []).length, 27, 'sitemap services')
+assert.ok(services.length > 0, 'expected published professions from the admin store')
+assert.equal((sitemap.match(/\/services\//g) || []).length, services.length, 'sitemap services')
 assert.equal((sitemap.match(/\/locations\//g) || []).length, 24, 'sitemap cities')
 assert.ok(sitemap.includes('<lastmod>'), 'sitemap lastmod')
-assert.equal((sitemap.match(/\/sa\//g) || []).length, 43, 'sitemap /sa urls')
+assert.equal((sitemap.match(/\/sa\//g) || []).length, saCount, 'sitemap /sa urls')
 assert.ok(
   !/\/sa\/[^/<]+\/[^/<]+\/[^/<]+/.test(sitemap),
   'sitemap must not list legacy 3-segment /sa URLs',

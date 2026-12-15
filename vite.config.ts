@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -25,8 +26,30 @@ function imageHashRewrite(): Plugin {
   }
 }
 
+function cmsSnapshotReady(): Plugin {
+  const required = [
+    'src/data/generated/services.json',
+    'src/data/generated/services-lite.json',
+    'src/data/generated/articles.json',
+    'src/data/generated/articles-lite.json',
+    'src/data/generated/media.json',
+    'src/data/generated/pages.json',
+  ]
+  return {
+    name: 'cms-snapshot-ready',
+    buildStart() {
+      const missing = required.filter((file) => !existsSync(file))
+      if (missing.length) {
+        throw new Error(
+          `CMS snapshot missing (${missing.join(', ')}). Run node scripts/sync-cms.mjs`,
+        )
+      }
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), imageHashRewrite()],
+  plugins: [react(), tailwindcss(), imageHashRewrite(), cmsSnapshotReady()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

@@ -54,6 +54,15 @@ function toAbsoluteImage(src?: string) {
   return absoluteUrl(path.startsWith('/') ? path : `/${path}`)
 }
 
+function imageMime(src: string) {
+  const path = src.split('?')[0].toLowerCase()
+  if (path.endsWith('.png')) return 'image/png'
+  if (path.endsWith('.webp')) return 'image/webp'
+  if (path.endsWith('.gif')) return 'image/gif'
+  if (path.endsWith('.avif')) return 'image/avif'
+  return 'image/jpeg'
+}
+
 function isPreviewHost() {
   if (typeof window === 'undefined') return false
   const host = window.location.hostname.toLowerCase()
@@ -95,6 +104,7 @@ export function usePageMeta({
     upsertMeta('property', 'og:type', ogType)
     upsertMeta('property', 'og:image', imageUrl)
     upsertMeta('property', 'og:image:secure_url', imageUrl)
+    upsertMeta('property', 'og:image:type', imageMime(imageUrl))
     upsertMeta('property', 'og:image:width', '1200')
     upsertMeta('property', 'og:image:height', '630')
     upsertMeta('property', 'og:image:alt', title)

@@ -3,7 +3,7 @@
  * Includes services, cities, articles, and indexable /sa unique pages.
  * Sitemap locs are percent-encoded (Arabic-safe).
  */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -13,6 +13,8 @@ import {
   extractServices,
   sitemapLoc,
 } from './lib/seo-catalog.mjs'
+import { loadGeneratedArticles, loadGeneratedPages, loadGeneratedServices } from './lib/cms-snapshot.mjs'
+import { cityPageId, saPageId } from './lib/page-defaults.mjs'
 import { extractPriceGuides } from './lib/extract-price-guides.mjs'
 import {
   gitFileDay,
@@ -40,27 +42,23 @@ const priceJson = `${JSON.stringify(priceGuides, null, 2)}\n`
 writeFileSync(resolve(root, 'public/price-guides.json'), priceJson, 'utf8')
 writeFileSync(resolve(root, 'api/price-guides.json'), priceJson, 'utf8')
 
-const services = extractServices(servicesSrc, { minBody: 0 })
+const services = loadGeneratedServices(root)
+const publishedSlugs = new Set(services.map((service) => service.slug))
 const cities = extractCities(citiesSrc)
-const saUnique = extractSaUnique(saSrc)
-if (services.length !== 27) {
-  console.warn(`WARNING: expected 27 services, found ${services.length}`)
-}
+const saUnique = extractSaUnique(saSrc).filter((page) => publishedSlugs.has(page.serviceSlug))
+const serviceHistory = extractServices(servicesSrc, { minBody: 0 }).map((service) => service.slug)
 
-let articles = []
-const articlesPath = resolve(root, 'src/data/generated/articles.json')
-if (existsSync(articlesPath)) {
-  try {
-    articles = JSON.parse(readFileSync(articlesPath, 'utf8')).articles || []
-  } catch {
-    articles = []
-  }
+const articles = loadGeneratedArticles(root)
+const pages = loadGeneratedPages(root)
+const pageById = new Map(pages.map((page) => [page.id, page]))
+
+function pageDay(id, fallback = '') {
+  return isoDay(pageById.get(id)?.updatedAt || '', '') || fallback
 }
 
 /** Fallback only when git history is unavailable (e.g. shallow clone). */
 const FALLBACK_DAY = '2026-11-18'
 
-const servicesFile = 'src/data/services.ts'
 const citiesFile = 'src/data/cities.ts'
 const saFile = 'src/data/saUniqueContent.ts'
 const pricesFile = 'src/data/servicePriceGuides.ts'
@@ -70,7 +68,6 @@ function serviceLastmod(slug) {
     services.find((s) => s.slug === slug)?.updatedAt || '',
     '',
   )
-  const fromGit = gitPickaxeDay(root, servicesFile, `slug: '${slug}'`)
   // Only the slug's price-guide block — never the whole prices file day
   const fromPrices = priceGuides[slug]
     ? maxDay(
@@ -78,7 +75,7 @@ function serviceLastmod(slug) {
         gitPickaxeDay(root, pricesFile, `"${slug}":`),
       )
     : ''
-  return maxDay(fromData, fromGit, fromPrices) || FALLBACK_DAY
+  return maxDay(fromData, fromPrices) || FALLBACK_DAY
 }
 
 function cityLastmod(slug) {
@@ -129,6 +126,7 @@ const staticPaths = [
     path: '/',
     lastmod:
       maxDay(
+        pageDay('home'),
         gitFileDay(root, 'src/pages/HomePage.tsx'),
         ...serviceDays,
         ...cityDays,
@@ -146,11 +144,12 @@ const staticPaths = [
   },
   {
     path: '/about',
-    lastmod: gitFileDay(root, 'src/pages/AboutPage.tsx') || FALLBACK_DAY,
+    lastmod: maxDay(pageDay('about'), gitFileDay(root, 'src/pages/AboutPage.tsx')) || FALLBACK_DAY,
   },
   {
     path: '/contact',
-    lastmod: gitFileDay(root, 'src/pages/ContactPage.tsx') || FALLBACK_DAY,
+    lastmod:
+      maxDay(pageDay('contact'), gitFileDay(root, 'src/pages/ContactPage.tsx')) || FALLBACK_DAY,
   },
   {
     path: '/blog',
@@ -178,7 +177,7 @@ const urls = [
   })),
   ...cities.map((c, i) => ({
     path: `/locations/${c.slug}`,
-    lastmod: cityDays[i],
+    lastmod: maxDay(pageDay(cityPageId(c.slug)), cityDays[i]) || cityDays[i],
   })),
   ...articles.map((a, i) => ({
     path: `/blog/${a.slug}`,
@@ -186,7 +185,7 @@ const urls = [
   })),
   ...saUnique.map((p, i) => ({
     path: `/sa/${p.citySlug}/${p.serviceSlug}`,
-    lastmod: saDays[i],
+    lastmod: maxDay(pageDay(saPageId(p.citySlug, p.serviceSlug)), saDays[i]) || saDays[i],
   })),
 ]
 
@@ -262,9 +261,24 @@ const catalog = buildSeoCatalog({
 })
 
 // Override titles/descriptions to new templates
-catalog['/'].title = 'ساعدني | أدلة المهن والخدمات في السعودية'
+const homePage = pageById.get('home')
+catalog['/'].title = homePage?.metaTitle || 'خدمات منزلية في السعودية: دهانات وتشطيب وصيانة'
 catalog['/'].description =
-  'ساعدني مرجع معرفي سعودي لأدلة المهن والخدمات المنزلية: نطاق الشغل، علامات الجودة، ونطاقات الأسعار قبل الاتفاق.'
+  homePage?.metaDescription ||
+  'أدلة خدمات المنزل في السعودية: الدهانات، التشطيب، كشف التسرب، النظافة، تجميع الأثاث، وصيانة الأجهزة. افهم نطاق الشغل قبل الاتفاق.'
+if (homePage?.image) catalog['/'].image = homePage.image
+const aboutPage = pageById.get('about')
+if (aboutPage) {
+  catalog['/about'].title = aboutPage.metaTitle || catalog['/about'].title
+  catalog['/about'].description = aboutPage.metaDescription || catalog['/about'].description
+  if (aboutPage.image) catalog['/about'].image = aboutPage.image
+}
+const contactPage = pageById.get('contact')
+if (contactPage) {
+  catalog['/contact'].title = contactPage.metaTitle || catalog['/contact'].title
+  catalog['/contact'].description = contactPage.metaDescription || catalog['/contact'].description
+  if (contactPage.image) catalog['/contact'].image = contactPage.image
+}
 catalog['/services'].title = 'أدلة المهن والخدمات في السعودية | ساعدني'
 catalog['/services'].description =
   'تصفّح 27 دليلًا في التشييد والتشطيب، صيانة المنازل، النظافة، والنقل — لفهم نطاق الشغل قبل التنفيذ.'
@@ -281,8 +295,11 @@ for (const s of services) {
 }
 for (const c of cities) {
   const path = `/locations/${c.slug}`
+  const page = pageById.get(cityPageId(c.slug))
   if (catalog[path]) {
-    catalog[path].title = cityTitle(c.nameAr)
+    catalog[path].title = page?.metaTitle || cityTitle(c.nameAr)
+    if (page?.metaDescription) catalog[path].description = page.metaDescription
+    if (page?.image) catalog[path].image = page.image
   }
 }
 for (const a of articles) {
@@ -297,12 +314,17 @@ for (const a of articles) {
 }
 for (const p of saEnriched) {
   const path = `/sa/${p.citySlug}/${p.serviceSlug}`
+  const page = pageById.get(saPageId(p.citySlug, p.serviceSlug))
   if (catalog[path]) {
-    catalog[path].title = `دليل ${p.serviceNameAr} في ${p.cityNameAr} | ساعدني`
-    catalog[path].description = String(p.introAr || '')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 155)
+    catalog[path].title =
+      page?.metaTitle || `دليل ${p.serviceNameAr} في ${p.cityNameAr} | ساعدني`
+    catalog[path].description =
+      page?.metaDescription ||
+      String(p.introAr || '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 155)
+    if (page?.image) catalog[path].image = page.image
     catalog[path].robots = 'index,follow'
     catalog[path].type = 'website'
   }
@@ -339,6 +361,7 @@ export const SA_INDEXABLE = new Set(${JSON.stringify(saIndexableKeys)});
 export const SA_CITY_SLUGS = new Set(${JSON.stringify(citySlugs)});
 export const SA_CITY_REGIONS = ${JSON.stringify(cityRegions)};
 export const SERVICE_SLUGS = new Set(${JSON.stringify(serviceSlugs)});
+export const SERVICE_HISTORY = new Set(${JSON.stringify(serviceHistory)});
 `
 writeFileSync(resolve(root, 'path-allowlist.js'), allowlistJs, 'utf8')
 

@@ -6,7 +6,7 @@
     },
     {
       "path": "/services",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-12-14"
     },
     {
       "path": "/locations",
@@ -18,7 +18,7 @@
     },
     {
       "path": "/contact",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-12-15"
     },
     {
       "path": "/blog",
@@ -33,112 +33,48 @@
       "lastmod": "2026-12-07"
     },
     {
-      "path": "/services/general-contracting",
-      "lastmod": "2026-12-07"
-    },
-    {
       "path": "/services/apartment-finishing",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/ceramic-installation",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/painting",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/marble-porcelain",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/gypsum-board",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/waterproofing",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/renovation",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/plumbing",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/electrical",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/air-conditioning",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-12-14"
     },
     {
       "path": "/services/appliance-repair",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/leak-detection",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/home-cleaning",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/office-cleaning",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/upholstery-cleaning",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/water-tank-cleaning",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/post-construction-cleaning",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/pest-control",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/furniture-moving",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/packing",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/furniture-assembly",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/office-relocation",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/storage",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/services/landscaping",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-12-14"
     },
     {
       "path": "/services/facility-management",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-12-14"
     },
     {
-      "path": "/services/commercial-maintenance",
-      "lastmod": "2026-12-07"
+      "path": "/services/furniture-assembly",
+      "lastmod": "2026-12-14"
+    },
+    {
+      "path": "/services/leak-detection",
+      "lastmod": "2026-12-14"
+    },
+    {
+      "path": "/services/marble-porcelain",
+      "lastmod": "2026-12-14"
+    },
+    {
+      "path": "/services/office-cleaning",
+      "lastmod": "2026-12-14"
+    },
+    {
+      "path": "/services/painting",
+      "lastmod": "2026-12-14"
+    },
+    {
+      "path": "/services/post-construction-cleaning",
+      "lastmod": "2026-12-14"
+    },
+    {
+      "path": "/services/renovation",
+      "lastmod": "2026-12-14"
+    },
+    {
+      "path": "/services/upholstery-cleaning",
+      "lastmod": "2026-12-14"
     },
     {
       "path": "/locations/riyadh",
@@ -237,6 +173,10 @@
       "lastmod": "2026-12-07"
     },
     {
+      "path": "/blog/الرخام-أم-البورسلان-للمطبخ-والحمام-في-السعودية",
+      "lastmod": "2026-12-14"
+    },
+    {
       "path": "/blog/تركيب-بلاط-وسيراميك-في-بريدة",
       "lastmod": "2026-12-12"
     },
@@ -290,10 +230,6 @@
     },
     {
       "path": "/blog/أنواع-الجبس-بورد-والأسقف-المعلقة-في-السعودية",
-      "lastmod": "2026-12-07"
-    },
-    {
-      "path": "/blog/الرخام-أم-البورسلان-للمطبخ-والحمام-في-السعودية",
       "lastmod": "2026-12-07"
     },
     {
@@ -357,23 +293,7 @@
       "lastmod": "2026-12-01"
     },
     {
-      "path": "/sa/riyadh/plumbing",
-      "lastmod": "2026-12-08"
-    },
-    {
       "path": "/sa/riyadh/painting",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/riyadh/air-conditioning",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/riyadh/home-cleaning",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/riyadh/furniture-moving",
       "lastmod": "2026-12-08"
     },
     {
@@ -381,31 +301,7 @@
       "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/riyadh/general-contracting",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/riyadh/pest-control",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/jeddah/plumbing",
-      "lastmod": "2026-12-08"
-    },
-    {
       "path": "/sa/jeddah/painting",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/jeddah/air-conditioning",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/jeddah/home-cleaning",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/jeddah/furniture-moving",
       "lastmod": "2026-12-08"
     },
     {
@@ -413,31 +309,7 @@
       "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/jeddah/general-contracting",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/jeddah/pest-control",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/makkah/plumbing",
-      "lastmod": "2026-12-08"
-    },
-    {
       "path": "/sa/makkah/painting",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/makkah/air-conditioning",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/makkah/home-cleaning",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/makkah/furniture-moving",
       "lastmod": "2026-12-08"
     },
     {
@@ -445,31 +317,7 @@
       "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/makkah/general-contracting",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/makkah/pest-control",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/madinah/plumbing",
-      "lastmod": "2026-12-08"
-    },
-    {
       "path": "/sa/madinah/painting",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/madinah/air-conditioning",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/madinah/home-cleaning",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/madinah/furniture-moving",
       "lastmod": "2026-12-08"
     },
     {
@@ -477,55 +325,11 @@
       "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/madinah/general-contracting",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/madinah/pest-control",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/dammam/plumbing",
-      "lastmod": "2026-12-08"
-    },
-    {
       "path": "/sa/dammam/painting",
       "lastmod": "2026-12-08"
     },
     {
-      "path": "/sa/dammam/air-conditioning",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/dammam/home-cleaning",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/dammam/furniture-moving",
-      "lastmod": "2026-12-08"
-    },
-    {
       "path": "/sa/dammam/apartment-finishing",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/dammam/general-contracting",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/dammam/pest-control",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/dhahran/water-tank-cleaning",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/al-baha/pest-control",
-      "lastmod": "2026-12-08"
-    },
-    {
-      "path": "/sa/jeddah/water-tank-cleaning",
       "lastmod": "2026-12-08"
     }
   ]

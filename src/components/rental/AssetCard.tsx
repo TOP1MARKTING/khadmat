@@ -6,7 +6,7 @@ import {
   type DigitalAsset,
 } from '@/data/assets'
 import { getCity } from '@/data/cities'
-import { getService } from '@/data/services'
+import { useCms } from '@/context/CmsContext'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 
@@ -19,7 +19,8 @@ function toneFor(status: DigitalAsset['status']) {
 
 export function AssetCard({ asset }: { asset: DigitalAsset }) {
   const { t, lang } = useLanguage()
-  const service = getService(asset.serviceSlug)
+  const { getServiceBySlug } = useCms()
+  const service = getServiceBySlug(asset.serviceSlug)
   const city = getCity(asset.citySlug)
   if (!service || !city) return null
 

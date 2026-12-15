@@ -18,6 +18,7 @@ import {
   SA_CITY_SLUGS,
   SA_CITY_REGIONS,
   SERVICE_SLUGS,
+  SERVICE_HISTORY,
 } from './path-allowlist.js'
 
 const SHARE_BOTS =
@@ -120,6 +121,8 @@ function handleSaPath(pathname, url) {
     Boolean(SA_CITY_SLUGS && SA_CITY_SLUGS.has(slug))
   const knownService = (slug) =>
     Boolean(SERVICE_SLUGS && SERVICE_SLUGS.has(slug))
+  const historicalService = (slug) =>
+    Boolean(SERVICE_HISTORY && SERVICE_HISTORY.has(slug))
 
   const legacy = path.match(/^\/sa\/([^/]+)\/([^/]+)\/([^/]+)\/?$/)
   if (legacy) {
@@ -130,6 +133,9 @@ function handleSaPath(pathname, url) {
     }
     if (knownCity(city) && knownService(service)) {
       return redirect301(url, `/services/${service}`)
+    }
+    if (knownCity(city) && historicalService(service)) {
+      return redirect301(url, '/services')
     }
     return notFound()
   }
@@ -143,6 +149,9 @@ function handleSaPath(pathname, url) {
     }
     if (knownCity(city) && knownService(service)) {
       return redirect301(url, `/services/${service}`)
+    }
+    if (knownCity(city) && historicalService(service)) {
+      return redirect301(url, '/services')
     }
     return notFound()
   }
@@ -256,6 +265,16 @@ export default function middleware(request) {
     return saResponse
   }
 
+  const servicePage = decodePath(pathname).match(/^\/services\/([^/]+)$/)
+  if (
+    servicePage &&
+    SERVICE_HISTORY &&
+    SERVICE_HISTORY.has(servicePage[1]) &&
+    !(SERVICE_SLUGS && SERVICE_SLUGS.has(servicePage[1]))
+  ) {
+    return redirect301(url, '/services')
+  }
+
   if (!isAllowed(pathname)) {
     return notFound()
   }
@@ -297,6 +316,12 @@ export default function middleware(request) {
     res.headers.set('x-robots-tag', 'noindex, nofollow, noarchive')
     res.headers.set('cache-control', 'private, no-store')
     return res
+  }
+
+  // WhatsApp/Facebook/Twitter fetch og:image with the same crawler UA.
+  // Those requests must receive the image bytes, not the HTML share card.
+  if (isStaticAsset(pathname) || isStaticAsset(decodePath(pathname))) {
+    return next()
   }
 
   if (SHARE_BOTS.test(ua)) {

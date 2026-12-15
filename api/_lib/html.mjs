@@ -59,6 +59,17 @@ export function absoluteImage(src) {
   return absoluteUrl(s.startsWith('/') ? s : `/${s}`)
 }
 
+export function imageMime(src) {
+  const path = String(src || '')
+    .split('?')[0]
+    .toLowerCase()
+  if (path.endsWith('.png')) return 'image/png'
+  if (path.endsWith('.webp')) return 'image/webp'
+  if (path.endsWith('.gif')) return 'image/gif'
+  if (path.endsWith('.avif')) return 'image/avif'
+  return 'image/jpeg'
+}
+
 /** Strip leftover CMS rental notices from article bodies. */
 export function stripRentalHtml(html) {
   return String(html || '')
@@ -143,6 +154,7 @@ export function injectHead(html, page) {
   <meta property="og:description" content="${esc(page.description)}" />
   <meta property="og:image" content="${esc(image)}" />
   <meta property="og:image:secure_url" content="${esc(image)}" />
+  <meta property="og:image:type" content="${esc(imageMime(image))}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="${esc(imageAlt)}" />

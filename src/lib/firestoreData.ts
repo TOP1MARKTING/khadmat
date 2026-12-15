@@ -36,6 +36,7 @@ export const COL = {
   cities: 'cities',
   assets: 'digitalAssets',
   media: 'mediaLibrary',
+  pages: 'pages',
   settings: 'settings',
   meta: 'meta',
 } as const

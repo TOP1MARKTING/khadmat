@@ -4,6 +4,8 @@ import { useSiteSettings } from '@/context/SiteSettingsContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { ContactForm } from '@/components/forms/ContactForm'
 import { Button } from '@/components/ui/Button'
+import { PageBody } from '@/components/pages/PageBody'
+import { getSitePage } from '@/lib/pageRecords'
 import { openWhatsApp } from '@/lib/whatsapp'
 
 const PURPOSES = [
@@ -39,32 +41,48 @@ const PURPOSES = [
 export function ContactPage() {
   const { t } = useLanguage()
   const { settings } = useSiteSettings()
+  const contactPage = getSitePage('contact')
 
   usePageMeta({
-    titleAr: 'تواصل ودعم مع فريق ساعدني | واتساب',
-    titleEn: 'Contact Saedni support | WhatsApp help',
+    titleAr: contactPage?.metaTitle || 'تواصل مع ساعدني | أدلة الخدمات المنزلية',
+    titleEn: contactPage?.metaTitleEn || 'Contact Saedni | Home service guides',
     descriptionAr:
-      'تواصل مع ساعدني للدعم، اقتراح المحتوى، أو تصحيح معلومات الأدلة — عبر واتساب المعتمد وقنوات المنصة.',
+      contactPage?.metaDescription ||
+      'صفحة التواصل الرسمية لساعدني: أسئلة أدلة الخدمات المنزلية، تصحيح المعلومات، واقتراح محتوى. القناة المعتمدة واتساب، والرد خلال يوم عمل.',
     descriptionEn:
-      'Contact Saedni for support, content suggestions, or guide corrections — via the approved WhatsApp channel and platform forms.',
+      contactPage?.metaDescriptionEn ||
+      'Official Saedni contact page for home-service guide questions, corrections, and content suggestions.',
     canonicalPath: '/contact',
+    image: contactPage?.image,
   })
 
   return (
     <div className="section-pad">
       <div className="container-page">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <p className="eyebrow mb-3">{t('دعم ساعدني', 'Saedni support')}</p>
-            <h1 className="heading-display">{t('تواصل معنا', 'Contact us')}</h1>
-            <p className="body-lead mt-4">
-              {t(
-                'هذي الصفحة لدعم منصة ساعدني: أسئلة عن الاستخدام، اقتراح محتوى أو مهن، وتصحيح معلومات في الأدلة. مش صفحة طلب مواقع أو حجز خدمات.',
-                'This page is for Saedni support: usage questions, content or trade suggestions, and correcting guide information. It is not for website requests or service booking.',
-              )}
-            </p>
+        <div className="max-w-3xl">
+          <p className="eyebrow mb-3">{t('دعم ساعدني', 'Saedni support')}</p>
+          <h1 className="heading-display">
+            {t(contactPage?.title || 'تواصل مع ساعدني', contactPage?.titleEn || 'Contact Saedni')}
+          </h1>
+          <PageBody
+            html={
+              contactPage?.body ||
+              '<p>هذه صفحة التواصل الرسمية لمنصة ساعدني لأسئلة أدلة الخدمات المنزلية وتصحيح المعلومات واقتراح المحتوى.</p>'
+            }
+            className="mt-4 space-y-4 text-sm leading-relaxed text-muted sm:text-base [&_p]:leading-relaxed"
+          />
+          {contactPage?.image ? (
+            <img
+              src={contactPage.image}
+              alt={contactPage.title}
+              className="mt-6 aspect-[16/9] w-full rounded-2xl object-cover ring-1 ring-line"
+            />
+          ) : null}
+        </div>
 
-            <div className="mt-8 space-y-3">
+        <div className="mt-10 grid gap-10 lg:grid-cols-2">
+          <div>
+            <div className="space-y-3">
               {PURPOSES.map((item) => {
                 const Icon = item.icon
                 return (
@@ -100,8 +118,8 @@ export function ContactPage() {
               </p>
               <p className="mt-2 text-xs leading-relaxed text-muted">
                 {t(
-                  'عادةً نرد خلال يوم عمل. نسبة التصميم والإشراف لـ Top1Markting مذكورة في تذييل الموقع — الغرض هنا دعم ساعدني المعرفي.',
-                  'We usually reply within one business day. Design credit for Top1Markting stays in the site footer — this page is for Saedni knowledge support.',
+                  'عادةً نرد خلال يوم عمل. هذه الصفحة لدعم أدلة ساعدني، وليست لاستقبال طلبات تنفيذ أو حجوزات.',
+                  'We usually reply within one business day. This page supports Saedni guides and does not take execution requests or bookings.',
                 )}
               </p>
               <Button

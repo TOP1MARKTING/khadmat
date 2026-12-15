@@ -3,20 +3,24 @@ import { useLanguage } from '@/context/LanguageContext'
 import { useCms } from '@/context/CmsContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getCity, cities } from '@/data/cities'
-import { categories, getPopularServices, services } from '@/data/services'
+import { categories } from '@/data/services'
 import { localServiceHref } from '@/lib/saLinks'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/siteConfig'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { NotFoundPage } from './NotFoundPage'
 import { ResponsivePicture } from '@/components/media/ResponsivePicture'
+import { PageBody } from '@/components/pages/PageBody'
+import { getCityPage } from '@/lib/pageRecords'
 
 export function CityPage() {
   const { citySlug } = useParams()
   const { t, lang } = useLanguage()
-  const { publishedArticles } = useCms()
+  const { publishedArticles, publishedServices } = useCms()
   const city = getCity(citySlug || '')
-  const popular = getPopularServices()
+  const page = city ? getCityPage(city.slug) : undefined
+  const services = publishedServices()
+  const popular = services.filter((service) => service.popular)
   const cityArticles = city
     ? publishedArticles()
         .filter((a) => !a.citySlug || a.citySlug === city.slug)
@@ -25,24 +29,24 @@ export function CityPage() {
 
   usePageMeta({
     titleAr: city
-      ? `خدمات ${city.nameAr}: أدلة المهن المحلية | ساعدني`
+      ? page?.metaTitle || `خدمات ${city.nameAr}: أدلة المهن المحلية | ساعدني`
       : 'مدينة غير موجودة | ساعدني',
     titleEn: city
-      ? `Services in ${city.nameEn}: local trade guides | Saedni`
+      ? page?.metaTitleEn || `Services in ${city.nameEn}: local trade guides | Saedni`
       : 'City not found | Saedni',
     descriptionAr: city
-      ? (city.descriptionAr || '').slice(0, 155)
+      ? page?.metaDescription || (city.descriptionAr || '').slice(0, 155)
       : '',
     descriptionEn: city
-      ? (city.descriptionEn || '').slice(0, 155)
+      ? page?.metaDescriptionEn || (city.descriptionEn || '').slice(0, 155)
       : '',
     canonicalPath: city ? `/locations/${city.slug}` : undefined,
-    image: city?.image,
+    image: page?.image || city?.image,
   })
 
   if (!city) return <NotFoundPage />
 
-  const body = lang === 'ar' ? city.bodyAr : city.bodyEn
+  const body = lang === 'ar' ? page?.body || city.bodyAr : city.bodyEn
 
   return (
     <div>
@@ -58,7 +62,7 @@ export function CityPage() {
       />
       <section className="relative overflow-hidden border-b border-line">
         <ResponsivePicture
-          src={city.image}
+          src={page?.image || city.image}
           alt={lang === 'ar' ? city.nameAr : city.nameEn}
           width={1400}
           height={900}
@@ -73,7 +77,7 @@ export function CityPage() {
             {lang === 'ar' ? city.regionAr : city.regionEn}
           </p>
           <h1 className="heading-display !text-white">
-            {t(`خدمات في ${city.nameAr}`, `Services in ${city.nameEn}`)}
+            {t(page?.title || `خدمات ${city.nameAr}`, page?.titleEn || `Services in ${city.nameEn}`)}
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
             {lang === 'ar' ? city.descriptionAr : city.descriptionEn}
@@ -93,11 +97,10 @@ export function CityPage() {
             <SectionHeading
               title={t(`دليل محلي لـ ${city.nameAr}`, `Local guide for ${city.nameEn}`)}
             />
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted sm:text-base">
-              {body.split(/\n\n+/).map((para) => (
-                <p key={para.slice(0, 24)}>{para}</p>
-              ))}
-            </div>
+            <PageBody
+              html={body || ''}
+              className="mt-6 space-y-4 text-sm leading-relaxed text-muted sm:text-base"
+            />
           </section>
         ) : null}
 

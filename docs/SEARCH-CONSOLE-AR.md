@@ -17,7 +17,7 @@
 ## Deploy Hook (مقالات Firebase)
 
 1. في Vercel → Project → Settings → Git → Deploy Hooks: أنشئ Hook باسم `article-publish`.
-2. ضع الرابط في متغير البيئة: `VITE_VERCEL_DEPLOY_HOOK`
-3. عند نشر مقال من الأدمن يُستدعى الـ Hook تلقائيًا لإعادة البناء وprerender لـ `/blog/{slug}`.
+2. ضع الرابط في متغير البيئة على السيرفر: `VERCEL_DEPLOY_HOOK` (ويُقبل `VITE_VERCEL_DEPLOY_HOOK` كاسم احتياطي).
+3. عند نشر أو إلغاء نشر أو تعديل مهنة أو مقال أو صورة من الأدمن يُستدعى الـ Hook بعد 60 ثانية من آخر حفظ، مرة واحدة. فشل البناء يظهر في لوحة الأدمن.
 
 `robots.txt` يشير للخريطة. المسودات محمية بقواعد Firestore + عدم العرض العام.

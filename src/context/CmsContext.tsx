@@ -18,7 +18,6 @@ import {
   loadBuildArticlesLite,
   loadBuildArticlesSnapshot,
   loadCmsArticles,
-  loadCmsServices,
   dedupeBySlug,
   saveCmsArticles,
   saveCmsServices,
@@ -70,9 +69,9 @@ function mapServices(docs: QueryDoc[]): CmsService[] {
   })
 }
 
-/** Cloud overlays seeds; seeds always remain the floor for public guides. */
+/** Public catalog is the published admin snapshot, not the repo seed copy. */
 function mergePublicServices(cloud: CmsService[]): CmsService[] {
-  return ensurePublicServices([...getSeedCmsServices(), ...cloud, ...loadCmsServices()])
+  return ensurePublicServices(cloud.length ? cloud : getSeedCmsServices())
 }
 
 function mapArticles(docs: QueryDoc[]): CmsArticle[] {
@@ -93,10 +92,8 @@ function toQueryDocs(docs: Array<{ id: string; data: () => Record<string, unknow
 export function CmsProvider({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
   const onAdmin = isAdminPath(pathname)
-  const [services, setServices] = useState<CmsService[]>(() => ensurePublicServices(loadCmsServices()))
-  const [articles, setArticles] = useState<CmsArticle[]>(() =>
-    publicOnlyArticles(loadCmsArticles()),
-  )
+  const [services, setServices] = useState<CmsService[]>(() => getSeedCmsServices())
+  const [articles, setArticles] = useState<CmsArticle[]>(() => [])
   // Local seeds are already in state — stay ready so the UI never blocks on Firebase.
   const [servicesReady, setServicesReady] = useState(true)
   const [articlesReady, setArticlesReady] = useState(true)
@@ -155,13 +152,11 @@ export function CmsProvider({ children }: { children: ReactNode }) {
             saveCmsServices(next)
             setCmsSource(list.length ? 'hybrid' : 'local')
           } else if (list.length === 0) {
-            // Do not wipe local cache with an empty admin snapshot
-            setServices(ensurePublicServices(loadCmsServices()))
-            setCmsSource('local')
+            setServices([])
+            setCmsSource('firebase')
           } else {
-            // Keep admin drafts in memory, but never drop the public seed floor.
-            setServices(ensurePublicServices(list))
-            saveCmsServices(ensurePublicServices(list))
+            setServices(list)
+            saveCmsServices(list)
             setCmsSource('firebase')
           }
           setCmsError('')
@@ -170,7 +165,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
         (err) => {
           console.error(err)
           setCmsError(err.message)
-          setServices(ensurePublicServices(loadCmsServices()))
+          setServices(getSeedCmsServices())
           setCmsSource('local')
           setServicesReady(true)
         },
@@ -217,20 +212,22 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       clearListeners()
       setIsAdminSession(false)
       setCmsSource('local')
-      setServices(ensurePublicServices(loadCmsServices()))
+      setServices(getSeedCmsServices())
       setServicesReady(true)
 
       const needsFullServiceSeeds =
         pathname.startsWith('/services') ||
         pathname.startsWith('/sa/') ||
-        pathname.startsWith('/locations')
+        pathname.startsWith('/locations') ||
+        pathname.startsWith('/rent-a-page') ||
+        pathname.startsWith('/assets')
       let cancelled = false
       if (needsFullServiceSeeds) {
         void (async () => {
           try {
             const full = await loadFullSeedCmsServices()
             if (cancelled) return
-            setServices(ensurePublicServices([...full, ...loadCmsServices()]))
+            setServices(ensurePublicServices(full))
           } catch (err) {
             console.warn(err)
           }
@@ -249,7 +246,7 @@ export function CmsProvider({ children }: { children: ReactNode }) {
           Promise.resolve(publicOnlyArticles(loadCmsArticles())),
         ])
         if (cancelled) return
-        const merged = publicOnlyArticles(dedupeBySlug([...snapshot, ...local]))
+        const merged = publicOnlyArticles(snapshot.length ? snapshot : local)
         setArticles(merged)
         if (merged.length) saveCmsArticles(merged)
         setCmsSource('local')
@@ -321,6 +318,8 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       await saveServiceToFirestore(item)
       setSaveState('saved')
       setCmsError('')
+      const { noteAdminContentChange } = await import('@/lib/publishBuild')
+      void noteAdminContentChange()
     } catch (err) {
       console.error(err)
       const msg =
@@ -342,6 +341,8 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       const { deleteServiceFromFirestore } = await import('@/lib/firestoreData')
       await deleteServiceFromFirestore(id)
       setCmsError('')
+      const { noteAdminContentChange } = await import('@/lib/publishBuild')
+      void noteAdminContentChange()
     } catch (err) {
       console.error(err)
       setCmsError(
@@ -372,14 +373,9 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       await saveArticleToFirestore(item)
       setSaveState('saved')
       setCmsError('')
-      // Rebuild site so the new article is prerendered into /blog/{slug} HTML + sitemap.
-      if (item.status === 'published' && item.slug) {
-        const deployHook = import.meta.env.VITE_VERCEL_DEPLOY_HOOK
-        if (deployHook) {
-          void fetch(deployHook, { method: 'POST', cache: 'no-store' }).catch(
-            () => {},
-          )
-        }
+      const { noteAdminContentChange } = await import('@/lib/publishBuild')
+      void noteAdminContentChange()
+      if (item.slug) {
         const secret =
           import.meta.env.VITE_REVALIDATE_SECRET || 'saedni-revalidate'
         void fetch(
@@ -408,6 +404,8 @@ export function CmsProvider({ children }: { children: ReactNode }) {
       const { deleteArticleFromFirestore } = await import('@/lib/firestoreData')
       await deleteArticleFromFirestore(id)
       setCmsError('')
+      const { noteAdminContentChange } = await import('@/lib/publishBuild')
+      void noteAdminContentChange()
     } catch (err) {
       console.error(err)
       setCmsError(
@@ -433,8 +431,6 @@ export function CmsProvider({ children }: { children: ReactNode }) {
         const matches = services.filter((s) => s.slug === slug)
         const published = matches.find((s) => s.status !== 'draft')
         if (published) return published
-        const seed = getSeedCmsServices().find((s) => s.slug === slug)
-        if (seed) return seed
         return matches[0]
       },
       upsertArticle,
@@ -448,7 +444,6 @@ export function CmsProvider({ children }: { children: ReactNode }) {
           if (a.featured !== b.featured) return a.featured ? -1 : 1
           return b.publishedAt.localeCompare(a.publishedAt)
         }),
-      // Always floor on code seeds so public pages never go empty from CMS/admin cache.
       publishedServices: () => ensurePublicServices(services),
     }),
     [

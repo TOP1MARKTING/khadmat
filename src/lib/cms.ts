@@ -1,6 +1,6 @@
 import { blogArticles, type BlogArticle } from '@/data/blog'
-import { servicesLite } from '@/data/servicesLite'
 import type { Service } from '@/data/services'
+import servicesLiteFile from '@/data/generated/services-lite.json'
 
 export type PublishStatus = 'draft' | 'published'
 
@@ -194,37 +194,62 @@ export async function loadBuildArticlesSnapshot(): Promise<CmsArticle[]> {
   )
 }
 
-function mapSeedServices(seedServices: Service[]): CmsService[] {
-  const now = new Date().toISOString()
-  return seedServices.map((s) =>
-    normalizeService({
-      ...s,
-      bodyAr: s.bodyAr || '',
-      bodyEn: s.bodyEn || '',
-      gallery: s.gallery || [],
-      benefitsAr: s.benefitsAr || [],
-      benefitsEn: s.benefitsEn || [],
-      stepsAr: s.stepsAr || [],
-      stepsEn: s.stepsEn || [],
-      id: `svc_${s.slug}`,
-      status: 'published',
-      updatedAt: now,
-    }),
-  )
+type GeneratedServicesFile = {
+  services?: Array<Partial<CmsService> & { slug?: string }>
+}
+
+function mapBuildServices(seedServices: Array<Partial<CmsService> & { slug?: string }>): CmsService[] {
+  return seedServices
+    .filter((s) => s.slug)
+    .map((s) =>
+      normalizeService({
+        ...(s as CmsService),
+        slug: s.slug || '',
+        categorySlug: s.categorySlug || '',
+        nameAr: s.nameAr || '',
+        nameEn: s.nameEn || s.nameAr || '',
+        shortAr: s.shortAr || '',
+        shortEn: s.shortEn || '',
+        introAr: s.introAr || '',
+        introEn: s.introEn || '',
+        typesAr: s.typesAr || [],
+        typesEn: s.typesEn || [],
+        faqAr: s.faqAr || [],
+        faqEn: s.faqEn || [],
+        image: s.image || '',
+        bodyAr: s.bodyAr || '',
+        bodyEn: s.bodyEn || '',
+        gallery: s.gallery || [],
+        benefitsAr: s.benefitsAr || [],
+        benefitsEn: s.benefitsEn || [],
+        stepsAr: s.stepsAr || [],
+        stepsEn: s.stepsEn || [],
+        id: s.id || `svc_${s.slug}`,
+        status: 'published',
+        updatedAt: s.updatedAt || '',
+      }),
+    )
+}
+
+function buildServicesPayload(): GeneratedServicesFile {
+  return servicesLiteFile as GeneratedServicesFile
 }
 
 /**
- * Slim seeds for home/blog shells — keeps full `services.ts` out of the initial JS.
- * Call `loadFullSeedCmsServices()` on /services and /sa routes for long-form bodies.
+ * Slim build snapshot for home/blog shells.
+ * Full bodies load from the same admin snapshot on detail routes.
  */
 export function getSeedCmsServices(): CmsService[] {
-  return mapSeedServices(servicesLite)
+  return mapBuildServices(buildServicesPayload().services || [])
 }
 
-/** Full editorial seeds (bodies/FAQ/gallery). Separate chunk via dynamic import. */
+/** Full profession snapshot generated from the admin store at build time. */
 export async function loadFullSeedCmsServices(): Promise<CmsService[]> {
-  const { services } = await import('@/data/services')
-  return mapSeedServices(services)
+  const mod = (await import('@/data/generated/services.json')) as
+    | GeneratedServicesFile
+    | { default: GeneratedServicesFile }
+  const payload = 'default' in mod ? mod.default : mod
+  return mapBuildServices(payload.services || [])
 }
 
 function seedCmsServices(): CmsService[] {
@@ -278,105 +303,22 @@ function seedCmsArticles(): CmsArticle[] {
   return getSeedCmsArticles()
 }
 
-function uniquePaths(paths: string[] | undefined): string[] {
-  const out: string[] = []
-  for (const p of paths || []) {
-    if (p && !out.includes(p)) out.push(p)
-  }
-  return out
-}
-
-/**
- * Prefer published CMS edits over seed when the CMS record has real content.
- * Seed fills only thin/empty records. Never apply drafts.
- * Intentionally cleared galleries (published + body, gallery []) stay cleared.
- */
-function mergeServiceFloor(seed: CmsService, incoming: CmsService): CmsService {
-  const cms = normalizeService({ ...incoming, status: 'published' })
-  const seedGallery = uniquePaths(seed.gallery)
-  const cmsGallery = uniquePaths(cms.gallery)
-  const cmsBodyAr = cms.bodyAr?.trim() || ''
-  const cmsBodyEn = cms.bodyEn?.trim() || ''
-  const hasCmsSubstance = Boolean(
-    cmsBodyAr || cmsBodyEn || cmsGallery.length || cms.image?.trim(),
-  )
-
-  let gallery: string[]
-  if (cmsGallery.length > 0) {
-    // Approved admin/cloud gallery wins — even if shorter than seed (image removed on purpose).
-    gallery = cmsGallery
-  } else if (hasCmsSubstance) {
-    // Published edit with body/image but gallery cleared — do not revive seed photos.
-    gallery = []
-  } else {
-    gallery = seedGallery
-  }
-
-  const bodyAr = cmsBodyAr ? cms.bodyAr : seed.bodyAr
-  const bodyEn = cmsBodyEn ? cms.bodyEn : seed.bodyEn
-  // Explicit non-empty CMS image wins; blank image on a substantial CMS edit stays blank
-  // rather than restoring a deleted asset. Thin records fall back to seed image.
-  const image = cms.image?.trim()
-    ? cms.image
-    : hasCmsSubstance
-      ? cms.image || ''
-      : seed.image
-
-  return normalizeService({
-    ...seed,
-    ...cms,
-    status: 'published',
-    bodyAr,
-    bodyEn,
-    gallery,
-    image: image || seed.image,
-    benefitsAr: cms.benefitsAr?.length ? cms.benefitsAr : seed.benefitsAr,
-    benefitsEn: cms.benefitsEn?.length ? cms.benefitsEn : seed.benefitsEn,
-    stepsAr: cms.stepsAr?.length ? cms.stepsAr : seed.stepsAr,
-    stepsEn: cms.stepsEn?.length ? cms.stepsEn : seed.stepsEn,
-    typesAr: cms.typesAr?.length ? cms.typesAr : seed.typesAr,
-    typesEn: cms.typesEn?.length ? cms.typesEn : seed.typesEn,
-    faqAr: cms.faqAr?.length ? cms.faqAr : seed.faqAr,
-    faqEn: cms.faqEn?.length ? cms.faqEn : seed.faqEn,
-    shortAr: cms.shortAr?.trim() || seed.shortAr,
-    shortEn: cms.shortEn?.trim() || seed.shortEn,
-    introAr: cms.introAr?.trim() || seed.introAr,
-    introEn: cms.introEn?.trim() || seed.introEn,
-    nameAr: cms.nameAr?.trim() || seed.nameAr,
-    nameEn: cms.nameEn?.trim() || seed.nameEn,
-  })
-}
-
-/** Public catalog floor: code seeds always available even if CMS/local cache is draft-only. */
+/** Public catalog is the published admin snapshot. Drafts stay out. */
 export function ensurePublicServices(list: CmsService[]): CmsService[] {
-  const seeds = getSeedCmsServices()
-  const published = dedupeBySlug(
-    list.filter((s) => s.slug && s.status !== 'draft').map(normalizeService),
+  return dedupeBySlug(
+    list
+      .filter((s) => s.slug && s.status !== 'draft' && s.nameAr?.trim())
+      .map(normalizeService),
   )
-  const bySlug = new Map<string, CmsService>()
-  for (const s of seeds) bySlug.set(s.slug, s)
-  for (const s of published) {
-    if (!s.nameAr?.trim()) continue
-    const seed = bySlug.get(s.slug)
-    bySlug.set(s.slug, seed ? mergeServiceFloor(seed, s) : { ...s, status: 'published' })
-  }
-  return [...bySlug.values()]
 }
 
 export function loadCmsServices(): CmsService[] {
   try {
     const raw = localStorage.getItem(SERVICES_KEY)
-    if (!raw) {
-      const seeded = seedCmsServices()
-      localStorage.setItem(SERVICES_KEY, JSON.stringify(seeded))
-      return seeded
-    }
+    if (!raw) return seedCmsServices()
     const parsed = dedupeBySlug((JSON.parse(raw) as CmsService[]).map(normalizeService))
-    // Empty or draft-only cache must not blank the public site.
     if (parsed.length === 0 || parsed.every((s) => s.status === 'draft')) {
-      const seeded = seedCmsServices()
-      localStorage.setItem(SERVICES_KEY, JSON.stringify(seeded))
-      return seeded
+      return seedCmsServices()
     }
     return ensurePublicServices(parsed)
   } catch {

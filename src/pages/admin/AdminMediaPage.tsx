@@ -105,7 +105,7 @@ function MediaCard({
 }
 
 export function AdminMediaPage() {
-  const { items, remove } = useMediaCatalog()
+  const { items, remove, error: mediaError } = useMediaCatalog()
   const [filter, setFilter] = useState<Filter>('all')
   const [query, setQuery] = useState('')
   const [copiedSrc, setCopiedSrc] = useState('')
@@ -140,7 +140,7 @@ export function AdminMediaPage() {
     ) {
       return
     }
-    remove(asset.id)
+    void remove(asset).catch(() => {})
     if (copiedSrc === asset.src) setCopiedSrc('')
   }
 
@@ -156,6 +156,12 @@ export function AdminMediaPage() {
           </span>
         }
       />
+
+      {mediaError ? (
+        <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">
+          {mediaError}
+        </p>
+      ) : null}
 
       <AdminPanel>
         <div className="flex flex-col gap-4 p-4 sm:p-5">

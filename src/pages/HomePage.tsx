@@ -36,6 +36,7 @@ import { ArticleCard } from '@/components/blog/ArticleCard'
 import { ResponsivePicture } from '@/components/media/ResponsivePicture'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { getServiceIcon } from '@/lib/serviceIcons'
+import { getSitePage } from '@/lib/pageRecords'
 
 const categoryIcons: Record<string, typeof Hammer> = {
   'construction-finishing': Hammer,
@@ -94,7 +95,17 @@ export function HomePage() {
     return () => mq.removeEventListener('change', apply)
   }, [])
 
-  const localGuides = saUniquePages.slice(0, 8).map((p) => {
+  const homePage = getSitePage('home')
+  const homeTitle = homePage?.title || 'خدمات منزلية في السعودية'
+  const homeLead = (homePage?.body || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  const publishedSlugs = new Set(services.map((service) => service.slug))
+  const localGuides = saUniquePages
+    .filter((page) => publishedSlugs.has(page.serviceSlug))
+    .slice(0, 8)
+    .map((p) => {
     const service = getServiceBySlug(p.serviceSlug)
     const city = getCity(p.citySlug)
     return {
@@ -106,14 +117,16 @@ export function HomePage() {
   })
 
   usePageMeta({
-    titleAr: 'ساعدني | أدلة المهن والخدمات في السعودية',
-    titleEn: 'Saedni | Trade & service guides in Saudi Arabia',
+    titleAr: homePage?.metaTitle || 'خدمات منزلية في السعودية: دهانات وتشطيب وصيانة',
+    titleEn: homePage?.metaTitleEn || 'Home services in Saudi Arabia: painting, finishing, repair',
     descriptionAr:
-      'ساعدني مرجع معرفي سعودي لأدلة المهن والخدمات المنزلية: نطاق الشغل، علامات الجودة، ونطاقات الأسعار قبل الاتفاق.',
+      homePage?.metaDescription ||
+      'أدلة خدمات المنزل في السعودية: الدهانات، التشطيب، كشف التسرب، النظافة، تجميع الأثاث، وصيانة الأجهزة. افهم نطاق الشغل قبل الاتفاق.',
     descriptionEn:
-      'Saedni is a Saudi knowledge hub for trade guides: scope, quality signs, and indicative price ranges before you agree.',
+      homePage?.metaDescriptionEn ||
+      'Home service guides in Saudi Arabia for painting, finishing, leak detection, cleaning, furniture assembly, and appliance repair.',
     canonicalPath: '/',
-    image: HERO_IMAGE.jpg,
+    image: homePage?.image || HERO_IMAGE.jpg,
   })
 
   return (
@@ -159,15 +172,13 @@ export function HomePage() {
               {t('ساعدني', 'SAEDNI')}
             </p>
             <h1 className="mt-1.5 text-[1.45rem] font-extrabold leading-[1.25] tracking-normal text-ink">
-              {t(
-                'تحتاج خدمة لمنزلك؟ ابدأ بفهمها قبل التنفيذ.',
-                'Need a home service? Understand it before you start.',
-              )}
+              {t(homeTitle, homePage?.titleEn || 'Home services in Saudi Arabia')}
             </h1>
             <p className="mt-2 text-[13px] font-medium leading-relaxed text-muted">
               {t(
-                'دليلك للمهن والخدمات المحلية في المملكة — اختَر المهنة وابدأ.',
-                'Your guide to local trades in the Kingdom — pick a trade and start.',
+                homeLead ||
+                  'أدلة الدهانات والتشطيب والصيانة والنظافة في السعودية — اختر الخدمة وابدأ.',
+                'Guides for painting, finishing, repair, and cleaning in Saudi Arabia — pick a service and start.',
               )}
             </p>
 
@@ -205,15 +216,13 @@ export function HomePage() {
                 </span>
               </p>
               <h1 className="hero-h1 reveal reveal-delay-1 text-4xl font-extrabold leading-[1.12] lg:text-5xl">
-                {t(
-                  'تحتاج خدمة لمنزلك؟ ابدأ بفهمها قبل التنفيذ.',
-                  'Need a home service? Understand it before you start.',
-                )}
+                {t(homeTitle, homePage?.titleEn || 'Home services in Saudi Arabia')}
               </h1>
               <p className="reveal reveal-delay-2 mt-5 max-w-2xl text-lg font-semibold leading-relaxed text-white/92 lg:text-xl">
                 {t(
-                  'ساعدني دليلك للتعرف على المهن والخدمات المحلية في المملكة العربية السعودية. اكتشف طبيعة الأعمال، وتعرّف على نطاق الخدمات، واعرف أهم التفاصيل التي تحتاجها قبل اختيار مقدم الخدمة.',
-                  'Saedni is your guide to local trades and services in Saudi Arabia. Discover how the work is done, understand service scope, and learn the key details you need before choosing a provider.',
+                  homeLead ||
+                    'أدلة خدمات المنزل في السعودية: الدهانات، التشطيب، كشف التسرب، النظافة، وتجميع الأثاث. افهم نطاق الشغل قبل الاتفاق.',
+                  'Home service guides in Saudi Arabia for painting, finishing, leak detection, cleaning, and furniture assembly.',
                 )}
               </p>
               <div className="reveal reveal-delay-3 mt-7 flex flex-wrap gap-3">

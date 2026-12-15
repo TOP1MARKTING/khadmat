@@ -10,9 +10,10 @@ import {
   absoluteUrl,
   extractCities,
   extractSaUnique,
-  extractServices,
   renderShareHtml,
 } from './lib/seo-catalog.mjs'
+import { loadGeneratedArticles, loadGeneratedPages, loadGeneratedServices } from './lib/cms-snapshot.mjs'
+import { cityPageId, saPageId } from './lib/page-defaults.mjs'
 import { extractPriceGuides } from './lib/extract-price-guides.mjs'
 import {
   homeBody,
@@ -43,8 +44,6 @@ import { versionImageUrl } from './lib/image-hash.mjs'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const catalogPath = join(root, 'public', 'seo-catalog.json')
-const articlesPath = join(root, 'src/data/generated/articles.json')
-
 if (!existsSync(dist) || !existsSync(catalogPath)) {
   console.error('prerender-meta: missing dist/ or public/seo-catalog.json')
   process.exit(1)
@@ -52,13 +51,13 @@ if (!existsSync(dist) || !existsSync(catalogPath)) {
 
 const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'))
 const indexHtml = readFileSync(join(dist, 'index.html'), 'utf8')
-const servicesSrc = readFileSync(join(root, 'src/data/services.ts'), 'utf8')
 const citiesSrc = readFileSync(join(root, 'src/data/cities.ts'), 'utf8')
 const saSrc = readFileSync(join(root, 'src/data/saUniqueContent.ts'), 'utf8')
 const priceSrc = readFileSync(join(root, 'src/data/servicePriceGuides.ts'), 'utf8')
-const services = extractServices(servicesSrc, { minBody: 0 })
+const services = loadGeneratedServices(root)
+const publishedSlugs = new Set(services.map((service) => service.slug))
 const cities = extractCities(citiesSrc).filter((c) => c.regionSlug)
-const saUnique = extractSaUnique(saSrc)
+const saUnique = extractSaUnique(saSrc).filter((page) => publishedSlugs.has(page.serviceSlug))
 const priceGuides = extractPriceGuides(priceSrc)
 const indexableKeys = new Set(
   saUnique.map((p) => `${p.citySlug}/${p.serviceSlug}`),
@@ -78,14 +77,12 @@ const saLinks = saUnique.map((p) => {
   }
 })
 
-let articles = []
-if (existsSync(articlesPath)) {
-  try {
-    articles = JSON.parse(readFileSync(articlesPath, 'utf8')).articles || []
-  } catch {
-    articles = []
-  }
-}
+const articles = loadGeneratedArticles(root)
+const pages = loadGeneratedPages(root)
+const pageById = new Map(pages.map((page) => [page.id, page]))
+const homePage = pageById.get('home')
+const aboutPage = pageById.get('about')
+const contactPage = pageById.get('contact')
 
 function stripHeadSeo(html) {
   return html
@@ -174,14 +171,15 @@ writeFileSync(join(root, 'api', '_spa-shell.html'), bareSpaShell, 'utf8')
 writeShell(
   '/',
   {
-    title: 'ساعدني | أدلة المهن والخدمات في السعودية',
+    title: homePage?.metaTitle || 'خدمات منزلية في السعودية: دهانات وتشطيب وصيانة',
     description:
-      'ساعدني مرجع معرفي سعودي لأدلة المهن والخدمات المنزلية: نطاق الشغل، علامات الجودة، ونطاقات الأسعار قبل الاتفاق.',
+      homePage?.metaDescription ||
+      'أدلة خدمات المنزل في السعودية: الدهانات، التشطيب، كشف التسرب، النظافة، تجميع الأثاث، وصيانة الأجهزة. افهم نطاق الشغل قبل الاتفاق.',
     robots: 'index,follow',
     type: 'website',
-    image: '/images/hero/hero-11-contracting-desktop.jpg',
+    image: homePage?.image || '/images/hero/hero-11-contracting-desktop.jpg',
   },
-  homeBody({ services, cities, articles, saLinks }),
+  homeBody({ services, cities, articles, saLinks, page: homePage }),
   [websiteJsonLd()],
   heroPreload,
 )
@@ -222,40 +220,40 @@ writeShell(
 const staticPages = [
   {
     path: '/about',
-    title: 'عن ساعدني | أدلة المهن والخدمات في السعودية',
+    title: aboutPage?.metaTitle || 'عن ساعدني | أدلة الخدمات المنزلية في السعودية',
     description:
-      'ساعدني منصة سعودية لأدلة المهن والخدمات — معلومة واضحة عن نطاق الشغل قبل التنفيذ، مع صفحات مدن ضمن المرحلة المعرفية.',
+      aboutPage?.metaDescription ||
+      'ساعدني مرجع سعودي لأدلة الخدمات المنزلية: نطاق الشغل، علامات الجودة، وصفحات المدن قبل التنفيذ. المرحلة الحالية معرفية بلا حجوزات عامة.',
+    image: aboutPage?.image,
     body: staticPageBody(
       '/about',
-      'عن ساعدني',
-      [
-        'ساعدني مرجع معرفي للمهن والخدمات في السعودية. نقدّم أدلة تشرح طبيعة الشغل ونطاقه وعلامات الجودة قبل الاتفاق.',
-        'المرحلة الحالية معلوماتية: بدون حجوزات عامة أو دليل شركات أو إعلانات مدفوعة للجمهور.',
-        'هدفنا مساعدة صاحب المنزل أو المنشأة يفهم الشغل قبل التنفيذ، عبر أدلة المهن وصفحات المدن والمقالات.',
-      ],
+      aboutPage?.title || 'عن ساعدني',
+      [],
       [
         { href: '/services', label: 'أدلة المهن' },
         { href: '/blog', label: 'المدونة' },
         { href: '/contact', label: 'تواصل' },
       ],
+      aboutPage?.body || '<p>ساعدني مرجع سعودي لأدلة الخدمات المنزلية قبل التنفيذ.</p>',
     ),
   },
   {
     path: '/contact',
-    title: 'تواصل ودعم مع فريق ساعدني | واتساب',
+    title: contactPage?.metaTitle || 'تواصل مع ساعدني | أدلة الخدمات المنزلية',
     description:
-      'تواصل مع ساعدني للدعم، اقتراح المحتوى، أو تصحيح معلومات الأدلة — عبر واتساب المعتمد وقنوات المنصة.',
+      contactPage?.metaDescription ||
+      'صفحة التواصل الرسمية لساعدني: أسئلة أدلة الخدمات المنزلية، تصحيح المعلومات، واقتراح محتوى. القناة المعتمدة واتساب، والرد خلال يوم عمل.',
+    image: contactPage?.image,
     body: staticPageBody(
       '/contact',
-      'تواصل ودعم',
-      [
-        'للاستفسارات عن المحتوى أو التصحيحات أو دعم استخدام المنصة، تواصل عبر القنوات المعتمدة في الصفحة.',
-        'نستقبل اقتراحات أدلة جديدة وتصحيحات على المعلومات المنشورة لتحسين جودة المرجع المعرفي.',
-      ],
+      contactPage?.title || 'تواصل مع ساعدني',
+      [],
       [
         { href: '/', label: 'الرئيسية' },
         { href: '/about', label: 'عن ساعدني' },
       ],
+      contactPage?.body ||
+        '<p>هذه صفحة التواصل الرسمية لمنصة ساعدني لأسئلة أدلة الخدمات المنزلية.</p>',
     ),
   },
   {
@@ -289,6 +287,7 @@ for (const p of staticPages) {
       description: p.description,
       robots: 'index,follow',
       type: 'website',
+      image: p.image,
     },
     p.body,
   )
@@ -355,21 +354,30 @@ function clampDesc(s) {
 // City pages
 for (const city of cities) {
   const path = `/locations/${city.slug}`
+  const page = pageById.get(cityPageId(city.slug))
+  const cityView = {
+    ...city,
+    title: page?.title || `خدمات ${city.nameAr}`,
+    bodyAr: page?.body || city.bodyAr,
+    image: page?.image || city.image,
+    descriptionAr: page?.metaDescription || city.descriptionAr,
+  }
   const popular = services.filter((s) => s.popular).slice(0, 8)
   const top = popular.length ? popular : services.slice(0, 8)
   writeShell(
     path,
     {
-      title: cityTitle(city.nameAr),
+      title: page?.metaTitle || cityTitle(city.nameAr),
       description: clampDesc(
-        city.descriptionAr ||
+        page?.metaDescription ||
+          city.descriptionAr ||
           `أدلة المهن والخدمات في ${city.nameAr}: تشطيب وصيانة ونظافة ونقل.`,
       ),
       robots: 'index,follow',
       type: 'website',
-      image: city.image,
+      image: cityView.image,
     },
-    cityBody(city, { services: top, articles, indexableKeys }),
+    cityBody(cityView, { services: top, articles, indexableKeys }),
     [
       breadcrumbJsonLd([
         { name: 'الرئيسية', path: '/' },
@@ -426,6 +434,13 @@ for (const unique of saUnique) {
   const service = serviceBySlug.get(unique.serviceSlug)
   if (!city || !service) continue
   const path = `/sa/${unique.citySlug}/${unique.serviceSlug}`
+  const page = pageById.get(saPageId(unique.citySlug, unique.serviceSlug))
+  const uniqueView = {
+    ...unique,
+    title: page?.title,
+    body: page?.body || unique.introAr,
+    introAr: page?.body || unique.introAr,
+  }
   const relatedInCity = saUnique
     .filter(
       (p) =>
@@ -441,16 +456,16 @@ for (const unique of saUnique) {
   writeShell(
     path,
     {
-      title: `دليل ${service.nameAr} في ${city.nameAr} | ساعدني`,
-      description: clampDesc(unique.introAr),
+      title: page?.metaTitle || `دليل ${service.nameAr} في ${city.nameAr} | ساعدني`,
+      description: clampDesc(page?.metaDescription || unique.introAr),
       robots: 'index,follow',
       type: 'website',
-      image: service.image,
+      image: page?.image || service.image,
     },
     saLocationBody({
       city,
-      service,
-      unique,
+      service: { ...service, image: page?.image || service.image },
+      unique: uniqueView,
       relatedInCity,
     }),
     [
@@ -460,7 +475,7 @@ for (const unique of saUnique) {
         { name: `${service.nameAr} في ${city.nameAr}`, path },
       ]),
     ],
-    serviceHeroPreloadTags(service.image),
+    serviceHeroPreloadTags(page?.image || service.image),
   )
   saIndexable += 1
 }

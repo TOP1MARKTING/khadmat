@@ -105,6 +105,16 @@ async function seedAsAdmin(testEnv) {
       src: '/images/cities/riyadh.jpg',
       labelAr: 'الرياض',
     })
+    await setDoc(doc(db, 'pages', 'home'), {
+      id: 'home',
+      status: 'published',
+      title: 'خدمات منزلية في السعودية',
+    })
+    await setDoc(doc(db, 'pages', 'contact-draft'), {
+      id: 'contact-draft',
+      status: 'draft',
+      title: 'مسودة تواصل',
+    })
   })
 }
 
@@ -159,9 +169,15 @@ async function main() {
     'read public settings',
     getDoc(doc(visitor, 'settings', 'site')),
   )
-  await checkFails(
-    'read mediaLibrary (admin-only)',
+  await checkSucceeds(
+    'read mediaLibrary (public catalog)',
     getDoc(doc(visitor, 'mediaLibrary', 'img1')),
+  )
+  await checkSucceeds('read published page', getDoc(doc(visitor, 'pages', 'home')))
+  await checkFails('read draft page', getDoc(doc(visitor, 'pages', 'contact-draft')))
+  await checkFails(
+    'write page',
+    setDoc(doc(visitor, 'pages', 'home'), { status: 'published', title: 'hack' }),
   )
   await checkSucceeds(
     'read published article',
@@ -228,6 +244,15 @@ async function main() {
       src: '/images/cities/riyadh.jpg',
     }),
   )
+  await checkSucceeds(
+    'write page',
+    setDoc(doc(admin, 'pages', 'home'), {
+      id: 'home',
+      status: 'published',
+      title: 'خدمات منزلية في السعودية',
+    }),
+  )
+  await checkSucceeds('read draft page', getDoc(doc(admin, 'pages', 'contact-draft')))
   await checkSucceeds(
     'set legacy doc status after review',
     setDoc(doc(admin, 'services', 'svc_nostatus'), {

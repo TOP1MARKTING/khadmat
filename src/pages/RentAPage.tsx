@@ -10,7 +10,7 @@ import {
   type PricingTier,
 } from '@/data/assets'
 import { cities } from '@/data/cities'
-import { services } from '@/data/services'
+import { useCms } from '@/context/CmsContext'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Select } from '@/components/ui/Input'
 import { Button } from '@/components/ui/Button'
@@ -27,6 +27,8 @@ const filterStatuses: AssetStatus[] = [
 
 export function RentAPage() {
   const { t, lang } = useLanguage()
+  const { publishedServices } = useCms()
+  const services = publishedServices()
   const [status, setStatus] = useState<AssetStatus | 'all'>('all')
   const [city, setCity] = useState('all')
   const [service, setService] = useState('all')

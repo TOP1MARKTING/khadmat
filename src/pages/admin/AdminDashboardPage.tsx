@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import {
   ArrowLeft,
   Briefcase,
+  FileStack,
   FileText,
   Images,
   Mail,
@@ -27,6 +28,13 @@ const shortcuts = [
     title: 'المدونة',
     desc: 'مقال جديد ومحرر كامل',
     tone: 'bg-accent/15 text-accent',
+  },
+  {
+    to: '/admin/pages',
+    icon: FileStack,
+    title: 'الصفحات',
+    desc: 'الرئيسية، عن ساعدني، التواصل، المدن، وصفحات المدينة والمهنة',
+    tone: 'bg-brand/10 text-brand',
   },
   {
     to: '/admin/media',
@@ -69,7 +77,7 @@ export function AdminDashboardPage() {
           <Sparkles className="size-4 text-accent" />
           <h2 className="text-sm font-extrabold text-ink">اختصارات سريعة</h2>
         </div>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {shortcuts.map((item) => {
             const Icon = item.icon
             return (

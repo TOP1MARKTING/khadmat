@@ -42,11 +42,17 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
-    // Public site media catalog only (paths/labels). App also ships the same
-    // catalog in static code; Firestore copy is not required for visitors.
-    // Locked to admin so a future private asset cannot leak via public read.
+    // Public media catalog (paths and labels). Build reads this same collection.
+    // Writes stay admin-only. Hidden items remain readable so the catalog can sync.
     match /mediaLibrary/{id} {
-      allow read, write: if isAdmin();
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Editable site pages: home, about, contact, cities, and /sa guides.
+    match /pages/{id} {
+      allow read: if isExplicitlyPublished() || isAdmin();
+      allow create, update, delete: if isAdmin();
     }
 
     // Public marketing settings only (name/tagline/contact). No secrets stored.

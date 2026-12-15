@@ -27,6 +27,18 @@ function clamp(s, n) {
   return `${t.slice(0, n - 1).trim()}…`
 }
 
+function renderPageCopy(text, className = 'mt-4 text-base leading-relaxed text-muted') {
+  const value = String(text || '').trim()
+  if (!value) return ''
+  if (/<[a-z][\s\S]*>/i.test(value)) {
+    return `<div class="${className}">${value}</div>`
+  }
+  return value
+    .split(/\n\n+/)
+    .map((p) => `<p class="${className}">${esc(p)}</p>`)
+    .join('')
+}
+
 export function serviceTitle(nameAr) {
   const base = `${nameAr} في السعودية: الأنواع قبل التنفيذ | ساعدني`
   return clamp(base, 60)
@@ -45,12 +57,12 @@ export function cityTitle(nameAr) {
 }
 
 export function articleTitle(article) {
-  // CMS meta title only — do not append brand name (≤60 for SERP).
-  return clamp(articleSeoTitle(article), 60)
+  // CMS meta title only — do not append brand name or cut the saved title.
+  return articleSeoTitle(article)
 }
 
 export function articleDescription(article) {
-  return clamp(articleSeoDescription(article), 155)
+  return articleSeoDescription(article)
 }
 
 export function jsonLdScript(data) {
@@ -96,7 +108,7 @@ function saHref(city, serviceSlug, indexableKeys) {
   return `/services/${serviceSlug}`
 }
 
-export function homeBody({ services, cities, articles, saLinks = [] }) {
+export function homeBody({ services, cities, articles, saLinks = [], page } = {}) {
   const topGuides = (services.filter((s) => s.popular).slice(0, 3).length
     ? services.filter((s) => s.popular).slice(0, 3)
     : services.slice(0, 3)
@@ -134,7 +146,16 @@ export function homeBody({ services, cities, articles, saLinks = [] }) {
     .join('')
 
   const hero = absoluteImage(versionImageUrl('/images/hero/hero-home.webp'))
-  const heroJpg = absoluteImage(versionImageUrl('/images/hero/hero-11-contracting-desktop.jpg'))
+  const heroJpg = absoluteImage(
+    versionImageUrl(page?.image || '/images/hero/hero-11-contracting-desktop.jpg'),
+  )
+  const h1 = page?.title || 'خدمات منزلية في السعودية'
+  const lead =
+    String(page?.body || '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim() ||
+    'أدلة خدمات المنزل في السعودية: الدهانات، التشطيب، كشف التسرب، النظافة، تجميع الأثاث، وصيانة الأجهزة. افهم نطاق الشغل قبل الاتفاق.'
 
   return siteChrome(
     `<section class="border-b border-line bg-surface">
@@ -144,9 +165,9 @@ export function homeBody({ services, cities, articles, saLinks = [] }) {
         <img src="${esc(heroJpg)}" alt="أعمال مقاولات وتشطيب منازل في السعودية" width="1200" height="675" fetchpriority="high" decoding="async" class="aspect-[16/9] w-full object-cover rounded-md border border-line" />
       </picture>
       <p class="eyebrow mt-6">ساعدني</p>
-      <h1 class="heading-display">تحتاج خدمة لمنزلك؟ ابدأ بفهمها قبل التنفيذ.</h1>
-      <p class="body-lead mt-4">ساعدني مرجع معرفي سعودي لأدلة المهن والخدمات المنزلية: نشرح نطاق الشغل، علامات الجودة، ونطاقات الأسعار التقديرية قبل الاتفاق — من غير حجوزات وهمية.</p>
-      <p class="mt-3 text-base leading-relaxed text-muted">تصفّح أدلة المهن، صفحات المدن، والأدلة المحلية (مدينة × مهنة) ثم اقرأ المقالات العملية قبل التنفيذ.</p>
+      <h1 class="heading-display">${esc(h1)}</h1>
+      <p class="body-lead mt-4">${esc(lead)}</p>
+      <p class="mt-3 text-base leading-relaxed text-muted">تصفّح أدلة الخدمات المنزلية، صفحات المدن، والأدلة المحلية ثم اقرأ المقالات العملية قبل التنفيذ.</p>
       <p class="mt-4"><a class="text-brand" href="/services">استكشف كل المهن</a> · <a class="text-brand" href="/locations">صفحات المدن</a> · <a class="text-brand" href="/blog">المدونة</a> · <a class="text-brand" href="/about">عن ساعدني</a> · <a class="text-brand" href="/contact">تواصل</a></p>
     </div>
   </section>
@@ -324,10 +345,7 @@ export function cityBody(city, { services, articles, indexableKeys }) {
     )
     .join('')
   const bodyExtra = city.bodyAr
-    ? `<div class="mt-6 space-y-3 text-base leading-relaxed text-muted">${city.bodyAr
-        .split(/\n\n+/)
-        .map((p) => `<p>${esc(p)}</p>`)
-        .join('')}</div>`
+    ? renderPageCopy(city.bodyAr, 'mt-6 space-y-3 text-base leading-relaxed text-muted')
     : ''
 
   return siteChrome(
@@ -335,8 +353,8 @@ export function cityBody(city, { services, articles, indexableKeys }) {
     <a href="/">الرئيسية</a> / <a href="/locations">المدن</a> / <span>${esc(city.nameAr)}</span>
   </nav>
   <section class="container-page section-pad">
-    <img src="${esc(absoluteImage(city.image))}" alt="${esc(`خدمات ومهن في ${city.nameAr}`)}" width="1200" height="800" fetchpriority="high" decoding="async" class="aspect-[16/9] w-full object-cover rounded-md border border-line" />
-    <h1 class="heading-display mt-6">خدمات في ${esc(city.nameAr)}</h1>
+    <img src="${esc(absoluteImage(city.image))}" alt="${esc(city.title || `خدمات ومهن في ${city.nameAr}`)}" width="1200" height="800" fetchpriority="high" decoding="async" class="aspect-[16/9] w-full object-cover rounded-md border border-line" />
+    <h1 class="heading-display mt-6">${esc(city.title || `خدمات ${city.nameAr}`)}</h1>
     <p class="body-lead mt-4">${esc(city.descriptionAr)}</p>
     ${bodyExtra}
   </section>
@@ -396,8 +414,10 @@ export function articleBody(article, { related = [] } = {}) {
   )
 }
 
-export function staticPageBody(path, title, paragraphs, links = []) {
-  const ps = paragraphs.map((p) => `<p class="mt-4 text-base leading-relaxed text-muted">${esc(p)}</p>`).join('')
+export function staticPageBody(path, title, paragraphs, links = [], htmlBody = '') {
+  const ps = htmlBody
+    ? renderPageCopy(htmlBody)
+    : paragraphs.map((p) => `<p class="mt-4 text-base leading-relaxed text-muted">${esc(p)}</p>`).join('')
   const ls = links
     .map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`)
     .join('')
@@ -458,8 +478,8 @@ export function saLocationBody({ city, service, unique, relatedInCity = [] }) {
     absoluteImage,
     esc,
   })}
-  <h1 class="heading-display mt-6">دليل ${esc(service.nameAr)} في ${esc(city.nameAr)}</h1>
-  <p class="body-lead mt-4">${esc(unique?.introAr || '')}</p>
+  <h1 class="heading-display mt-6">${esc(unique?.title || `دليل ${service.nameAr} في ${city.nameAr}`)}</h1>
+  ${renderPageCopy(unique?.body || unique?.introAr || '', 'body-lead mt-4')}
   ${points ? `<h2 class="heading-section mt-8">ما يهم في ${esc(city.nameAr)} قبل التنفيذ</h2><ul class="mt-4 list-disc space-y-2 pe-5">${points}</ul>` : ''}
   ${serviceExtra}
   ${cityExtra}

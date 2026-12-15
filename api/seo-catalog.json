@@ -1,9 +1,9 @@
 {
   "/": {
     "path": "/",
-    "title": "ساعدني | أدلة المهن والخدمات في السعودية",
-    "description": "ساعدني مرجع معرفي سعودي لأدلة المهن والخدمات المنزلية: نطاق الشغل، علامات الجودة، ونطاقات الأسعار قبل الاتفاق.",
-    "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
+    "title": "خدمات منزلية في السعودية: دهانات وتشطيب وصيانة",
+    "description": "أدلة خدمات المنزل في السعودية: الدهانات، التشطيب، كشف التسرب، النظافة، تجميع الأثاث، وصيانة الأجهزة. افهم نطاق الشغل قبل الاتفاق.",
+    "image": "/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
   },
@@ -25,17 +25,17 @@
   },
   "/about": {
     "path": "/about",
-    "title": "عن ساعدني | أدلة المهن والخدمات في السعودية",
-    "description": "ساعدني منصة سعودية لأدلة المهن والخدمات — معلومة واضحة عن نطاق الشغل قبل التنفيذ، مع صفحات مدن ضمن المرحلة المعرفية.",
-    "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
+    "title": "عن ساعدني | أدلة الخدمات المنزلية في السعودية",
+    "description": "ساعدني مرجع سعودي لأدلة الخدمات المنزلية: نطاق الشغل، علامات الجودة، وصفحات المدن قبل التنفيذ. المرحلة الحالية معرفية بلا حجوزات عامة.",
+    "image": "/images/team/team-01-villas.jpg",
     "robots": "index,follow",
     "type": "website"
   },
   "/contact": {
     "path": "/contact",
-    "title": "تواصل ودعم | ساعدني",
-    "description": "تواصل مع ساعدني للدعم، اقتراح المحتوى، أو تصحيح معلومات الأدلة — عبر واتساب المعتمد.",
-    "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
+    "title": "تواصل مع ساعدني | أدلة الخدمات المنزلية",
+    "description": "صفحة التواصل الرسمية لساعدني: أسئلة أدلة الخدمات المنزلية، تصحيح المعلومات، واقتراح محتوى. القناة المعتمدة واتساب، والرد خلال يوم عمل.",
+    "image": "/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
   },
@@ -63,234 +63,106 @@
     "robots": "index,follow",
     "type": "website"
   },
-  "/services/general-contracting": {
-    "path": "/services/general-contracting",
-    "title": "المقاولات العامة في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لأنواع أعمال المقاولات العامة، مراحل التنفيذ، وكيف تختار المقاول المناسب قبل التعاقد.",
-    "image": "https://www.saedniksa.com/images/services/general-contracting-01-planning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
   "/services/apartment-finishing": {
     "path": "/services/apartment-finishing",
     "title": "تشطيب الشقق في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لمراحل تشطيب الشقق، أنواع الأعمال، التكاليف التخطيطية، وأهم الأسئلة قبل الاتفاق مع المقاول.",
+    "description": "ما يشمله تشطيب الشقة من أول التكسير لآخر تشطيب، ومراحل الشغل بالترتيب، وأسئلة تسألها للمقاول قبل الاتفاق على السعر.",
     "image": "https://www.saedniksa.com/images/services/apartment-finishing.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/ceramic-installation": {
-    "path": "/services/ceramic-installation",
-    "title": "تركيب السيراميك والبلاط في السعودية: الأنواع قبل التنفيذ |…",
-    "description": "دليل عملي لأنواع السيراميك والبلاط، مراحل التركيب، وعلامات الجودة قبل التنفيذ والاستلام.",
-    "image": "https://www.saedniksa.com/images/hero/hero-03-tiling-desktop.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/painting": {
-    "path": "/services/painting",
-    "title": "أعمال الدهانات في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لأنواع الدهانات، مراحل التنفيذ، وكيف تختار الدهان المناسب لمنزلك قبل الاتفاق مع الفني.",
-    "image": "https://www.saedniksa.com/images/services/painting.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/marble-porcelain": {
-    "path": "/services/marble-porcelain",
-    "title": "الرخام والبورسلان في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لأنواع الرخام والبورسلان، الاستخدامات، مراحل التركيب، وأهم النصائح قبل التنفيذ.",
-    "image": "https://www.saedniksa.com/images/hero/hero-12-marble-desktop.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/gypsum-board": {
-    "path": "/services/gypsum-board",
-    "title": "الجبس بورد في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي للأسقف والقواطع والإضاءة المخفية: أنواع الجبس بورد، مراحل التركيب، وعلامات الجودة قبل الاتفاق.",
-    "image": "https://www.saedniksa.com/images/services/gypsum-board.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/waterproofing": {
-    "path": "/services/waterproofing",
-    "title": "العزل والعزل المائي في السعودية: الأنواع قبل التنفيذ | ساعد…",
-    "description": "دليل عملي للعزل المائي والحراري: أنواع الأعمال، مراحل التنفيذ، وعلامات الجودة قبل التشطيب.",
-    "image": "https://www.saedniksa.com/images/services/waterproofing.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/renovation": {
-    "path": "/services/renovation",
-    "title": "الترميم والتجديد في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي للترميم والتجديد: إصلاح التلفيات وتحديث التشطيبات، مع المراحل والأسئلة قبل الاتفاق.",
-    "image": "https://www.saedniksa.com/images/services/renovation.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/plumbing": {
-    "path": "/services/plumbing",
-    "title": "السباكة في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي للسباكة: تأسيس الشبكات، إصلاح التسربات، الصرف، وعلامات الجودة قبل إغلاق التشطيبات.",
-    "image": "https://www.saedniksa.com/images/services/plumbing.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/electrical": {
-    "path": "/services/electrical",
-    "title": "الصيانة الكهربائية في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي للصيانة الكهربائية: الأعطال، اللوحات، القواطع، الإضاءة، وعلامات التشغيل الآمن قبل الاتفاق مع فني مؤهل.",
-    "image": "https://www.saedniksa.com/images/services/electrical.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/air-conditioning": {
-    "path": "/services/air-conditioning",
-    "title": "التكييف في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لتركيب وصيانة وتنظيف المكيفات: اختيار القدرة، علامات الجودة، وأعطال التبريد الشائعة.",
-    "image": "https://www.saedniksa.com/images/services/air-conditioning.jpg",
     "robots": "index,follow",
     "type": "website"
   },
   "/services/appliance-repair": {
     "path": "/services/appliance-repair",
     "title": "صيانة الأجهزة في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لصيانة الأجهزة المنزلية: التشخيص قبل تغيير القطع، وأنواع الأعطال، والأسئلة قبل الاتفاق مع الفني.",
+    "description": "كيف تقرر بين إصلاح الجهاز وشراء جديد، وما تطلبه من الفني، وعلامات الورشة التي تحافظ على جهازك.",
     "image": "https://www.saedniksa.com/images/services/appliance-repair.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/leak-detection": {
-    "path": "/services/leak-detection",
-    "title": "كشف التسربات في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لكشف تسربات المياه المخفية: أنواع التسرب، مراحل الفحص، وكيف تقلل التكسير العشوائي قبل الإصلاح.",
-    "image": "https://www.saedniksa.com/images/services/leak-detection.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/home-cleaning": {
-    "path": "/services/home-cleaning",
-    "title": "تنظيف المنازل في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لتنظيف المنازل: أنواع التنظيف، المراحل، وعلامات الجودة قبل اختيار الخدمة المناسبة.",
-    "image": "https://www.saedniksa.com/images/services/home-cleaning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/office-cleaning": {
-    "path": "/services/office-cleaning",
-    "title": "تنظيف المكاتب في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لتنظيف المكاتب والمنشآت: النطاق، الجداول، التجهيز، وعلامات الجودة قبل الاتفاق مع جهة مستقلة.",
-    "image": "https://www.saedniksa.com/images/services/office-cleaning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/upholstery-cleaning": {
-    "path": "/services/upholstery-cleaning",
-    "title": "تنظيف المفروشات في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لتنظيف الكنب والسجاد والمفروشات: الأنواع، التجهيز، الجفاف، وعلامات الجودة قبل الاتفاق.",
-    "image": "https://www.saedniksa.com/images/services/upholstery-cleaning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/water-tank-cleaning": {
-    "path": "/services/water-tank-cleaning",
-    "title": "تنظيف خزانات المياه في السعودية: الأنواع قبل التنفيذ | ساعد…",
-    "description": "دليل عملي لتنظيف خزانات المياه: الخطوات، أهمية الفحص، وعلامات الجودة قبل اختيار الخدمة المناسبة.",
-    "image": "https://www.saedniksa.com/images/services/water-tank-cleaning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/post-construction-cleaning": {
-    "path": "/services/post-construction-cleaning",
-    "title": "نظافة ما بعد التشطيب في السعودية: الأنواع قبل التنفيذ | ساع…",
-    "description": "دليل عملي لنظافة ما بعد التشطيب: إزالة الأتربة وبقايا المواد وتجهيز المكان للسكن بدون خدش التشطيبات.",
-    "image": "https://www.saedniksa.com/images/hero/hero-02-finishing-desktop.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/pest-control": {
-    "path": "/services/pest-control",
-    "title": "مكافحة الحشرات في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لمكافحة الحشرات: أنواع الآفات، طرق المكافحة، وعلامات الجودة قبل اختيار الخدمة المناسبة.",
-    "image": "https://www.saedniksa.com/images/services/pest-control.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/furniture-moving": {
-    "path": "/services/furniture-moving",
-    "title": "نقل الأثاث في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لنقل الأثاث: المراحل، حماية العفش، وعلامات الجودة قبل اختيار خدمة النقل المناسبة.",
-    "image": "https://www.saedniksa.com/images/services/furniture-moving.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/packing": {
-    "path": "/services/packing",
-    "title": "التغليف وفك التغليف في السعودية: الأنواع قبل التنفيذ | ساعد…",
-    "description": "دليل عملي للتغليف وفك التغليف: حماية الأثاث والمقتنيات أثناء النقل، وعلامات الجودة قبل الاتفاق.",
-    "image": "https://www.saedniksa.com/images/services/packing.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/furniture-assembly": {
-    "path": "/services/furniture-assembly",
-    "title": "فك وتركيب الأثاث في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لفك وتركيب غرف النوم والمكاتب والخزائن: التجهيز، المراحل، وعلامات الجودة قبل الاتفاق.",
-    "image": "https://www.saedniksa.com/images/services/furniture-assembly.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/office-relocation": {
-    "path": "/services/office-relocation",
-    "title": "نقل المكاتب في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لنقل المكاتب والمنشآت: التخطيط، الأجهزة، إعادة الترتيب، وعلامات الجودة قبل الاتفاق.",
-    "image": "https://www.saedniksa.com/images/services/office-relocation.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/storage": {
-    "path": "/services/storage",
-    "title": "التخزين في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لخدمات التخزين: تخزين الأثاث والمقتنيات واختيار مكان مناسب قبل الاتفاق.",
-    "image": "https://www.saedniksa.com/images/services/storage.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/services/landscaping": {
-    "path": "/services/landscaping",
-    "title": "تنسيق الحدائق في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لتنسيق الحدائق: التصميم والزراعة والري والعناية بالمساحات الخارجية قبل الاتفاق.",
-    "image": "https://www.saedniksa.com/images/services/landscaping.jpg",
     "robots": "index,follow",
     "type": "website"
   },
   "/services/facility-management": {
     "path": "/services/facility-management",
     "title": "إدارة المرافق في السعودية: الأنواع قبل التنفيذ | ساعدني",
-    "description": "دليل عملي لإدارة المرافق: التشغيل، الصيانة، الجداول، التقارير، وعلامات الجودة قبل الاتفاق.",
+    "description": "نطاق إدارة المرافق، وجداول الصيانة والتقارير، وعلامات الجودة قبل التعاقد مع جهة مستقلة.",
     "image": "https://www.saedniksa.com/images/services/facility-management.jpg",
     "robots": "index,follow",
     "type": "website"
   },
-  "/services/commercial-maintenance": {
-    "path": "/services/commercial-maintenance",
-    "title": "صيانة العقارات التجارية في السعودية: الأنواع قبل التنفيذ |…",
-    "description": "دليل عملي لصيانة العقارات التجارية: أنواع الصيانة، الجداول، وعلامات الجودة قبل التعاقد.",
-    "image": "https://www.saedniksa.com/images/services/commercial-maintenance.jpg",
+  "/services/furniture-assembly": {
+    "path": "/services/furniture-assembly",
+    "title": "فك وتركيب الأثاث في السعودية: الأنواع قبل التنفيذ | ساعدني",
+    "description": "خطوات فك وتركيب غرف النوم والمكاتب والخزائن، وعلامات الفك السليم، وما تتفق عليه قبل الشغل.",
+    "image": "https://www.saedniksa.com/images/services/furniture-assembly.jpg",
+    "robots": "index,follow",
+    "type": "website"
+  },
+  "/services/leak-detection": {
+    "path": "/services/leak-detection",
+    "title": "كشف التسربات في السعودية: الأنواع قبل التنفيذ | ساعدني",
+    "description": "طرق كشف التسرب المخفي بدون تكسير عشوائي، وعلامات التسرب المبكرة، وما تطلبه من الفني قبل الإصلاح.",
+    "image": "https://www.saedniksa.com/images/services/leak-detection.jpg",
+    "robots": "index,follow",
+    "type": "website"
+  },
+  "/services/marble-porcelain": {
+    "path": "/services/marble-porcelain",
+    "title": "الرخام والبورسلان في السعودية: الأنواع قبل التنفيذ | ساعدني",
+    "description": "الفرق بين الرخام الطبيعي والبورسلان في الامتصاص والصلابة والعناية، وأين يناسب كل واحد في الأرضيات والمطابخ والحمامات، وأسئلة تسألها قبل الشراء.",
+    "image": "https://www.saedniksa.com/images/hero/hero-12-marble-desktop.jpg",
+    "robots": "index,follow",
+    "type": "website"
+  },
+  "/services/office-cleaning": {
+    "path": "/services/office-cleaning",
+    "title": "تنظيف المكاتب في السعودية: الأنواع قبل التنفيذ | ساعدني",
+    "description": "ما يشمله تنظيف المكاتب والمنشآت، وجداول التنظيف، وعلامات الجودة قبل الاتفاق مع جهة مستقلة.",
+    "image": "https://www.saedniksa.com/images/services/office-cleaning.jpg",
+    "robots": "index,follow",
+    "type": "website"
+  },
+  "/services/painting": {
+    "path": "/services/painting",
+    "title": "أعمال الدهانات في السعودية: الأنواع قبل التنفيذ | ساعدني",
+    "description": "أنواع الدهانات وعدد الطبقات المناسب لكل غرفة، والفرق بين المعجون والبرايمر والدهان، وأسئلة قبل الاتفاق.",
+    "image": "https://www.saedniksa.com/images/services/painting.jpg",
+    "robots": "index,follow",
+    "type": "website"
+  },
+  "/services/post-construction-cleaning": {
+    "path": "/services/post-construction-cleaning",
+    "title": "نظافة ما بعد التشطيب في السعودية: الأنواع قبل التنفيذ | ساع…",
+    "description": "ما يشمله تنظيف ما بعد التشطيب، والترتيب الصحيح لإزالة الأتربة وبقايا المواد، وكيف تحمي التشطيبات الجديدة.",
+    "image": "https://www.saedniksa.com/images/hero/hero-02-finishing-desktop.jpg",
+    "robots": "index,follow",
+    "type": "website"
+  },
+  "/services/renovation": {
+    "path": "/services/renovation",
+    "title": "الترميم والتجديد في السعودية: الأنواع قبل التنفيذ | ساعدني",
+    "description": "كيف تقرر بين ترميم جزئي وتجديد كامل، وما الذي يحدد التكلفة، والأسئلة قبل الاتفاق مع المقاول.",
+    "image": "https://www.saedniksa.com/images/services/renovation.jpg",
+    "robots": "index,follow",
+    "type": "website"
+  },
+  "/services/upholstery-cleaning": {
+    "path": "/services/upholstery-cleaning",
+    "title": "تنظيف المفروشات في السعودية: الأنواع قبل التنفيذ | ساعدني",
+    "description": "أنواع تنظيف المفروشات، والفرق بين البخار والغسيل الجاف، وكيف تعرف أن الكنب انتهى صح قبل ما تدفع.",
+    "image": "https://www.saedniksa.com/images/services/upholstery-cleaning.jpg",
     "robots": "index,follow",
     "type": "website"
   },
   "/locations/riyadh": {
     "path": "/locations/riyadh",
     "title": "خدمات الرياض: أدلة المهن والخدمات | ساعدني",
-    "description": "عاصمة صحراوية حارة وجافة بصيف طويل وغبار متكرر؛ تنتشر الفلل والعمائر الحديثة ومجمعات الشمال. أدلة الرياض تركّز على ضغط المياه المتفاوت، العزل الحراري، صيانة التكييف بعد العواصف الترابية، وتشطيب الشقق في أحياء التوسع السريع. خطط لصيانة التكييف والعزل الحراري قبل ذروة يونيو في الأحياء المكشوفة للغرب.",
-    "image": "https://www.saedniksa.com/images/cities/riyadh.jpg",
+    "description": "عاصمة صحراوية حارة وجافة بصيف طويل وغبار متكرر؛ تنتشر الفلل والعمائر الحديثة ومجمعات الشمال. أدلة الرياض تركّز على ضغط المياه المتفاوت، العزل الحراري، صيان",
+    "image": "/images/cities/riyadh.jpg",
     "robots": "index,follow",
     "type": "website"
   },
   "/locations/al-kharj": {
     "path": "/locations/al-kharj",
     "title": "خدمات الخرج: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة زراعية جنوب الرياض بحرارة شديدة ومنازل واسعة ومزارع مجاورة. صفحات الخرج تهم أصحاب الفلل والاستراحات: آبار وخزانات، مكافحة حشرات الحقول، تشطيب الملحقات، وصيانة تكييف يتحمل الغبار الريفي. طلبات الصيانة تزداد قبل موسم الحصاد وعند إعادة فتح الاستراحات بعد الصيف.",
+    "description": "مدينة زراعية جنوب الرياض بحرارة شديدة ومنازل واسعة ومزارع مجاورة. صفحات الخرج تهم أصحاب الفلل والاستراحات: آبار وخزانات، مكافحة حشرات الحقول، تشطيب الملحقا",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -298,23 +170,23 @@
   "/locations/jeddah": {
     "path": "/locations/jeddah",
     "title": "خدمات جدة: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة ساحلية رطبة على البحر الأحمر؛ مزيج من عمائر قديمة وأبراج جديدة وواجهات مالحة. أدلة جدة تربط تآكل المعادن، فشل الدهانات الخارجية، أحمال التكييف العالية، تنظيف الخزانات على الأسطح، ونقل العفش في شوارع مزدحمة. اطلب عروض تكييف وعزل رطوبة للشرفات المطلة على البحر قبل موسم الذوبان.",
-    "image": "https://www.saedniksa.com/images/cities/jeddah.jpg",
+    "description": "مدينة ساحلية رطبة على البحر الأحمر؛ مزيج من عمائر قديمة وأبراج جديدة وواجهات مالحة. أدلة جدة تربط تآكل المعادن، فشل الدهانات الخارجية، أحمال التكييف العالي",
+    "image": "/images/cities/jeddah.jpg",
     "robots": "index,follow",
     "type": "website"
   },
   "/locations/makkah": {
     "path": "/locations/makkah",
     "title": "خدمات مكة المكرمة: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة جبلية حارة بكثافة سكنية عالية وعمائر شاهقة قرب الحرم. صفحات مكة تركّز على ضغط المياه في الأدوار العليا، صرف المطابخ في الشقق المؤجرة، صيانة التكييف المكثف، والتشطيب السريع للوحدات السكنية. تنسيق أوقات العمل مع ازدحام العمائر يقلل تأخير السباكة والتكييف بين فترات الإيجار.",
-    "image": "https://www.saedniksa.com/images/cities/makkah.jpg",
+    "description": "مدينة جبلية حارة بكثافة سكنية عالية وعمائر شاهقة قرب الحرم. صفحات مكة تركّز على ضغط المياه في الأدوار العليا، صرف المطابخ في الشقق المؤجرة، صيانة التكييف ا",
+    "image": "/images/cities/makkah.jpg",
     "robots": "index,follow",
     "type": "website"
   },
   "/locations/taif": {
     "path": "/locations/taif",
     "title": "خدمات الطائف: أدلة المهن والخدمات | ساعدني",
-    "description": "منتجع جبلي أبرد نسبياً مع أمطار صيفية ومزارع واستراحات. أدلة الطائف تشمل عزل الرطوبة بعد المطر، صيانة الحدائق والري، دهانات الواجهات الحجرية، ومكافحة حشرات تظهر مع ارتفاع الرطوبة الموسمية. الاستراحات الجبلية تحتاج غالباً فحص تسربات ودهانات مقاومة للعفن بعد الأمطار.",
+    "description": "منتجع جبلي أبرد نسبياً مع أمطار صيفية ومزارع واستراحات. أدلة الطائف تشمل عزل الرطوبة بعد المطر، صيانة الحدائق والري، دهانات الواجهات الحجرية، ومكافحة حشرات",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -322,23 +194,23 @@
   "/locations/madinah": {
     "path": "/locations/madinah",
     "title": "خدمات المدينة المنورة: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة حارة جافة مع أحياء تاريخية وتوسعات حديثة حول المسجد النبوي. صفحات المدينة تغطي الغبار والتكييف، تجديد المنازل القديمة، تنظيف الوحدات المؤجرة، ونقل العفش بين أحياء العوالي والمناطق المركزية. الموسم الزائري يرفع الطلب على التنظيف السريع وصيانة المكيفات في الشقق القريبة من المركز.",
-    "image": "https://www.saedniksa.com/images/cities/madinah.jpg",
+    "description": "مدينة حارة جافة مع أحياء تاريخية وتوسعات حديثة حول المسجد النبوي. صفحات المدينة تغطي الغبار والتكييف، تجديد المنازل القديمة، تنظيف الوحدات المؤجرة، ونقل ال",
+    "image": "/images/cities/madinah.jpg",
     "robots": "index,follow",
     "type": "website"
   },
   "/locations/dammam": {
     "path": "/locations/dammam",
     "title": "خدمات الدمام: أدلة المهن والخدمات | ساعدني",
-    "description": "عاصمة الشرقية على الخليج؛ حرارة ورطوبة وغبار بحري يثقل التكييف والدهانات. أدلة الدمام تهم الفلل والشقق في أحياء مثل الشاطئ وفردوس: صيانة مكيفات، كشف تسربات، تنظيف خزانات، ومقاولات تشطيب للوحدات الجديدة. روابط الخدمة مع الخبر والظهران شائعة؛ قارن العروض حسب النطاق لا اسم المدينة فقط.",
-    "image": "https://www.saedniksa.com/images/cities/dammam.jpg",
+    "description": "عاصمة الشرقية على الخليج؛ حرارة ورطوبة وغبار بحري يثقل التكييف والدهانات. أدلة الدمام تهم الفلل والشقق في أحياء مثل الشاطئ وفردوس: صيانة مكيفات، كشف تسربات",
+    "image": "/images/cities/dammam.jpg",
     "robots": "index,follow",
     "type": "website"
   },
   "/locations/khobar": {
     "path": "/locations/khobar",
     "title": "خدمات الخبر: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة ساحلية راقية بأبراج سكنية ومكاتب وواجهات بحرية. صفحات الخبر تركّز على تنظيف المكاتب، صيانة الواجهات الزجاجية، تكييف الشقق العالية، ونقل العفش لأصحاب العقود القصيرة في أحياء الكورنيش. الشقق المطلة على الخليج تحتاج صيانة دورية للنوافذ والشرفات من الملوحة.",
+    "description": "مدينة ساحلية راقية بأبراج سكنية ومكاتب وواجهات بحرية. صفحات الخبر تركّز على تنظيف المكاتب، صيانة الواجهات الزجاجية، تكييف الشقق العالية، ونقل العفش لأصحاب ",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -346,7 +218,7 @@
   "/locations/dhahran": {
     "path": "/locations/dhahran",
     "title": "خدمات الظهران: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة مخططة بمجمعات سكنية واسعة وحدائق ومبانٍ ذات معايير صيانة منظمة. أدلة الظهران تناسب الفلل داخل المجمعات: تنظيف خزانات علوية، عقود صيانة دورية، مكافحة آفات الحدائق، وتشطيب الملحقات. مجمعات سكنية منظمة تتطلب تنسيق دخول المقاولين ومواعيد صيانة خزانات علوية مجدولة.",
+    "description": "مدينة مخططة بمجمعات سكنية واسعة وحدائق ومبانٍ ذات معايير صيانة منظمة. أدلة الظهران تناسب الفلل داخل المجمعات: تنظيف خزانات علوية، عقود صيانة دورية، مكافحة ",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -354,7 +226,7 @@
   "/locations/jubail": {
     "path": "/locations/jubail",
     "title": "خدمات الجبيل: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة صناعية وسكنية على الخليج بجو رطب وعمالة متنوعة. صفحات الجبيل تخدم المنازل في الجبيل البلد والصناعية: صيانة وحدات التكييف من أملاح البحر، تشطيب شقق العمالة، ونقل أثاث للعائلات المنتقلة مع العقود. الوحدات المفروشة للإيجار القصير تحتاج صيانة سريعة بين المستأجرين وبعد الغبار الصناعي.",
+    "description": "مدينة صناعية وسكنية على الخليج بجو رطب وعمالة متنوعة. صفحات الجبيل تخدم المنازل في الجبيل البلد والصناعية: صيانة وحدات التكييف من أملاح البحر، تشطيب شقق ال",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -362,7 +234,7 @@
   "/locations/ahsa": {
     "path": "/locations/ahsa",
     "title": "خدمات الأحساء: أدلة المهن والخدمات | ساعدني",
-    "description": "واحة تاريخية بحاضرة الاحساء حارة رطبة ونخيل ومزارع ومنازل تقليدية ومحدثة. أدلة الأحساء تهم إصلاح الجدران الطينية والجص، أنظمة ري الحدائق، مكافحة آفات المخازن، وصيانة المسابح في الفلل. الفلل ذات المسابح والمزارع القريبة تحتاج متابعة ريّ ومكافحة آفات مخازن بشكل دوري.",
+    "description": "واحة تاريخية بحاضرة الاحساء حارة رطبة ونخيل ومزارع ومنازل تقليدية ومحدثة. أدلة الأحساء تهم إصلاح الجدران الطينية والجص، أنظمة ري الحدائق، مكافحة آفات المخا",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -370,31 +242,31 @@
   "/locations/abha": {
     "path": "/locations/abha",
     "title": "خدمات أبها: أدلة المهن والخدمات | ساعدني",
-    "description": "عاصمة الضباب الجبلية بمناخ معتدل وأمطار وضباب كثيف. صفحات أبها تركّز على عزل الرطوبة في الفلل الحجرية، صيانة الأسقف المائلة، دهانات مقاومة للعفن، وحدائق منحدرة تحتاج ريّاً وصيانة آمنة. الضباب والأمطار يفرضان عزل نوافذ جيداً وصيانة أسقف حجرية بين الشتاء والصيف.",
-    "image": "https://www.saedniksa.com/images/cities/abha.jpg",
+    "description": "عاصمة الضباب الجبلية بمناخ معتدل وأمطار وضباب كثيف. صفحات أبها تركّز على عزل الرطوبة في الفلل الحجرية، صيانة الأسقف المائلة، دهانات مقاومة للعفن، وحدائق من",
+    "image": "/images/cities/abha.jpg",
     "robots": "index,follow",
     "type": "website"
   },
   "/locations/khamis-mushait": {
     "path": "/locations/khamis-mushait",
     "title": "خدمات خميس مشيط: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة سهلية قريبة من أبها بحر صيف حار وشقق وعمائر للعائلات والعسكريين. أدلة خميس مشيط تشمل صيانة التكييف المكثف صيفاً، دهانات الواجهات، نقل الأثاث بين الأحياء الجنوبية، ومقاولات بسيطة للملحقات. الحر الصيفي أشد من الجبل المجاور؛ جدولة تنظيف المكيفات قبل يوليو أولوية للعائلات.",
-    "image": "https://www.saedniksa.com/images/cities/khamis-mushait.jpg",
+    "description": "مدينة سهلية قريبة من أبها بحر صيف حار وشقق وعمائر للعائلات والعسكريين. أدلة خميس مشيط تشمل صيانة التكييف المكثف صيفاً، دهانات الواجهات، نقل الأثاث بين الأح",
+    "image": "/images/cities/khamis-mushait.jpg",
     "robots": "index,follow",
     "type": "website"
   },
   "/locations/buraydah": {
     "path": "/locations/buraydah",
     "title": "خدمات بريدة: أدلة المهن والخدمات | ساعدني",
-    "description": "قلب القصيم بمناخ قاري حار صيفاً وبارد شتاءً ومزارع نخيل. صفحات بريدة تهم الفلل الواسعة: عزل أسقف، سقاية الحدائق، تنظيف مكيفات صحراوية، تشطيب داخلي، ونقل عفش بين أحياء النخيل والرفيعة. موسم التمور يزيد طلب التخزين والنظافة العميق للمخازن والمجالس قبل الاستقبال.",
-    "image": "https://www.saedniksa.com/images/cities/buraydah.jpg",
+    "description": "قلب القصيم بمناخ قاري حار صيفاً وبارد شتاءً ومزارع نخيل. صفحات بريدة تهم الفلل الواسعة: عزل أسقف، سقاية الحدائق، تنظيف مكيفات صحراوية، تشطيب داخلي، ونقل عف",
+    "image": "/images/cities/buraydah.jpg",
     "robots": "index,follow",
     "type": "website"
   },
   "/locations/unaizah": {
     "path": "/locations/unaizah",
     "title": "خدمات عنيزة: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة تجارية نشطة شمال بريدة بأسواق ومباني مختلطة. أدلة عنيزة تركّز على صيانة المحلات والشقق فوق الأدوار التجارية، تكييف الأجهزة القديمة، دهانات داخلية سريعة، ونقل بضائع خفيفة وأثاث مكاتب. الأسواق المركزية تولد طلباً على صيانة محلات وشقق علوية بتهوية جيدة للمطابخ.",
+    "description": "مدينة تجارية نشطة شمال بريدة بأسواق ومباني مختلطة. أدلة عنيزة تركّز على صيانة المحلات والشقق فوق الأدوار التجارية، تكييف الأجهزة القديمة، دهانات داخلية سري",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -402,7 +274,7 @@
   "/locations/ar-rass": {
     "path": "/locations/ar-rass",
     "title": "خدمات الرس: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة زراعية في غرب القصيم بمنازل منخفضة ومزارع. صفحات الرس تشمل سباكة الآبار والخزانات، صيانة مضخات الري، تشطيب الملحقات الريفية، ومكافحة آفات الحبوب في المخازن المنزلية. آبار ومضخات الري تحتاج فحصاً موسمياً مع شبكة المنزل لتجنب أعطال صيفية مفاجئة.",
+    "description": "مدينة زراعية في غرب القصيم بمنازل منخفضة ومزارع. صفحات الرس تشمل سباكة الآبار والخزانات، صيانة مضخات الري، تشطيب الملحقات الريفية، ومكافحة آفات الحبوب في ا",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -410,7 +282,7 @@
   "/locations/al-bukayriyah": {
     "path": "/locations/al-bukayriyah",
     "title": "خدمات البكيرية: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة سكنية هادئة وسط القصيم بين المزارع. أدلة البكيرية تناسب صيانة الفلل المتوسطة: دهان دوري، تبريد مركزي أو سبليت، تنظيف منازل قبل المناسبات، ونقل أثاث للعائلات المنتقلة من المدن الكبرى. العائلات القادمة من مدن أكبر يبحثون عن تشطيب هادئ وتكلفة نقل معقولة من الرياض.",
+    "description": "مدينة سكنية هادئة وسط القصيم بين المزارع. أدلة البكيرية تناسب صيانة الفلل المتوسطة: دهان دوري، تبريد مركزي أو سبليت، تنظيف منازل قبل المناسبات، ونقل أثاث ل",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -418,7 +290,7 @@
   "/locations/hail": {
     "path": "/locations/hail",
     "title": "خدمات حائل: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة صحراوية شمالية بشتاء بارد وصيف حار ورياح قوية. صفحات حائل تهم العزل الحراري، صيانة أسقف الفلل الواسعة، تكييف يتحمل الغبار، تشطيب استقبال الضيوف، ونقل بين أحياء النقرة وسماح. الرياح القوية تستدعي تثبيت أغطية أسقف ومراجعة دهان الواجهات بعد كل عاصفة رملية.",
+    "description": "مدينة صحراوية شمالية بشتاء بارد وصيف حار ورياح قوية. صفحات حائل تهم العزل الحراري، صيانة أسقف الفلل الواسعة، تكييف يتحمل الغبار، تشطيب استقبال الضيوف، ونقل",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -426,7 +298,7 @@
   "/locations/tabuk": {
     "path": "/locations/tabuk",
     "title": "خدمات تبوك: أدلة المهن والخدمات | ساعدني",
-    "description": "بوابة الشمال بمناخ جاف وشتويات باردة ومشاريع سكنية جديدة قرب نيوم. أدلة تبوك تشمل عزل الحرارة والبرد، صيانة مكيفات في الصيف الحار، دهانات مقاومة للأشعة، ونقل العفش للمنتقلين من مناطق أخرى. المسكن الجديد قرب المشاريع الشمالية يحتاج عزل حراري وبرد قبل صيف الجوف القادم.",
+    "description": "بوابة الشمال بمناخ جاف وشتويات باردة ومشاريع سكنية جديدة قرب نيوم. أدلة تبوك تشمل عزل الحرارة والبرد، صيانة مكيفات في الصيف الحار، دهانات مقاومة للأشعة، ون",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -434,7 +306,7 @@
   "/locations/jazan": {
     "path": "/locations/jazan",
     "title": "خدمات جازان: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة جنوبية رطبة على البحر الأحمر بأمطار موسمية ومباني خرسانية ومزارع. صفحات جازان تركّز على عزل الرطوبة والملوحة، صيانة التكييف المستمر، كشف التسربات بعد الأمطار، ومكافحة حشرات ما بعد الموسم المطري. بعد الأمطار افحص الأسطح والنوافذ فوراً لأن التسربات تظهر بسرعة في المناخ الرطب.",
+    "description": "مدينة جنوبية رطبة على البحر الأحمر بأمطار موسمية ومباني خرسانية ومزارع. صفحات جازان تركّز على عزل الرطوبة والملوحة، صيانة التكييف المستمر، كشف التسربات بعد",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -442,7 +314,7 @@
   "/locations/najran": {
     "path": "/locations/najran",
     "title": "خدمات نجران: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة حدودية جنوبية حارة بعمارة طينية تراثية وحجرية حديثة. أدلة نجران تشمل ترميم الجدران التقليدية، تبريد مكثف في الصيف، دهانات تعكس الحرارة، صيانة أبار منزلية، ونقل بين الأحياء القديمة والجديدة. المباني الطينية تحتاج فرق ترميم متخصصة قبل أي دهان أو تمديدات حديثة.",
+    "description": "مدينة حدودية جنوبية حارة بعمارة طينية تراثية وحجرية حديثة. أدلة نجران تشمل ترميم الجدران التقليدية، تبريد مكثف في الصيف، دهانات تعكس الحرارة، صيانة أبار من",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -450,7 +322,7 @@
   "/locations/al-baha": {
     "path": "/locations/al-baha",
     "title": "خدمات الباحة: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة جبلية خضراء بشتاء بارد وضباب ورطوبة في الأودية. صفحات الباحة تهم الفلل الحجرية: عزل رطوبة، صيانة سقوف الألواح، مكافحة آفات بعد الأمطار، حدائق منحدرة، وتشطيب استراحات نهاية الأسبوع. الاستراحات على المنحدرات تحتاج صيانة أنظمة ريّ آمنة ومكافحة آفات بعد الرطوبة الليلية.",
+    "description": "مدينة جبلية خضراء بشتاء بارد وضباب ورطوبة في الأودية. صفحات الباحة تهم الفلل الحجرية: عزل رطوبة، صيانة سقوف الألواح، مكافحة آفات بعد الأمطار، حدائق منحدرة،",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -458,7 +330,7 @@
   "/locations/sakaka": {
     "path": "/locations/sakaka",
     "title": "خدمات سكاكا: أدلة المهن والخدمات | ساعدني",
-    "description": "عاصمة الجوف في شمال المملكة بمناخ قاري وزراعة واسعة. أدلة سكاكا تشمل عزل صيفي للأسطح، صيانة تكييف في الحر الشديد، سباكة الري والمنازل، تنظيف خزانات، ونقل أثاث بين سكاكا والقريات. صيف الجوف الحار يجعل عزل الأسطح وصيانة التكييف من أول بنود الصيانة السنوية.",
+    "description": "عاصمة الجوف في شمال المملكة بمناخ قاري وزراعة واسعة. أدلة سكاكا تشمل عزل صيفي للأسطح، صيانة تكييف في الحر الشديد، سباكة الري والمنازل، تنظيف خزانات، ونقل أ",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
@@ -466,10 +338,19 @@
   "/locations/arar": {
     "path": "/locations/arar",
     "title": "خدمات عرعر: أدلة المهن والخدمات | ساعدني",
-    "description": "مدينة حدودية صحراوية بشتاء بارد وصيف حار ورياح قوية. صفحات عرعر تركّز على عزل البرد، أبواب ونوافذ محكمة، صيانة التكييف والتدفئة، دهانات تحمل الرياح، ونقل للعائلات العسكرية والمدنية. الشتاء البارد يفرض فحص السخانات والنوافذ المحكمة قبل موجات الصقيع والرياح.",
+    "description": "مدينة حدودية صحراوية بشتاء بارد وصيف حار ورياح قوية. صفحات عرعر تركّز على عزل البرد، أبواب ونوافذ محكمة، صيانة التكييف والتدفئة، دهانات تحمل الرياح، ونقل ل",
     "image": "https://www.saedniksa.com/images/hero/hero-11-contracting-desktop.jpg",
     "robots": "index,follow",
     "type": "website"
+  },
+  "/blog/الرخام-أم-البورسلان-للمطبخ-والحمام-في-السعودية": {
+    "path": "/blog/الرخام-أم-البورسلان-للمطبخ-والحمام-في-السعودية",
+    "title": "الرخام أم البورسلان للمطبخ والحمام",
+    "description": "تعرف على الفرق بين الرخام والبورسلان في السعودية: المتانة والصيانة والمظهر، وأيهما أنسب للمطبخ والحمام والصالة، مع أخطاء شائعة وأسئلة قبل الشراء والتركيب.",
+    "image": "https://www.saedniksa.com/images/blog/%D8%A7%D9%84%D8%B1%D8%AE%D8%A7%D9%85-%D8%A3%D9%85-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B3%D9%84%D8%A7%D9%86-%D9%84%D9%84%D9%85%D8%B7%D8%A8%D8%AE-%D9%88%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/cover.jpg",
+    "imageAlt": "أرضية رخام في مجلس منزل بالسعودية",
+    "robots": "index,follow",
+    "type": "article"
   },
   "/blog/تركيب-بلاط-وسيراميك-في-بريدة": {
     "path": "/blog/تركيب-بلاط-وسيراميك-في-بريدة",
@@ -594,15 +475,6 @@
     "description": "تعرف على أنواع الجبس بورد في السعودية واستخدام كل نوع، وخطوات تركيب الأسقف المعلقة والإضاءة المخفية، وأخطاء شائعة وأسئلة تطرحها على المنفذ قبل الاتفاق.",
     "image": "https://www.saedniksa.com/images/blog/%D8%A3%D9%86%D9%88%D8%A7%D8%B9-%D8%A7%D9%84%D8%AC%D8%A8%D8%B3-%D8%A8%D9%88%D8%B1%D8%AF-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D9%82%D9%81-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%82%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/cover.jpg",
     "imageAlt": "تركيب أسقف جبس بورد معلقة في بيت بالسعودية",
-    "robots": "index,follow",
-    "type": "article"
-  },
-  "/blog/الرخام-أم-البورسلان-للمطبخ-والحمام-في-السعودية": {
-    "path": "/blog/الرخام-أم-البورسلان-للمطبخ-والحمام-في-السعودية",
-    "title": "الرخام أم البورسلان للمطبخ والحمام",
-    "description": "تعرف على الفرق بين الرخام والبورسلان في السعودية: المتانة والصيانة والمظهر، وأيهما أنسب للمطبخ والحمام والصالة، مع أخطاء شائعة وأسئلة قبل الشراء والتركيب.",
-    "image": "https://www.saedniksa.com/images/blog/%D8%A7%D9%84%D8%B1%D8%AE%D8%A7%D9%85-%D8%A3%D9%85-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B3%D9%84%D8%A7%D9%86-%D9%84%D9%84%D9%85%D8%B7%D8%A8%D8%AE-%D9%88%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/cover.jpg",
-    "imageAlt": "أرضية رخام في مجلس منزل بالسعودية",
     "robots": "index,follow",
     "type": "article"
   },
@@ -741,43 +613,11 @@
     "robots": "index,follow",
     "type": "article"
   },
-  "/sa/riyadh/plumbing": {
-    "path": "/sa/riyadh/plumbing",
-    "title": "دليل السباكة في الرياض | ساعدني",
-    "description": "السباكة في الرياض تتأثر بضغط المياه المتفاوت بين الأحياء القديمة ومجمعات الشمال، وانتشار الخزانات الأرضية والعلوية في الفلل الجديدة. التسربات المخفية بعد ت",
-    "image": "https://www.saedniksa.com/images/services/plumbing.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
   "/sa/riyadh/painting": {
     "path": "/sa/riyadh/painting",
     "title": "دليل أعمال الدهانات في الرياض | ساعدني",
     "description": "دهان الرياض ليس مجرد اختيار لون: الغبار الصحراوي والحر الشديد يتسربان من شقوق الواجهات ويُسرّعان بهتان الطلاء على الأسوار والمداخل. الفلل في شمال الرياض تح",
-    "image": "https://www.saedniksa.com/images/services/painting.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/riyadh/air-conditioning": {
-    "path": "/sa/riyadh/air-conditioning",
-    "title": "دليل التكييف في الرياض | ساعدني",
-    "description": "تكييف الرياض يعمل أشهراً طويلة تحت غبار نجد؛ الفلاتر تمتلئ أسرع في الشوارع المفتوحة والفلل المطلة على طرق ترابية. ضعف التبريد قد يكون اتساخ ملفات فقط، لكنه",
-    "image": "https://www.saedniksa.com/images/services/air-conditioning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/riyadh/home-cleaning": {
-    "path": "/sa/riyadh/home-cleaning",
-    "title": "دليل تنظيف المنازل في الرياض | ساعدني",
-    "description": "تنظيف المنازل في الرياض يختلف بين شقة مغلقة بعد سفر طويل وبين فيلا بفناء يدخل فيه رمل يومياً من مواقف السيارات. غبار البناء يبقى في زوايا المكيفات والستائر",
-    "image": "https://www.saedniksa.com/images/services/home-cleaning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/riyadh/furniture-moving": {
-    "path": "/sa/riyadh/furniture-moving",
-    "title": "دليل نقل الأثاث في الرياض | ساعدني",
-    "description": "نقل الأثاث في الرياض يتأثر بمواقف العمائر الضيقة في المشاريع الجديدة، وأعمال الطرق المرتبطة بمترو الرياض التي قد تغيّر مسار الشاحنة فجأة. الفلل في المجمعات",
-    "image": "https://www.saedniksa.com/images/services/furniture-moving.jpg",
+    "image": "/images/services/painting.jpg",
     "robots": "index,follow",
     "type": "website"
   },
@@ -785,31 +625,7 @@
     "path": "/sa/riyadh/apartment-finishing",
     "title": "دليل تشطيب الشقق في الرياض | ساعدني",
     "description": "تشطيب الشقق في الرياض غالباً يكون على عظم في أبراج حديثة بأحياء النرجس وقرطبة، حيث يقرر المالك مستوى السيراميك والجبس بعد الاستلام. ضغط المياه في الأدوار ا",
-    "image": "https://www.saedniksa.com/images/services/apartment-finishing.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/riyadh/general-contracting": {
-    "path": "/sa/riyadh/general-contracting",
-    "title": "دليل المقاولات العامة في الرياض | ساعدني",
-    "description": "المقاولات في الرياض تعني تنسيق فرق متعددة تحت ضغط غبار وحر، مع تصاريح بلدية وتنسيق دخول للمجمعات في ضواحي العاصمة. مشاريع الفلل في شمال الرياض قد تتأخر بسب",
-    "image": "https://www.saedniksa.com/images/services/general-contracting-01-planning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/riyadh/pest-control": {
-    "path": "/sa/riyadh/pest-control",
-    "title": "دليل مكافحة الحشرات في الرياض | ساعدني",
-    "description": "مكافحة الحشرات في الرياض ترتفع في الصيف داخل الشقق المغلقة وفي فناء الفلل القريبة من المزارع جنوب المدينة. النمل والصراصير يظهر أحياناً بعد ترك أعمال بناء ",
-    "image": "https://www.saedniksa.com/images/services/pest-control.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/jeddah/plumbing": {
-    "path": "/sa/jeddah/plumbing",
-    "title": "دليل السباكة في جدة | ساعدني",
-    "description": "سباكة جدة تتأثر بالملوحة الهوائية قرب الكورنيش وتآكل بعض الوصلات المعدنية في العمائر العتيقة بحي البلد والروضة. الرطوبة تُسرّع عفن الحشوات حول الأحواض إن ل",
-    "image": "https://www.saedniksa.com/images/services/plumbing.jpg",
+    "image": "/images/services/apartment-finishing.jpg",
     "robots": "index,follow",
     "type": "website"
   },
@@ -817,31 +633,7 @@
     "path": "/sa/jeddah/painting",
     "title": "دليل أعمال الدهانات في جدة | ساعدني",
     "description": "دهان جدة يحتاج مواد تتحمل رطوبة وأملاحاً تصل إلى الشرفات حتى بعيداً عن البحر. الواجهات في الأحياء الساحلية تتقشر إن طُبّق دهان داخلي على أسمنت خارجي دون عا",
-    "image": "https://www.saedniksa.com/images/services/painting.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/jeddah/air-conditioning": {
-    "path": "/sa/jeddah/air-conditioning",
-    "title": "دليل التكييف في جدة | ساعدني",
-    "description": "التكييف في جدة يعمل معظم العام تحت حمل رطوبة عالٍ؛ انسداد صرف الوحدة الداخلية يتحول بسرعة إلى تنقيط على الجدران والسجاد. الملوحة تُكلي ملفات الوحدات الخارج",
-    "image": "https://www.saedniksa.com/images/services/air-conditioning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/jeddah/home-cleaning": {
-    "path": "/sa/jeddah/home-cleaning",
-    "title": "دليل تنظيف المنازل في جدة | ساعدني",
-    "description": "تنظيف المنازل في جدة يتطلب اهتماماً بالرطوبة تحت الأسرّة والخزائن المطلة على الجدران الخارجية، حيث يتكثف العفن إن أُغلقت الشقة أسابيع. المداخل القريبة من ا",
-    "image": "https://www.saedniksa.com/images/services/home-cleaning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/jeddah/furniture-moving": {
-    "path": "/sa/jeddah/furniture-moving",
-    "title": "دليل نقل الأثاث في جدة | ساعدني",
-    "description": "نقل الأثاث في جدة يتأثر بالازدحام على طريق الكورنيش وأنفاق الأمير ماجد، وبالشوارع الضيقة في الأحياء التاريخية التي لا تتسع لشاحنات كبيرة. الرطوبة تفرض تغلي",
-    "image": "https://www.saedniksa.com/images/services/furniture-moving.jpg",
+    "image": "/images/services/painting.jpg",
     "robots": "index,follow",
     "type": "website"
   },
@@ -849,31 +641,7 @@
     "path": "/sa/jeddah/apartment-finishing",
     "title": "دليل تشطيب الشقق في جدة | ساعدني",
     "description": "تشطيب الشقق في جدة غالباً يعني التعامل مع رطوبة أساسية وأسقف خرسانية تحتاج عزل صوتي جيداً في الأبراج المزدحمة. الحمامات يجب أن تسبقها طبقة عزل قبل السيرامي",
-    "image": "https://www.saedniksa.com/images/services/apartment-finishing.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/jeddah/general-contracting": {
-    "path": "/sa/jeddah/general-contracting",
-    "title": "دليل المقاولات العامة في جدة | ساعدني",
-    "description": "إدارة المقاولات في جدة تتطلب تنسيقاً مع إدارة العمائر حول ساعات الضوضاء ورفع المواد إلى الأسطح المرتفعة. المشاريع الساحلية تتأخر أحياناً بسبب أيام رطوبة تم",
-    "image": "https://www.saedniksa.com/images/services/general-contracting-01-planning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/jeddah/pest-control": {
-    "path": "/sa/jeddah/pest-control",
-    "title": "دليل مكافحة الحشرات في جدة | ساعدني",
-    "description": "مكافحة الحشرات في جدة تميل لمزيد من الصراصير الأمريكية في المطابخ المطلة على مصارف قديمة، وللسحالي أحياناً في الحدائق القريبة من السواحل. الرطوبة بعد المطر",
-    "image": "https://www.saedniksa.com/images/services/pest-control.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/makkah/plumbing": {
-    "path": "/sa/makkah/plumbing",
-    "title": "دليل السباكة في مكة المكرمة | ساعدني",
-    "description": "في مكة المكرمة تتعدد أنماط السكن بين عمائر شاهقة قرب الحرم ووحدات مؤجرة باستعمال مكثف للمياه. ضغط المياه يضعف ليلاً في بعض الأدوار العليا، ما يظنّه السكان ",
-    "image": "https://www.saedniksa.com/images/services/plumbing.jpg",
+    "image": "/images/services/apartment-finishing.jpg",
     "robots": "index,follow",
     "type": "website"
   },
@@ -881,31 +649,7 @@
     "path": "/sa/makkah/painting",
     "title": "دليل أعمال الدهانات في مكة المكرمة | ساعدني",
     "description": "دهان الشقق في مكة غالباً مرتبط بدورات إيجار قصيرة؛ الأصحاب يبحثون عن دهانات تغطي البقع بسرعة وتصمد على الجدران الخرسانية الناعمة. المناخ الجبلي أقل رطوبة م",
-    "image": "https://www.saedniksa.com/images/services/painting.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/makkah/air-conditioning": {
-    "path": "/sa/makkah/air-conditioning",
-    "title": "دليل التكييف في مكة المكرمة | ساعدني",
-    "description": "التكييف في مكة يُشغَّل لفترات طويلة في شقق صغيرة مكتظة بالنزلاء، ما يرهق الوحدات الانفصالية. ضعف التبريد قد يكون فلاتر أو مسار هواء مسدود خلف خزانة، لا نقص",
-    "image": "https://www.saedniksa.com/images/services/air-conditioning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/makkah/home-cleaning": {
-    "path": "/sa/makkah/home-cleaning",
-    "title": "دليل تنظيف المنازل في مكة المكرمة | ساعدني",
-    "description": "تنظيف المنازل في مكة يتركز على تسليم سريع بين مستأجرين: مطابخ دهنية، سجاد المجلس، وحمامات برواسب من المياه العسرة. الشقق المرتفعة تحتاج اهتماماً بنوافذ مغب",
-    "image": "https://www.saedniksa.com/images/services/home-cleaning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/makkah/furniture-moving": {
-    "path": "/sa/makkah/furniture-moving",
-    "title": "دليل نقل الأثاث في مكة المكرمة | ساعدني",
-    "description": "نقل العفش في مكة يتطلب تنسيقاً مع إدارة العمائر المكتظة واختيار شاحنات تناسب الشوارع المنحدرة في بعض الأحياء الجبلية. كثير من الشقق بدون مصاعد واسعة؛ احسب ",
-    "image": "https://www.saedniksa.com/images/services/furniture-moving.jpg",
+    "image": "/images/services/painting.jpg",
     "robots": "index,follow",
     "type": "website"
   },
@@ -913,31 +657,7 @@
     "path": "/sa/makkah/apartment-finishing",
     "title": "دليل تشطيب الشقق في مكة المكرمة | ساعدني",
     "description": "تشطيب الشقق في مكة يعني غالباً تحويل وحدة خام إلى سكن عائلي بسرعة: سباكة مرنة للحمامين، كهرباء تتحمل مكيفات متعددة، وأرضيات تتحمل استعمالاً كثيفاً. بسبب ال",
-    "image": "https://www.saedniksa.com/images/services/apartment-finishing.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/makkah/general-contracting": {
-    "path": "/sa/makkah/general-contracting",
-    "title": "دليل المقاولات العامة في مكة المكرمة | ساعدني",
-    "description": "المقاولات في مكة تُدار تحت ضغط جدول زمني ضيق للمالكين والمستثمرين، مع قيود على الضوضاء في بعض الشوارع القريبة من المناطق الحساسة. فرق التشطيب تعمل أحياناً ",
-    "image": "https://www.saedniksa.com/images/services/general-contracting-01-planning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/makkah/pest-control": {
-    "path": "/sa/makkah/pest-control",
-    "title": "دليل مكافحة الحشرات في مكة المكرمة | ساعدني",
-    "description": "مكافحة الآفات في مكة تظهر أحياناً كصراصير في مطابخ مزدحمة أو نمل في شقق مُغلقة طويلاً بين الحجاج والمعتمرين. الرطوبة في الحمامات الصغيرة تغذي العفن الحشرات",
-    "image": "https://www.saedniksa.com/images/services/pest-control.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/madinah/plumbing": {
-    "path": "/sa/madinah/plumbing",
-    "title": "دليل السباكة في المدينة المنورة | ساعدني",
-    "description": "سباكة المدينة المنورة تختلف بين منازل تراثية بجدران سميكة وأحياء شمالية جديدة بشبكات حديثة. الغبار الشمالي يدخل خزانات الأسطح إن أُهمل الغطاء. في الشقق الم",
-    "image": "https://www.saedniksa.com/images/services/plumbing.jpg",
+    "image": "/images/services/apartment-finishing.jpg",
     "robots": "index,follow",
     "type": "website"
   },
@@ -945,31 +665,7 @@
     "path": "/sa/madinah/painting",
     "title": "دليل أعمال الدهانات في المدينة المنورة | ساعدني",
     "description": "دهان المدينة المنورة يجمع بين صيانة منازل عائلية كبيرة وتحديث شقق للإيجار. الجدران التراثية تحتاج معجوناً متوافقاً مع التركيب القديم، بينما العمائر الجديدة",
-    "image": "https://www.saedniksa.com/images/services/painting.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/madinah/air-conditioning": {
-    "path": "/sa/madinah/air-conditioning",
-    "title": "دليل التكييف في المدينة المنورة | ساعدني",
-    "description": "التكييف في المدينة المنورة يواجه غباراً northern يملأ الفلاتر بسرعة، خاصة للوحدات على أسطح منازل ليست محمية بسور عالٍ. الشتاء قصير لكن البرد الليلي قد يكشف",
-    "image": "https://www.saedniksa.com/images/services/air-conditioning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/madinah/home-cleaning": {
-    "path": "/sa/madinah/home-cleaning",
-    "title": "دليل تنظيف المنازل في المدينة المنورة | ساعدني",
-    "description": "تنظيف المنازل في المدينة المنورة يزداد طلبه قبل المناسبات وزيارات الأقارب، مع تركيز على المجلس والمدخل والسجاد. الغبار يدخل من النوافذ المفتوحة للتهوية في ",
-    "image": "https://www.saedniksa.com/images/services/home-cleaning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/madinah/furniture-moving": {
-    "path": "/sa/madinah/furniture-moving",
-    "title": "دليل نقل الأثاث في المدينة المنورة | ساعدني",
-    "description": "نقل الأثاث في المدينة المنورة غالباً بين أحياء قريبة، لكن المواقف قرب العمائر المركزية مزدحمة وتحتاج تنسيقاً مع الحارس. السلالم في المباني القديمة ضيقة؛ قد",
-    "image": "https://www.saedniksa.com/images/services/furniture-moving.jpg",
+    "image": "/images/services/painting.jpg",
     "robots": "index,follow",
     "type": "website"
   },
@@ -977,31 +673,7 @@
     "path": "/sa/madinah/apartment-finishing",
     "title": "دليل تشطيب الشقق في المدينة المنورة | ساعدني",
     "description": "تشطيب الشقق في المدينة المنورة يشمل كثيراً من وحدات الاستثمار العائلي: حمامان، مجلس واسع، ومطبخ مفتوح. العزل الحراري أقل أهمية من جدة لكن الجودة الصوتية مه",
-    "image": "https://www.saedniksa.com/images/services/apartment-finishing.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/madinah/general-contracting": {
-    "path": "/sa/madinah/general-contracting",
-    "title": "دليل المقاولات العامة في المدينة المنورة | ساعدني",
-    "description": "المقاولات في المدينة المنورة تحتاج احتراماً لخصوصية الحي وتقليل الضوضاء، خاصة في التجديدات القريبة من المناطق الحساسة. المشاريع الصغيرة للفلل في الأحياء ال",
-    "image": "https://www.saedniksa.com/images/services/general-contracting-01-planning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/madinah/pest-control": {
-    "path": "/sa/madinah/pest-control",
-    "title": "دليل مكافحة الحشرات في المدينة المنورة | ساعدني",
-    "description": "مكافحة الحشرات في المدينة المنورة تظهر غالباً كنمل أو حشرات مخزنية في منازل تُخزّن التمور والمكسرات، خاصة قبل الشتاء. الغبار المتسرب من نوافذ غير محكمة يجذ",
-    "image": "https://www.saedniksa.com/images/services/pest-control.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/dammam/plumbing": {
-    "path": "/sa/dammam/plumbing",
-    "title": "دليل السباكة في الدمام | ساعدني",
-    "description": "سباكة الدمام تتأثر بالملوحة والرطوبة على محابس الحدائق والأسطح، وتسارع تآكل بعض الوصلات الحديدية في الفلل الساحلية. شبكة الصرف قد تعاني انسداداً إذا دخل رم",
-    "image": "https://www.saedniksa.com/images/services/plumbing.jpg",
+    "image": "/images/services/apartment-finishing.jpg",
     "robots": "index,follow",
     "type": "website"
   },
@@ -1009,31 +681,7 @@
     "path": "/sa/dammam/painting",
     "title": "دليل أعمال الدهانات في الدمام | ساعدني",
     "description": "دهان الدمام يجب أن يقاوم رطوبة الخليج وأملاحاً تهب على الأسطح المكشوفة في أحياء مثل الشاطئ. الواجهات الخرسانية تحتاج عازلاً قبل الدهان، وإلا يظهر التقشر خل",
-    "image": "https://www.saedniksa.com/images/services/painting.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/dammam/air-conditioning": {
-    "path": "/sa/dammam/air-conditioning",
-    "title": "دليل التكييف في الدمام | ساعدني",
-    "description": "التكييف في الدمام يعمل تحت حمل حراري ورطوبة مرتفعين معظم السنة، ما يجعل انسداد الفلاتر وتسرب صرف المكيف وظهور روائح من الوحدات الداخلية أعراضاً متكررة. قبل",
-    "image": "https://www.saedniksa.com/images/services/air-conditioning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/dammam/home-cleaning": {
-    "path": "/sa/dammam/home-cleaning",
-    "title": "دليل تنظيف المنازل في الدمام | ساعدني",
-    "description": "تنظيف المنازل في الدمام يتطلب مواجهة رطوبة داخلية إذا أُهملت الشفاطات، وترسب أملاح على زجاج الشرفات المطلة على الخليج. غبار الطرق السريع يصل إلى الستائر حت",
-    "image": "https://www.saedniksa.com/images/services/home-cleaning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/dammam/furniture-moving": {
-    "path": "/sa/dammam/furniture-moving",
-    "title": "دليل نقل الأثاث في الدمام | ساعدني",
-    "description": "نقل العفش في الدمام غالباً يعني التنقل داخل المثلث الشرقي أو من فيلا ساحلية إلى عمارة في وسط المدينة. الرطوبة تتطلب تغليفاً للأقمشة حتى في المسافات القصيرة",
-    "image": "https://www.saedniksa.com/images/services/furniture-moving.jpg",
+    "image": "/images/services/painting.jpg",
     "robots": "index,follow",
     "type": "website"
   },
@@ -1041,47 +689,7 @@
     "path": "/sa/dammam/apartment-finishing",
     "title": "دليل تشطيب الشقق في الدمام | ساعدني",
     "description": "تشطيب الشقق في الدمام يشهد طلباً على مطابخ مقاومة للرطوبة وأرضيات مقاومة للانزلاق في مداخل الشقق المطلة على البحر. العزل المائي في الحمامات ليس رفاهية بسبب",
-    "image": "https://www.saedniksa.com/images/services/apartment-finishing.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/dammam/general-contracting": {
-    "path": "/sa/dammam/general-contracting",
-    "title": "دليل المقاولات العامة في الدمام | ساعدني",
-    "description": "المقاولات في الدمام تعني تنسيق فرق تحت رطوبة عالية، مع احتياج متكرر لأعمال صيانة واجهات وأحياناً إصلاح تسربات أسطح بعد أمطار نادرة لكن عنيفة. المشاريع في ا",
-    "image": "https://www.saedniksa.com/images/services/general-contracting-01-planning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/dammam/pest-control": {
-    "path": "/sa/dammam/pest-control",
-    "title": "دليل مكافحة الحشرات في الدمام | ساعدني",
-    "description": "مكافحة الحشرات في الدمام تشمل صراصير ليلية في المطابخ الرطبة وحشرات طيران قرب الإضاءة الخارجية في الفلل ذات الحدائق المسقاة مساءً. القرب من المستنقعات والم",
-    "image": "https://www.saedniksa.com/images/services/pest-control.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/dhahran/water-tank-cleaning": {
-    "path": "/sa/dhahran/water-tank-cleaning",
-    "title": "دليل تنظيف خزانات المياه في الظهران | ساعدني",
-    "description": "تنظيف خزانات المياه في الظهران يختلف عن مدن أخرى بسبب طبيعة المياه المحلية، وانتشار الخزانات العلوية في الفلل والمجمعات السكنية، وارتفاع الحرارة صيفاً التي",
-    "image": "https://www.saedniksa.com/images/services/water-tank-cleaning.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/al-baha/pest-control": {
-    "path": "/sa/al-baha/pest-control",
-    "title": "دليل مكافحة الحشرات في الباحة | ساعدني",
-    "description": "مكافحة الحشرات في الباحة تتأثر بالمناخ الجبلي والرطوبة الموسمية وانتشار بعض الآفات حول المزارع والمنازل الريفية أكثر من المدن الساحلية. قبل اختيار أسلوب ال",
-    "image": "https://www.saedniksa.com/images/services/pest-control.jpg",
-    "robots": "index,follow",
-    "type": "website"
-  },
-  "/sa/jeddah/water-tank-cleaning": {
-    "path": "/sa/jeddah/water-tank-cleaning",
-    "title": "دليل تنظيف خزانات المياه في جدة | ساعدني",
-    "description": "خزانات المياه في جدة تواجه تحدياً إضافياً بسبب الرطوبة والملوحة النسبية قرب البحر، وكثرة الخزانات على أسطح العمائر القديمة والجديدة. الرواسب والطعم المتغيّ",
-    "image": "https://www.saedniksa.com/images/services/water-tank-cleaning.jpg",
+    "image": "/images/services/apartment-finishing.jpg",
     "robots": "index,follow",
     "type": "website"
   }

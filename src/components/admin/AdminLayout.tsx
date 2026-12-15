@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   Briefcase,
   ExternalLink,
+  FileStack,
   Images,
   LayoutDashboard,
   LogOut,
@@ -12,12 +13,14 @@ import {
 } from 'lucide-react'
 import { useAdminAuth } from '@/context/AdminAuthContext'
 import { BrandLogo } from '@/components/BrandLogo'
+import { PublishStatusBanner } from '@/components/admin/PublishStatusBanner'
 import { cn } from '@/lib/cn'
 
 const links = [
   { to: '/admin', end: true, ar: 'لوحة التحكم', icon: LayoutDashboard },
   { to: '/admin/services', end: false, ar: 'المهن', icon: Briefcase },
   { to: '/admin/blog', end: false, ar: 'المدونة', icon: Newspaper },
+  { to: '/admin/pages', end: false, ar: 'الصفحات', icon: FileStack },
   { to: '/admin/media', end: false, ar: 'معرض الصور', icon: Images },
 ]
 
@@ -151,6 +154,7 @@ export function AdminLayout() {
 
         <main className="px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <div className="mx-auto max-w-5xl">
+            <PublishStatusBanner />
             <Outlet />
           </div>
         </main>

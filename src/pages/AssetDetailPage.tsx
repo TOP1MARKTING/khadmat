@@ -3,7 +3,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getAsset, statusLabel, tierLabel, tierRangeAr, tierRangeEn } from '@/data/assets'
 import { getCity } from '@/data/cities'
-import { getService } from '@/data/services'
+import { useCms } from '@/context/CmsContext'
 import { Badge } from '@/components/ui/Badge'
 import { ContactForm } from '@/components/forms/ContactForm'
 import { NotFoundPage } from './NotFoundPage'
@@ -11,8 +11,9 @@ import { NotFoundPage } from './NotFoundPage'
 export function AssetDetailPage() {
   const { assetId } = useParams()
   const { t, lang } = useLanguage()
+  const { getServiceBySlug } = useCms()
   const asset = getAsset(assetId || '')
-  const service = asset ? getService(asset.serviceSlug) : undefined
+  const service = asset ? getServiceBySlug(asset.serviceSlug) : undefined
   const city = asset ? getCity(asset.citySlug) : undefined
 
   usePageMeta({

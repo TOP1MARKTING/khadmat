@@ -3,7 +3,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { useCms } from '@/context/CmsContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getCity, cities } from '@/data/cities'
-import { getCategory, getRelatedServices, getService } from '@/data/services'
+import { getCategory } from '@/data/services'
 import { getSaUniqueContent, isSaIndexable } from '@/data/saUniqueContent'
 import { localServiceHref, saCanonicalPath } from '@/lib/saLinks'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -13,6 +13,8 @@ import { ContactForm } from '@/components/forms/ContactForm'
 import { RelatedArticles } from '@/components/blog/RelatedArticles'
 import { ServiceHeroPicture } from '@/components/services/ServiceHeroPicture'
 import { NotFoundPage } from './NotFoundPage'
+import { PageBody } from '@/components/pages/PageBody'
+import { getSaPage } from '@/lib/pageRecords'
 
 function locationIntro(
   serviceName: string,
@@ -29,15 +31,21 @@ function locationIntro(
 export function ServiceLocationPage() {
   const { citySlug, serviceSlug } = useParams()
   const { t, lang, isAr } = useLanguage()
-  const { publishedArticles } = useCms()
+  const { publishedArticles, publishedServices, getServiceBySlug } = useCms()
   const city = getCity(citySlug || '')
-  const service = getService(serviceSlug || '')
+  const service = getServiceBySlug(serviceSlug || '')
   const category = service ? getCategory(service.categorySlug) : undefined
-  const related = service ? getRelatedServices(service.slug, 3) : []
+  const related = service
+    ? publishedServices()
+        .filter((item) => item.slug !== service.slug && item.categorySlug === service.categorySlug)
+        .slice(0, 3)
+    : []
   const unique =
     city && serviceSlug
       ? getSaUniqueContent(city.regionSlug, city.slug, serviceSlug)
       : undefined
+  const page =
+    city && serviceSlug ? getSaPage(city.slug, serviceSlug) : undefined
 
   const articles =
     service && city
@@ -58,26 +66,29 @@ export function ServiceLocationPage() {
   usePageMeta({
     titleAr:
       valid && city && service
-        ? `دليل ${service.nameAr} في ${city.nameAr} | ساعدني`
+        ? page?.metaTitle || `دليل ${service.nameAr} في ${city.nameAr} | ساعدني`
         : 'صفحة غير موجودة | ساعدني',
     titleEn:
       valid && city && service
-        ? `${service.nameEn} guide in ${city.nameEn} | Saedni`
+        ? page?.metaTitleEn || `${service.nameEn} guide in ${city.nameEn} | Saedni`
         : 'Page not found | Saedni',
     descriptionAr:
       valid && city && service
-        ? (unique?.introAr || '').slice(0, 155) ||
+        ? page?.metaDescription ||
+          (unique?.introAr || '').slice(0, 155) ||
           `دليل ${service.nameAr} في ${city.nameAr}، ${city.regionAr}. تعرّف على نطاق المهنة والسياق المحلي قبل التنفيذ.`
         : '',
     descriptionEn:
       valid && city && service
-        ? (unique?.introEn || '').slice(0, 155) ||
+        ? page?.metaDescriptionEn ||
+          (unique?.introEn || '').slice(0, 155) ||
           `${service.nameEn} guide in ${city.nameEn}, ${city.regionEn}. Learn the trade scope and local context before work starts.`
         : '',
     canonicalPath:
       indexable && city && service
         ? saCanonicalPath(city.slug, service.slug)
         : undefined,
+    image: page?.image || service?.image,
     robots: indexable ? 'index,follow' : 'noindex,follow',
   })
 
@@ -88,7 +99,7 @@ export function ServiceLocationPage() {
   const regionName = lang === 'ar' ? city.regionAr : city.regionEn
   const lead = unique
     ? lang === 'ar'
-      ? unique.introAr
+      ? page?.body || unique.introAr
       : unique.introEn
     : locationIntro(serviceName, cityName, regionName, isAr)
   const points = unique
@@ -146,15 +157,19 @@ export function ServiceLocationPage() {
               )}
               <h1 className="heading-display">
                 {t(
-                  `دليل ${service.nameAr} في ${city.nameAr}`,
-                  `${service.nameEn} guide in ${city.nameEn}`,
+                  page?.title || `دليل ${service.nameAr} في ${city.nameAr}`,
+                  page?.titleEn || `${service.nameEn} guide in ${city.nameEn}`,
                 )}
               </h1>
-              <p className="body-lead mt-4">{lead}</p>
+              {lang === 'ar' && page?.body ? (
+                <PageBody html={page.body} className="body-lead mt-4 space-y-3" />
+              ) : (
+                <p className="body-lead mt-4">{lead}</p>
+              )}
             </div>
             <div className="overflow-hidden rounded-md border border-line">
               <ServiceHeroPicture
-                src={service.image}
+                src={page?.image || service.image}
                 alt={t(
                   `${service.nameAr} في ${city.nameAr}`,
                   `${service.nameEn} in ${city.nameEn}`,

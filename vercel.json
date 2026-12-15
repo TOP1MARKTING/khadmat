@@ -313,10 +313,6 @@
       "destination": "/services/index.html"
     },
     {
-      "source": "/services/air-conditioning",
-      "destination": "/services/air-conditioning/index.html"
-    },
-    {
       "source": "/services/apartment-finishing",
       "destination": "/services/apartment-finishing/index.html"
     },
@@ -325,44 +321,12 @@
       "destination": "/services/appliance-repair/index.html"
     },
     {
-      "source": "/services/ceramic-installation",
-      "destination": "/services/ceramic-installation/index.html"
-    },
-    {
-      "source": "/services/commercial-maintenance",
-      "destination": "/services/commercial-maintenance/index.html"
-    },
-    {
-      "source": "/services/electrical",
-      "destination": "/services/electrical/index.html"
-    },
-    {
       "source": "/services/facility-management",
       "destination": "/services/facility-management/index.html"
     },
     {
       "source": "/services/furniture-assembly",
       "destination": "/services/furniture-assembly/index.html"
-    },
-    {
-      "source": "/services/furniture-moving",
-      "destination": "/services/furniture-moving/index.html"
-    },
-    {
-      "source": "/services/general-contracting",
-      "destination": "/services/general-contracting/index.html"
-    },
-    {
-      "source": "/services/gypsum-board",
-      "destination": "/services/gypsum-board/index.html"
-    },
-    {
-      "source": "/services/home-cleaning",
-      "destination": "/services/home-cleaning/index.html"
-    },
-    {
-      "source": "/services/landscaping",
-      "destination": "/services/landscaping/index.html"
     },
     {
       "source": "/services/leak-detection",
@@ -377,24 +341,8 @@
       "destination": "/services/office-cleaning/index.html"
     },
     {
-      "source": "/services/office-relocation",
-      "destination": "/services/office-relocation/index.html"
-    },
-    {
-      "source": "/services/packing",
-      "destination": "/services/packing/index.html"
-    },
-    {
       "source": "/services/painting",
       "destination": "/services/painting/index.html"
-    },
-    {
-      "source": "/services/pest-control",
-      "destination": "/services/pest-control/index.html"
-    },
-    {
-      "source": "/services/plumbing",
-      "destination": "/services/plumbing/index.html"
     },
     {
       "source": "/services/post-construction-cleaning",
@@ -405,20 +353,8 @@
       "destination": "/services/renovation/index.html"
     },
     {
-      "source": "/services/storage",
-      "destination": "/services/storage/index.html"
-    },
-    {
       "source": "/services/upholstery-cleaning",
       "destination": "/services/upholstery-cleaning/index.html"
-    },
-    {
-      "source": "/services/water-tank-cleaning",
-      "destination": "/services/water-tank-cleaning/index.html"
-    },
-    {
-      "source": "/services/waterproofing",
-      "destination": "/services/waterproofing/index.html"
     },
     {
       "source": "/terms",

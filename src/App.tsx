@@ -79,6 +79,14 @@ const AdminBlogEditPage = lazy(() =>
 const AdminMediaPage = lazy(() =>
   import('@/pages/admin/AdminMediaPage').then((m) => ({ default: m.AdminMediaPage })),
 )
+const AdminPagesPage = lazy(() =>
+  import('@/pages/admin/AdminPagesPage').then((m) => ({ default: m.AdminPagesPage })),
+)
+const AdminPageEditPage = lazy(() =>
+  import('@/pages/admin/AdminPageEditPage').then((m) => ({
+    default: m.AdminPageEditPage,
+  })),
+)
 const AdminPreviewPage = lazy(() =>
   import('@/pages/admin/AdminPreviewPage').then((m) => ({
     default: m.AdminPreviewPage,
@@ -119,6 +127,8 @@ export default function App() {
                     <Route path="blog" element={<AdminBlogPage />} />
                     <Route path="blog/:articleId" element={<AdminBlogEditPage />} />
                     <Route path="media" element={<AdminMediaPage />} />
+                    <Route path="pages" element={<AdminPagesPage />} />
+                    <Route path="pages/:pageId" element={<AdminPageEditPage />} />
                     <Route
                       path="preview/service/:id"
                       element={<AdminPreviewPage kind="service" />}

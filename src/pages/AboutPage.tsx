@@ -9,19 +9,13 @@ import {
   XCircle,
 } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
+import { useCms } from '@/context/CmsContext'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { BrandLogo } from '@/components/BrandLogo'
 import { Button } from '@/components/ui/Button'
 import { ResponsivePicture } from '@/components/media/ResponsivePicture'
-
-const aboutServiceShots = [
-  { src: '/images/services/plumbing.jpg', titleAr: 'السباكة', to: '/services/plumbing' },
-  { src: '/images/services/painting.jpg', titleAr: 'الدهانات', to: '/services/painting' },
-  { src: '/images/services/home-cleaning.jpg', titleAr: 'النظافة', to: '/services/home-cleaning' },
-  { src: '/images/services/furniture-moving.jpg', titleAr: 'نقل العفش', to: '/services/furniture-moving' },
-  { src: '/images/services/air-conditioning.jpg', titleAr: 'التكييف', to: '/services/air-conditioning' },
-  { src: '/images/services/landscaping.jpg', titleAr: 'تنسيق الحدائق', to: '/services/landscaping' },
-]
+import { PageBody } from '@/components/pages/PageBody'
+import { getSitePage } from '@/lib/pageRecords'
 
 const workerShots = [
   {
@@ -92,15 +86,31 @@ const dontItems = [
 
 export function AboutPage() {
   const { t, isAr } = useLanguage()
+  const { publishedServices } = useCms()
+  const aboutServiceShots = publishedServices()
+    .slice(0, 6)
+    .map((service) => ({
+      src: service.image || '/images/hero/hero-home.webp',
+      titleAr: service.nameAr,
+      to: `/services/${service.slug}`,
+    }))
+  const aboutPage = getSitePage('about')
+  const aboutLead = (aboutPage?.body || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
 
   usePageMeta({
-    titleAr: 'عن ساعدني | أدلة المهن والخدمات في السعودية',
-    titleEn: 'About Saedni | Trade guides in Saudi Arabia',
+    titleAr: aboutPage?.metaTitle || 'عن ساعدني | أدلة الخدمات المنزلية في السعودية',
+    titleEn: aboutPage?.metaTitleEn || 'About Saedni | Home service guides in Saudi Arabia',
     descriptionAr:
-      'ساعدني منصة سعودية لأدلة المهن والخدمات — معلومة واضحة عن نطاق الشغل قبل التنفيذ، مع صفحات مدن ضمن المرحلة المعرفية.',
+      aboutPage?.metaDescription ||
+      'ساعدني مرجع سعودي لأدلة الخدمات المنزلية: نطاق الشغل، علامات الجودة، وصفحات المدن قبل التنفيذ. المرحلة الحالية معرفية بلا حجوزات عامة.',
     descriptionEn:
-      'Saedni is a Saudi trades-guide platform — clear information about work scope before execution, with city pages in the knowledge phase.',
+      aboutPage?.metaDescriptionEn ||
+      'Saedni is a Saudi home-service guide: scope, quality signs, and city pages before execution.',
     canonicalPath: '/about',
+    image: aboutPage?.image,
   })
 
   return (
@@ -108,7 +118,7 @@ export function AboutPage() {
       {/* Hero */}
       <section className="relative isolate min-h-[340px] overflow-hidden border-b border-line sm:min-h-[440px]">
         <ResponsivePicture
-          src="/images/team/team-trades-group.jpg"
+          src={aboutPage?.image || '/images/team/team-trades-group.jpg'}
           alt={t('صورة توضيحية للمهن', 'An illustrative image of the trades')}
           className="absolute inset-0 size-full object-cover object-[center_35%]"
           sizes="100vw"
@@ -123,12 +133,13 @@ export function AboutPage() {
               {t('عن المنصة', 'About the platform')}
             </p>
             <h1 className="text-3xl font-extrabold leading-tight tracking-normal sm:text-4xl lg:text-5xl">
-              {t('عن ساعدني', 'About Saedni')}
+              {t(aboutPage?.title || 'عن ساعدني', aboutPage?.titleEn || 'About Saedni')}
             </h1>
             <p className="mt-3 max-w-2xl text-sm font-medium leading-relaxed text-white/85 sm:text-base">
               {t(
-                'منصة سعودية للناس: لما تحتاج خدمة لبيتك أو شغلك — تلاقي معلومة واضحة عن المهنة ونطاق الشغل قبل التنفيذ.',
-                'A Saudi people-first platform: when you need a home or work service, you get clear information about the trade and scope before execution.',
+                aboutLead ||
+                  'مرجع سعودي للخدمات المنزلية: معلومة واضحة عن المهنة ونطاق الشغل قبل التنفيذ.',
+                'A Saudi home-service guide: clear information about the trade and scope before execution.',
               )}
             </p>
             <div className="mt-6 flex flex-wrap gap-2.5">
@@ -150,6 +161,17 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
+      {aboutPage?.body ? (
+        <section className="border-b border-line bg-cream/40">
+          <div className="container-page section-pad">
+            <PageBody
+              html={aboutPage.body}
+              className="max-w-3xl space-y-4 text-sm leading-relaxed text-muted sm:text-base [&_p]:leading-relaxed"
+            />
+          </div>
+        </section>
+      ) : null}
 
       {/* Mission */}
       <section className="border-b border-line bg-surface">

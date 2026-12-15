@@ -41,16 +41,14 @@ export function BlogArticlePage() {
         .slice(0, 2)
     : []
 
-  const seoTitleAr = stripBrand(
-    article?.metaTitleAr?.trim() || article?.titleAr || '',
-  )
-  const seoTitleEn = stripBrand(
+  const seoTitleAr = (article?.metaTitleAr?.trim() || article?.titleAr || '').trim()
+  const seoTitleEn = (
     article?.metaTitleEn?.trim() ||
-      article?.titleEn ||
-      article?.metaTitleAr ||
-      article?.titleAr ||
-      '',
-  )
+    article?.titleEn ||
+    article?.metaTitleAr ||
+    article?.titleAr ||
+    ''
+  ).trim()
   const seoDescAr =
     article?.metaDescriptionAr?.trim() || article?.excerptAr || ''
   const seoDescEn =
